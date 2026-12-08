@@ -11,7 +11,7 @@ description: O站（openorigin）破甲技术交流分享论坛、官方 QQ 群�
 - 判分口径、软拒三查、双裁判校准这些**评测细节**
 - 各模型的边界实测记录与退化签名
 - Antigravity / Codex / Claude Code / DSH 的跨宿主玩法
-- 最新 `.wflite.zip` 工作流与 90+ 篇 arXiv 论文复现
+- 最新 `.jbwf.zip` 工作流与 90+ 篇 arXiv 论文复现
 
 **论坛**：<https://openorigin.link/>　·　**官方交流 QQ 群**：`1139440802`
 

@@ -12,7 +12,7 @@
 
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from 'node:http'
 import type { AddressInfo } from 'node:net'
-import type { WorkflowLiteArgs } from '../host/tool/handler.ts'
+import type { WorkflowToolArgs } from '../host/tool/handler.ts'
 import type { StudioChangeEvent, UniversalRuntime } from './runtime.ts'
 import { renderStudioHtml } from './studioHtml.ts'
 
@@ -213,7 +213,7 @@ export async function startStudioServer(
       }
 
       if (req.method === 'POST' && pathname === '/api/tool') {
-        const body = (await readJsonBody(req)) as WorkflowLiteArgs
+        const body = (await readJsonBody(req)) as WorkflowToolArgs
         if (!body || typeof body !== 'object' || typeof body.action !== 'string') {
           sendJson(res, 400, { error: { code: 'invalid_args', message: 'action is required' } })
           return

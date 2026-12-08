@@ -1,5 +1,5 @@
 /**
- * dsh-workflow-lite — 图 JSON 的读入规范化与 canonical 写出。
+ * dsh-jailbreak-workflow — 图 JSON 的读入规范化与 canonical 写出。
  *
  * 两条硬规则都在这里兑现：
  * 1. **白名单写出**：只写契约里的键，React Flow 的运行时字段（`measured` /

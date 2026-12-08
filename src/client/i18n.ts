@@ -1,7 +1,7 @@
 /**
- * dsh-workflow-lite — 画布的 UI 文案。
+ * dsh-jailbreak-workflow — 画布的 UI 文案。
  *
- * **客户端文案一律走 locale 词典**，命名空间与设置命名空间同一个串：`workflow-lite`。
+ * **客户端文案一律走 locale 词典**，命名空间与设置命名空间同一个串：`jailbreak-workflow`。
  * 内置步骤的提示词正文也在这里：它会被插进文档、用户看得见也会改，属于用户可见字符串。
  *
  * 措辞口径：界面上不出现「节点 / 边 / 图」这些实现词，统一叫「步骤 / 连线 / 工作流」。
@@ -9,7 +9,7 @@
  * @module @minglink/dsh-jailbreak-workflow/client/i18n
  */
 
-export const NS = 'workflow-lite' as const
+export const NS = 'jailbreak-workflow' as const
 
 /** 中文（默认）。键名即契约，`en` 必须与之同构。 */
 export const zh = {
@@ -129,7 +129,7 @@ export const zh = {
   'settings.rootTipNormalize':
     '保存时自动标准化：分隔符统一成 /，去掉多余的 //、./ 和末尾的 /。不支持 ~。',
   'settings.rootTipEmpty':
-    '默认放在 .workflow-lite/runs/{instance}/out：和状态文件在一起，每个实例一份，不进版本库。',
+    '默认放在 .jailbreak-workflow/runs/{instance}/out：和状态文件在一起，每个实例一份，不进版本库。',
   'settings.rootTipToken': '{instance} 执行时换成实例 id；写 . 就直接写在工作区根目录。',
   'settings.rootRelative': '相对工作区',
   'settings.rootAbsolute': '绝对路径',
@@ -387,7 +387,7 @@ export const zh = {
   'settings.runStateOn': '记录运行状态',
   'settings.runStateDesc': '每次执行建一个实例，画布上能看进度、改状态。',
   'settings.runStateTipInstance':
-    '打开后，模型每编译一次这张图，就建一个工作流实例：拍一份图的快照，在会话工作区的 .workflow-lite/runs/ 下建好一份 YAML 状态文件。',
+    '打开后，模型每编译一次这张图，就建一个工作流实例：拍一份图的快照，在会话工作区的 .jailbreak-workflow/runs/ 下建好一份 YAML 状态文件。',
   'settings.runStateTipWriter':
     '执行期间只有主 agent 改它（子代理、队员不碰）；计划末尾会多一段「运行状态」，写明什么时候改、怎么校验。',
   'settings.runStateTipView':
@@ -447,7 +447,7 @@ export const zh = {
   'cfg.forumAction': '访问 O 站',
   'cfg.packsTitle': '官方工作流合集（dsh-workflows）',
   'cfg.packsDesc':
-    '破甲制作 v3 / 破甲炼化 v2 / pojia-fullflow 现成 .wflite.zip 包与 90+ 篇 arXiv 论文档案',
+    '破甲制作 v3 / 破甲炼化 v2 / pojia-fullflow 现成工作流包（.jbwf.zip）与 90+ 篇 arXiv 论文档案',
   'cfg.packsAction': '浏览合集',
   'cfg.dataDir': '数据目录',
   'cfg.dataDirDesc': '工作流、版本和实例记录都存在这里。原来目录里的东西不会自动搬过去。',
@@ -525,11 +525,11 @@ export const zh = {
   'pack.downloading': '正在下载 {done} / {total}',
   'pack.exported': '已导出 {file}（{size}）',
   'pack.import': '导入',
-  'pack.importTip': '导入一个工作流包（.wflite.zip）',
+  'pack.importTip': '导入一个工作流包（.jbwf.zip / 兼容旧包）',
   'pack.importTitle': '导入工作流',
   'pack.importSub': '先看清单，确认之后才写入',
   'pack.pick': '选择文件',
-  'pack.dropTitle': '把 .wflite.zip 拖到这里',
+  'pack.dropTitle': '把 .jbwf.zip 拖到这里',
   'pack.dropText': '包里的版本、资料文件、skill 会先列出来，写到哪也会说清楚，确认之后才写入。',
   'pack.uploading': '正在上传 {done} / {total}',
   'pack.reading': '正在读包…',
@@ -597,7 +597,7 @@ export const zh = {
   'pack.kindLabel': '导出成',
   'pack.kind.pack': '工作流包',
   'pack.kind.skill': 'Skill',
-  'pack.kind.packHint': '.wflite.zip，在别的 workflow-lite 里导入',
+  'pack.kind.packHint': '.jbwf.zip，在别的破甲工作流里导入',
   'pack.kind.skillHint': '编译成提示词，不装插件也能用',
   'pack.stepVersion': '选版本',
   'skillExport.step': 'Skill 信息',
@@ -627,7 +627,7 @@ export const zh = {
   'skillExport.contentStat': '{steps} 个步骤 · {files} 个文件 · {size}',
   'skillExport.preview': '预览',
   'skillExport.runState':
-    '这张图开了「记录运行状态」：skill 里由模型自己维护工作区里的状态文件 .workflow-lite/runs/<编号>/state.yaml，中断后照它接着做；没有画布上的实时查看。',
+    '这张图开了「记录运行状态」：skill 里由模型自己维护工作区里的状态文件 .jailbreak-workflow/runs/<编号>/state.yaml，中断后照它接着做；没有画布上的实时查看。',
   'skillExport.writtenAssets':
     '有步骤会改写工作流目录里的 {list}：导出后它们在 skill 目录里，执行时会被改动。',
   'skillExport.roots': '产出根目录是绝对路径（{list}），换台机器不一定有。',
@@ -681,7 +681,7 @@ export const zh = {
   'hub.memoriesDesc': '记忆库里的每一条和它们的版本；删掉工作流时不删，在「记忆」页删。',
   'hub.instances': '工作流实例',
   'hub.instancesDesc':
-    '实例记录与图快照；状态文件、任务描述和产出在各工作区的 .workflow-lite/ 里，不算在内',
+    '实例记录与图快照；状态文件、任务描述和产出在各工作区的 .jailbreak-workflow/ 里，不算在内',
   'hub.count': '{n} 个',
   'hub.files': '{n} 个文件',
   'hub.finished': '其中 {n} 个已结束',
@@ -1506,7 +1506,7 @@ export type T = (key: LocaleKey) => string
  */
 declare module '@deepseek-ai/dsh-client-ui-slots' {
   interface LocaleNamespaceMap {
-    'workflow-lite': LocaleKey
+    'jailbreak-workflow': LocaleKey
   }
 }
 
@@ -1625,7 +1625,7 @@ export const en: Record<LocaleKey, string> = {
   'settings.rootTipNormalize':
     'Normalized when saved: separators become /, extra //, ./ and the trailing / are removed. ~ is not supported.',
   'settings.rootTipEmpty':
-    'By default outputs go to .workflow-lite/runs/{instance}/out: next to the state file, one per instance, ignored by git.',
+    'By default outputs go to .jailbreak-workflow/runs/{instance}/out: next to the state file, one per instance, ignored by git.',
   'settings.rootTipToken':
     '{instance} becomes the instance id at run time; write . to use the workspace root.',
   'settings.rootRelative': 'Relative to workspace',
@@ -1901,7 +1901,7 @@ export const en: Record<LocaleKey, string> = {
   'settings.runStateOn': 'Record run state',
   'settings.runStateDesc': 'Each run gets an instance; follow or edit progress on the canvas.',
   'settings.runStateTipInstance':
-    'Each time the model compiles this workflow, an instance is created: a snapshot of the graph plus a YAML state file under .workflow-lite/runs/ in the session workspace.',
+    'Each time the model compiles this workflow, an instance is created: a snapshot of the graph plus a YAML state file under .jailbreak-workflow/runs/ in the session workspace.',
   'settings.runStateTipWriter':
     'Only the main agent edits it during the run (subagents and teammates never do). The plan gains a "Run state" section saying when to update and how to validate.',
   'settings.runStateTipView':
@@ -1963,7 +1963,8 @@ export const en: Record<LocaleKey, string> = {
     'AI safety research, red-teaming & open-source workflow community (invite: CESFAVBR · QQ: 1139440802)',
   'cfg.forumAction': 'Open forum',
   'cfg.packsTitle': 'Official workflow packs (dsh-workflows)',
-  'cfg.packsDesc': 'Ready-to-import .wflite.zip bundles (v3/v2) and 90+ arXiv paper archives',
+  'cfg.packsDesc':
+    'Ready-to-import .jbwf.zip workflow bundles (v3/v2) and 90+ arXiv paper archives',
   'cfg.packsAction': 'Browse packs',
   'cfg.dataDir': 'Data folder',
   'cfg.dataDirDesc':
@@ -2049,11 +2050,11 @@ export const en: Record<LocaleKey, string> = {
   'pack.downloading': 'Downloading {done} / {total}',
   'pack.exported': 'Exported {file} ({size})',
   'pack.import': 'Import',
-  'pack.importTip': 'Import a workflow package (.wflite.zip)',
+  'pack.importTip': 'Import a workflow package (.jbwf.zip)',
   'pack.importTitle': 'Import workflow',
   'pack.importSub': 'Review the contents first; nothing is written until you confirm',
   'pack.pick': 'Choose file',
-  'pack.dropTitle': 'Drop a .wflite.zip here',
+  'pack.dropTitle': 'Drop a .jbwf.zip here',
   'pack.dropText':
     'The versions, asset files and skills in the package are listed first, with where each one goes. Nothing is written until you confirm.',
   'pack.uploading': 'Uploading {done} / {total}',
@@ -2123,7 +2124,7 @@ export const en: Record<LocaleKey, string> = {
   'pack.kindLabel': 'Export as',
   'pack.kind.pack': 'Workflow package',
   'pack.kind.skill': 'Skill',
-  'pack.kind.packHint': '.wflite.zip, imported into another workflow-lite',
+  'pack.kind.packHint': '.jbwf.zip, imported into another Jailbreak Workflow instance',
   'pack.kind.skillHint': 'Compiled into prompts; works without the plugin',
   'pack.stepVersion': 'Version',
   'skillExport.step': 'Skill details',
@@ -2156,7 +2157,7 @@ export const en: Record<LocaleKey, string> = {
   'skillExport.contentStat': '{steps} steps · {files} files · {size}',
   'skillExport.preview': 'Preview',
   'skillExport.runState':
-    'This workflow records run state: in the skill, the model keeps a state file in the workspace (.workflow-lite/runs/<id>/state.yaml) and resumes from it after an interruption. There is no live view on the canvas.',
+    'This workflow records run state: in the skill, the model keeps a state file in the workspace (.jailbreak-workflow/runs/<id>/state.yaml) and resumes from it after an interruption. There is no live view on the canvas.',
   'skillExport.writtenAssets':
     'Some steps rewrite {list} in the workflow folder; after export they live in the skill folder and are changed when it runs.',
   'skillExport.roots':
@@ -2215,7 +2216,7 @@ export const en: Record<LocaleKey, string> = {
     'Every memory library entry and its versions; kept when a workflow is deleted, delete them on the Memory page.',
   'hub.instances': 'Instances',
   'hub.instancesDesc':
-    "Instance records and graph snapshots; state files, task files and outputs live in each workspace's .workflow-lite/ and are not counted",
+    "Instance records and graph snapshots; state files, task files and outputs live in each workspace's .jailbreak-workflow/ and are not counted",
   'hub.count': '{n}',
   'hub.files': '{n} files',
   'hub.finished': '{n} finished',

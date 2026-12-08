@@ -1,5 +1,5 @@
 /**
- * dsh-workflow-lite — 视图外壳：设计令牌 + 整体版式。
+ * dsh-jailbreak-workflow — 视图外壳：设计令牌 + 整体版式。
  *
  * 版式是**画布优先**：画布铺满整个视图，其余一切（顶栏、步骤库、属性面板、缩放）都是
  * 浮在画布上的圆角面板。没选中东西时右边什么都没有——界面上只留当下用得着的。
@@ -463,9 +463,10 @@
  * 选的是宿主的 data 属性（给外部的稳定钩子），不是会在版本间变的哈希类名。
  */
 :global(
-  [data-conversation-content]:has([data-workflow-lite-view]) [data-conversation-region="composer"]
+  [data-conversation-content]:has([data-jailbreak-workflow-view])
+    [data-conversation-region="composer"]
 ),
-:global([data-conversation-content]:has([data-workflow-lite-view]) [data-width-handle]) {
+:global([data-conversation-content]:has([data-jailbreak-workflow-view]) [data-width-handle]) {
   display: none;
 }
 

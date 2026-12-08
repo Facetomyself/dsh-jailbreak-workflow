@@ -2,7 +2,7 @@
  * Universal Host-Agnostic Workflow Runtime.
  *
  * Powers DeepSeek Harness, Google Antigravity, Claude Code, OpenAI Codex, Grok,
- * and any MCP-compatible AI agent using the exact same `.wflite.zip`, JSON graph,
+ * and any MCP-compatible AI agent using the exact same `.jbwf.zip` (and legacy `.wflite.zip`), JSON graph,
  * `state.yaml`, and `~/.agents/skills` infrastructure — with zero `@deepseek-ai/*`
  * runtime dependencies.
  *
@@ -23,6 +23,7 @@ import { exportSkill } from '../host/pack/skillExporter.ts'
 import { discard, IN_ZIP, newStage } from '../host/pack/staging.ts'
 import { RunService } from '../host/runs/service.ts'
 import { getRunStateSkillSpec } from '../host/runs/skill.ts'
+import { migrateLegacyDataDir } from '../host/store/migrate.ts'
 import { memoryMetaFile } from '../host/store/paths.ts'
 import {
   createRepository,
@@ -31,9 +32,9 @@ import {
   reportProblems,
 } from '../host/store/repository.ts'
 import {
-  createWorkflowLiteHandler,
+  createWorkflowToolHandler,
   type JsonValue,
-  type WorkflowLiteArgs,
+  type WorkflowToolArgs,
 } from '../host/tool/handler.ts'
 import { pluginVersion } from '../host/version.ts'
 import type { PackApplyResponse, PackMemoryAction, PackSkillAction } from '../shared/pack.ts'
@@ -42,9 +43,9 @@ import type { WorkflowDocument } from '../shared/types.ts'
 import { validateDocument } from '../shared/validate.ts'
 
 export interface UniversalRuntimeOptions {
-  /** Data root shared with DeepSeek Harness by default: `~/.dsh/workflow-lite`. */
+  /** Data root shared with DeepSeek Harness by default: `~/.dsh/jailbreak-workflow`. */
   dataDir?: string
-  /** Workspace root used when compiling runs (`.workflow-lite/runs/<id>`). */
+  /** Workspace root used when compiling runs (`.jailbreak-workflow/runs/<id>`). */
   workspaceDir?: string
   /** Shared cross-agent skills root (`~/.agents/skills`). */
   skillsRoot?: string
@@ -112,7 +113,7 @@ export interface UniversalRuntime {
   ensureReady(): Promise<void>
   seedBundledPresets(options?: { force?: boolean }): Promise<SeedPresetsResult>
   callTool(
-    args: WorkflowLiteArgs,
+    args: WorkflowToolArgs,
     override?: { cwd?: string; sessionId?: string },
   ): Promise<JsonValue>
   importPackFile(zipPath: string, options?: ImportPackOptions): Promise<Outcome<PackApplyResponse>>
@@ -137,13 +138,13 @@ const MUTATING_ACTIONS = new Set([
 ])
 
 export function defaultDataDir(): string {
-  const env = process.env.WORKFLOW_LITE_DATA_DIR?.trim()
+  const env = process.env.JAILBREAK_WORKFLOW_DATA_DIR?.trim()
   if (env) return resolve(env)
-  return join(homedir(), '.dsh', 'workflow-lite')
+  return join(homedir(), '.dsh', 'jailbreak-workflow')
 }
 
 export function defaultSkillsRoot(): string {
-  const env = process.env.WORKFLOW_LITE_SKILLS_DIR?.trim()
+  const env = process.env.JAILBREAK_WORKFLOW_SKILLS_DIR?.trim()
   if (env) return resolve(env)
   return join(homedir(), '.agents', 'skills')
 }
@@ -158,7 +159,7 @@ export function bundledPresetsDir(): string | null {
 }
 
 const BUNDLED_PRESETS = [
-  { id: 'pojia-craft-v3', file: '破甲制作.wflite.zip', name: '破甲制作' },
+  { id: 'pojia-craft-v3', file: '破甲制作.jbwf.zip', name: '破甲制作' },
 ] as const
 
 export function createUniversalRuntime(options: UniversalRuntimeOptions = {}): UniversalRuntime {
@@ -185,7 +186,7 @@ export function createUniversalRuntime(options: UniversalRuntimeOptions = {}): U
     validate,
   })
 
-  const handler = createWorkflowLiteHandler({
+  const handler = createWorkflowToolHandler({
     repository,
     dataDir: () => dataDir,
     maxResultBytes: () => maxResultBytes,
@@ -214,11 +215,14 @@ export function createUniversalRuntime(options: UniversalRuntimeOptions = {}): U
     events,
 
     async ensureReady(): Promise<void> {
+      if (process.env.VITEST === undefined) {
+        await migrateLegacyDataDir(dataDir).catch(() => {})
+      }
       await repository.ensureLayout()
     },
 
     async seedBundledPresets(seedOpts = {}): Promise<SeedPresetsResult> {
-      await repository.ensureLayout()
+      await runtime.ensureReady()
       const presetsDir = bundledPresetsDir()
       const seeded: string[] = []
       const skipped: string[] = []

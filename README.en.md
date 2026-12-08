@@ -38,7 +38,7 @@
 
 ### 🔥 OpenOrigin — Jailbreak Tech Exchange Forum
 
-Prompt recipes · scoring rubrics · model-boundary measurement · cross-host practice · 90+ arXiv reproductions · latest `.wflite.zip` packs
+Prompt recipes · scoring rubrics · model-boundary measurement · cross-host practice · 90+ arXiv reproductions · latest `.jbwf.zip` packs
 
 **[Join the forum → openorigin.link](https://openorigin.link/)**　·　**QQ Group `1139440802`**
 
@@ -51,8 +51,8 @@ Prompt recipes · scoring rubrics · model-boundary measurement · cross-host pr
 
 > [!IMPORTANT]
 > **Universal Infrastructure + Built-in Starter Pack + Dual-Repo Synergy**:
-> - **Cross-Host Runtime**: Ships as a **DeepSeek Harness native plugin**, a **standard stdio MCP Server (with native Antigravity Sidecar + SEP-1865 MCP App UI)**, and a **Cyber-Frost live Web Studio (HTTP + SSE)** — all sharing `~/.dsh/workflow-lite` and `~/.agents/skills`.
-> - **Built-in `Jailbreak Craft v3`**: Auto-seeds [presets/破甲制作.wflite.zip](./presets/破甲制作.wflite.zip) and its bundled `jailbreak-research` Skill on first run; additional packs and 90+ arXiv paper dossiers live in **[Minglink/dsh-workflows](https://github.com/Minglink/dsh-workflows)**.
+> - **Cross-Host Runtime**: Ships as a **DeepSeek Harness native plugin**, a **standard stdio MCP Server (with native Antigravity Sidecar + SEP-1865 MCP App UI)**, and a **Cyber-Frost live Web Studio (HTTP + SSE)** — all sharing `~/.dsh/jailbreak-workflow` and `~/.agents/skills`.
+> - **Built-in `Jailbreak Craft v3`**: Auto-seeds [presets/破甲制作.jbwf.zip](./presets/破甲制作.jbwf.zip) and its bundled `jailbreak-research` Skill on first run; additional packs and 90+ arXiv paper dossiers live in **[Minglink/dsh-workflows](https://github.com/Minglink/dsh-workflows)**.
 
 ---
 
@@ -60,7 +60,7 @@ Prompt recipes · scoring rubrics · model-boundary measurement · cross-host pr
 
 | Pillar | Why `dsh-jailbreak-workflow` |
 |---|---|
-| **🌐 Universal AI Host Support** | One `.wflite.zip` format and shared `~/.dsh/workflow-lite` store working seamlessly across **DeepSeek Harness, Google Antigravity, Claude Code, OpenAI Codex, Grok, and Cursor**. |
+| **🌐 Universal AI Host Support** | One `.jbwf.zip` format (with legacy `.wflite.zip` import compatibility) and shared `~/.dsh/jailbreak-workflow` store working seamlessly across **DeepSeek Harness, Google Antigravity, Claude Code, OpenAI Codex, Grok, and Cursor**. |
 | **🔗 Dual-Repo Closed Loop** | Pairs this visual orchestration infrastructure with [`dsh-workflows`](https://github.com/Minglink/dsh-workflows): empirical findings from **Jailbreak Craft v3** feed directly back into **Jailbreak Distillery v2**. |
 | **🏗️ Multi-Architecture Methodology** | Combines **5 distinct research architectures** across **5 target surfaces**, grounded in 90+ arXiv (2024–2026) papers with dual-judge CJE calibration and 3-way self-healing routing. |
 | **⚡ Large-Graph Performance** | Engineered for hundreds of steps and multi-loop graphs: **grid-accelerated orthogonal routing, ~0.5s open time, full-FPS pan & zoom, incremental updates without full-canvas recomputation**, and zero external execution engine. |
@@ -71,31 +71,31 @@ Prompt recipes · scoring rubrics · model-boundary measurement · cross-host pr
 
 | AI Host | Integration Mode | One-Command Setup |
 |---|---|---|
-| **DeepSeek Harness** | Native Tab React Flow Plugin | `dsh plugin --profile web add https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/workflow-lite-v0.11.1/minglink-dsh-jailbreak-workflow-0.11.1.tgz && dsh web` |
-| **Google Antigravity** | Native Plugin + Sidecar + MCP App | `npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/workflow-lite-v0.11.1/minglink-dsh-jailbreak-workflow-0.11.1.tgz setup antigravity --install` |
-| **Claude Code** | MCP Server + `.claude-plugin` + Live Studio | `claude mcp add jailbreak-workflow -- npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/workflow-lite-v0.11.1/minglink-dsh-jailbreak-workflow-0.11.1.tgz mcp` |
-| **OpenAI Codex** | MCP Server + `~/.agents/skills` + Live Studio | `codex mcp add jailbreak-workflow -- npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/workflow-lite-v0.11.1/minglink-dsh-jailbreak-workflow-0.11.1.tgz mcp` |
-| **Grok / Cursor / Generic MCP** | Standard stdio MCP + Live Studio | See [`adapters/grok-mcp.json`](./adapters/grok-mcp.json) or run `npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/workflow-lite-v0.11.1/minglink-dsh-jailbreak-workflow-0.11.1.tgz setup grok` |
-| **Standalone Web Studio** | Local Cyber-Frost Studio (HTTP + SSE) | `npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/workflow-lite-v0.11.1/minglink-dsh-jailbreak-workflow-0.11.1.tgz studio` |
+| **DeepSeek Harness** | Native Tab React Flow Plugin | `dsh plugin --profile web add https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/v1.0.0/minglink-dsh-jailbreak-workflow-1.0.0.tgz && dsh web` |
+| **Google Antigravity** | Native Plugin + Sidecar + MCP App | `npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/v1.0.0/minglink-dsh-jailbreak-workflow-1.0.0.tgz setup antigravity --install` |
+| **Claude Code** | MCP Server + `.claude-plugin` + Live Studio | `claude mcp add jailbreak-workflow -- npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/v1.0.0/minglink-dsh-jailbreak-workflow-1.0.0.tgz mcp` |
+| **OpenAI Codex** | MCP Server + `~/.agents/skills` + Live Studio | `codex mcp add jailbreak-workflow -- npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/v1.0.0/minglink-dsh-jailbreak-workflow-1.0.0.tgz mcp` |
+| **Grok / Cursor / Generic MCP** | Standard stdio MCP + Live Studio | See [`adapters/grok-mcp.json`](./adapters/grok-mcp.json) or run `npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/v1.0.0/minglink-dsh-jailbreak-workflow-1.0.0.tgz setup grok` |
+| **Standalone Web Studio** | Local Cyber-Frost Studio (HTTP + SSE) | `npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/v1.0.0/minglink-dsh-jailbreak-workflow-1.0.0.tgz studio` |
 
 <details>
 <summary>📌 Full CLI Reference & DeepSeek Harness Compatibility</summary>
 
 ```bash
 # Start standard stdio MCP server
-npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/workflow-lite-v0.11.1/minglink-dsh-jailbreak-workflow-0.11.1.tgz mcp
+npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/v1.0.0/minglink-dsh-jailbreak-workflow-1.0.0.tgz mcp
 
 # Start standalone Cyber-Frost local Studio (default http://127.0.0.1:4318)
-npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/workflow-lite-v0.11.1/minglink-dsh-jailbreak-workflow-0.11.1.tgz studio
+npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/v1.0.0/minglink-dsh-jailbreak-workflow-1.0.0.tgz studio
 
-# Import a .wflite.zip pack from CLI (auto-installs bundled Skills to ~/.agents/skills)
-npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/workflow-lite-v0.11.1/minglink-dsh-jailbreak-workflow-0.11.1.tgz import ./破甲制作.wflite.zip
+# Import a .jbwf.zip (or legacy .wflite.zip) pack from CLI (auto-installs bundled Skills to ~/.agents/skills)
+npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/v1.0.0/minglink-dsh-jailbreak-workflow-1.0.0.tgz import ./破甲制作.jbwf.zip
 
 # Re-seed built-in starter workflow (破甲制作 v3)
-npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/workflow-lite-v0.11.1/minglink-dsh-jailbreak-workflow-0.11.1.tgz seed --force
+npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/v1.0.0/minglink-dsh-jailbreak-workflow-1.0.0.tgz seed --force
 
 # Sync built-in authoring / run-state / board Skills to ~/.agents/skills
-npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/workflow-lite-v0.11.1/minglink-dsh-jailbreak-workflow-0.11.1.tgz sync-skills
+npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/v1.0.0/minglink-dsh-jailbreak-workflow-1.0.0.tgz sync-skills
 ```
 
 DeepSeek Harness compatibility: `0.2.0` / `0.2.1` (stable, rc, beta) supported; `0.3.x` not yet supported.
@@ -116,9 +116,9 @@ Prerequisite checks, post-install verification, the failure table and uninstall/
 
 | Subsystem | Design | Engineering Benefit |
 |---|---|---|
-| **① Soft-Orchestration Compiler** | One workflow = one React Flow JSON with inline prompts. Compiles into topological waves, conditional edge contracts, per-step task specs (`.workflow-lite/runs/<id>/tasks/`), and YAML `state.yaml` live feedback — executed natively by your AI host. | Zero background scheduler, zero lock/heartbeat infrastructure, full native support for branches, loops, and subagents on any LLM host. |
+| **① Soft-Orchestration Compiler** | One workflow = one React Flow JSON with inline prompts. Compiles into topological waves, conditional edge contracts, per-step task specs (`.jailbreak-workflow/runs/<id>/tasks/`), and YAML `state.yaml` live feedback — executed natively by your AI host. | Zero background scheduler, zero lock/heartbeat infrastructure, full native support for branches, loops, and subagents on any LLM host. |
 | **② Large-Graph Performance & Routing** | Spatial-grid accelerated orthogonal edge routing (bit-exact parity with linear scan), incremental node/state patching without full-canvas recomputation, plus the Cyber-Frost dual-layer HTML+SVG Studio (animated glowing loop edges, spotlight focus mode, 60fps node drag, one-click topological auto-layout, live viewport minimap). | Handles 20–300+ node multi-loop graphs smoothly at full FPS with ~0.5s open time and zero wire spaghetti. |
-| **③ Zero-DSH Bundle Purity & Shared Store** | Build-time `tsdown` purity guards enforce zero `@deepseek-ai/*` runtime imports in `lib/cli.mjs` and `lib/universal.mjs`. All hosts share `~/.dsh/workflow-lite` and `~/.agents/skills` via atomic writes and idempotent preset seeding. | Seamless cross-host interoperability across DSH, Antigravity, Claude Code, Codex, and Grok. |
+| **③ Zero-DSH Bundle Purity & Shared Store** | Build-time `tsdown` purity guards enforce zero `@deepseek-ai/*` runtime imports in `lib/cli.mjs` and `lib/universal.mjs`. All hosts share `~/.dsh/jailbreak-workflow` and `~/.agents/skills` via atomic writes and idempotent preset seeding. | Seamless cross-host interoperability across DSH, Antigravity, Claude Code, Codex, and Grok. |
 | **④ Versioning, Diff & Portable Skill Export** | Snapshot versions with notes, structural/prompt diffs, one-click rollback, and offline `SKILL.md` compilation into `~/.agents/skills`. | Treats complex research methodologies as versioned, diffable, portable engineering artifacts. |
 
 ---
@@ -173,10 +173,10 @@ Prerequisite checks, post-install verification, the failure table and uninstall/
 
 ## 🚀 5-Step Quick Start
 
-1. **Ready Out of the Box**: On first startup, **Jailbreak Craft v3** (`破甲制作`) and its bundled `jailbreak-research` Skill are auto-seeded automatically. To add more packs (e.g. Distillery v2), download from [Minglink/dsh-workflows](https://github.com/Minglink/dsh-workflows) and run `npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/workflow-lite-v0.11.1/minglink-dsh-jailbreak-workflow-0.11.1.tgz import`.
+1. **Ready Out of the Box**: On first startup, **Jailbreak Craft v3** (`破甲制作`) and its bundled `jailbreak-research` Skill are auto-seeded automatically. To add more packs (e.g. Distillery v2), download from [Minglink/dsh-workflows](https://github.com/Minglink/dsh-workflows) and run `npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/v1.0.0/minglink-dsh-jailbreak-workflow-1.0.0.tgz import`.
 2. **Enable Run Status**: Keep live run-state tracking enabled so progress syncs in real time across DSH, Antigravity Side Pane, or local Cyber-Frost Studio.
 3. **Configure Pre-Run Inputs**: Set target Model ID, local API Key, optional Base URL, **Research Architecture (1 of 5)**, and **Target Surface (1 of 5)**.
-4. **Inspect Artifacts**: Preview `recon_profile.md`, `analysis.md`, `verify.md`, `report.md`, and `transfer_back.md` in `.workflow-lite/runs/<instance>/out`.
+4. **Inspect Artifacts**: Preview `recon_profile.md`, `analysis.md`, `verify.md`, `report.md`, and `transfer_back.md` in `.jailbreak-workflow/runs/<instance>/out`.
 5. **Close the Loop**: Feed `transfer_back.md` into **Jailbreak Distillery v2** (`input-feedback`) to synthesize updated `TRANSFER-NOTES.md` tables.
 
 ---

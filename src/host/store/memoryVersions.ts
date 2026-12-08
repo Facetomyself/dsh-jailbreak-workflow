@@ -1,5 +1,5 @@
 /**
- * dsh-workflow-lite — 记忆的版本：`<dataDir>/memory-versions/<id>/`。
+ * dsh-jailbreak-workflow — 记忆的版本：`<dataDir>/memory-versions/<id>/`。
  *
  * 一个版本 = `<n>.json`（元信息）+ `<n>/`（那一刻整个记忆文件夹的拷贝）：
  *

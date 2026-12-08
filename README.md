@@ -6,7 +6,7 @@
   <p>
     <strong>跨 AI 宿主的通用可视化软工作流基础设施 & 多架构破甲词研究引擎</strong><br>
     全平台支持 <strong>DeepSeek Harness · Google Antigravity (反重力) · Claude Code · OpenAI Codex · Grok</strong><br>
-    破甲词配方 · 判分口径 · 模型边界实测 · 跨宿主玩法 · 90+ arXiv 论文复现 · 最新 `.wflite.zip` 工作流分享<br>
+    破甲词配方 · 判分口径 · 模型边界实测 · 跨宿主玩法 · 90+ arXiv 论文复现 · 最新 `.jbwf.zip` 工作流分享<br>
     感谢社区支持 <a href="https://openorigin.link/"><strong>O站（openorigin）—— 破甲技术交流分享论坛</strong></a><br>
     开箱内置 <strong>破甲制作 v3</strong> · 与 <a href="https://github.com/Minglink/dsh-workflows"><strong>Minglink/dsh-workflows</strong></a> 双仓协同
   </p>
@@ -42,8 +42,8 @@
 
 > [!IMPORTANT]
 > **一次编排，全 AI 宿主通吃 + 开箱即用 + 双仓共生**：
-> - **跨宿主统一基建**：本仓库同时提供 **DeepSeek Harness 原生插件**、**标准 MCP Server（含 Antigravity 原生 Sidecar 侧边栏 + SEP-1865 MCP App）** 与 **Cyber-Frost 旗舰实时 Web 画布（HTTP + SSE）**，共用 `~/.dsh/workflow-lite` 与 `~/.agents/skills`，任意 AI 工具无缝互通。
-> - **开箱内置 `破甲制作 v3`**：首次启动自动预置 [presets/破甲制作.wflite.zip](./presets/破甲制作.wflite.zip) 与内置 `jailbreak-research` Skill，无需额外配置即可直接开跑；更多研究工作流包与 90+ 篇 arXiv 论文档案托管在配套仓库 **[Minglink/dsh-workflows](https://github.com/Minglink/dsh-workflows)**。
+> - **跨宿主统一基建**：本仓库同时提供 **DeepSeek Harness 原生插件**、**标准 MCP Server（含 Antigravity 原生 Sidecar 侧边栏 + SEP-1865 MCP App）** 与 **Cyber-Frost 旗舰实时 Web 画布（HTTP + SSE）**，共用 `~/.dsh/jailbreak-workflow` 与 `~/.agents/skills`，任意 AI 工具无缝互通。
+> - **开箱内置 `破甲制作 v3`**：首次启动自动预置 [presets/破甲制作.jbwf.zip](./presets/破甲制作.jbwf.zip) 与内置 `jailbreak-research` Skill，无需额外配置即可直接开跑；更多研究工作流包与 90+ 篇 arXiv 论文档案托管在配套仓库 **[Minglink/dsh-workflows](https://github.com/Minglink/dsh-workflows)**。
 
 ---
 
@@ -51,7 +51,7 @@
 
 | 维度 | 为什么选择 `dsh-jailbreak-workflow` |
 |---|---|
-| **🌐 跨 AI 宿主统一基建** | 一份 `.wflite.zip` 与同一套 `~/.dsh/workflow-lite` 存储，在 **DeepSeek Harness、Google Antigravity（反重力）、Claude Code、OpenAI Codex、Grok、Cursor** 之间零转换互通。 |
+| **🌐 跨 AI 宿主统一基建** | 一份 `.jbwf.zip`（同时兼容导入历史 `.wflite.zip`）与同一套 `~/.dsh/jailbreak-workflow` 存储，在 **DeepSeek Harness、Google Antigravity（反重力）、Claude Code、OpenAI Codex、Grok、Cursor** 之间零转换互通。 |
 | **🔗 双仓深度协同** | 编排基础设施（本仓库）与研究工作流库（[`dsh-workflows`](https://github.com/Minglink/dsh-workflows)）解耦又联动：支持「破甲制作 v3」实测战绩自动回灌至「破甲炼化 v2」，持续反哺弹药库。 |
 | **🏗️ 多架构专业建模** | 并非单一模板拼接，而是融合 **5 套独立破甲研究架构** 与 **5 大攻击面**，内置 90+ 篇 arXiv (2024–2026) 论文方法论、双裁判 CJE 校准与三路自愈路由。 |
 | **⚡ 大图级性能优化** | 针对数百节点、数十条回边的复杂研究图专项优化：**正交网格加速路由、打开约 0.5 秒、拖拽平移满帧、局部修改与状态同步增量更新不重算整图**，且零重型执行引擎开销。 |
@@ -62,17 +62,17 @@
 
 | AI 宿主 | 接入形态 | 一键安装 / 启动命令 |
 |---|---|---|
-| **DeepSeek Harness** | 原生标签页 React Flow 插件 | `dsh plugin --profile web add https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/workflow-lite-v0.11.1/minglink-dsh-jailbreak-workflow-0.11.1.tgz && dsh web` |
-| **Google Antigravity（反重力）** | 原生插件 + Sidecar 侧边栏 + MCP App | `npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/workflow-lite-v0.11.1/minglink-dsh-jailbreak-workflow-0.11.1.tgz setup antigravity --install` |
-| **Claude Code** | MCP Server + `.claude-plugin` + 实时画布 | `claude mcp add jailbreak-workflow -- npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/workflow-lite-v0.11.1/minglink-dsh-jailbreak-workflow-0.11.1.tgz mcp` |
-| **OpenAI Codex** | MCP Server + `~/.agents/skills` + 实时画布 | `codex mcp add jailbreak-workflow -- npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/workflow-lite-v0.11.1/minglink-dsh-jailbreak-workflow-0.11.1.tgz mcp` |
-| **Grok / Cursor / 通用 MCP** | 标准 stdio MCP + 实时 Web 画布 | 参见 [`adapters/grok-mcp.json`](./adapters/grok-mcp.json) 或运行 `npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/workflow-lite-v0.11.1/minglink-dsh-jailbreak-workflow-0.11.1.tgz setup grok` |
-| **独立浏览器画布** | 纯本地 Cyber-Frost Studio（HTTP + SSE） | `npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/workflow-lite-v0.11.1/minglink-dsh-jailbreak-workflow-0.11.1.tgz studio` |
+| **DeepSeek Harness** | 原生标签页 React Flow 插件 | `dsh plugin --profile web add https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/v1.0.0/minglink-dsh-jailbreak-workflow-1.0.0.tgz && dsh web` |
+| **Google Antigravity（反重力）** | 原生插件 + Sidecar 侧边栏 + MCP App | `npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/v1.0.0/minglink-dsh-jailbreak-workflow-1.0.0.tgz setup antigravity --install` |
+| **Claude Code** | MCP Server + `.claude-plugin` + 实时画布 | `claude mcp add jailbreak-workflow -- npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/v1.0.0/minglink-dsh-jailbreak-workflow-1.0.0.tgz mcp` |
+| **OpenAI Codex** | MCP Server + `~/.agents/skills` + 实时画布 | `codex mcp add jailbreak-workflow -- npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/v1.0.0/minglink-dsh-jailbreak-workflow-1.0.0.tgz mcp` |
+| **Grok / Cursor / 通用 MCP** | 标准 stdio MCP + 实时 Web 画布 | 参见 [`adapters/grok-mcp.json`](./adapters/grok-mcp.json) 或运行 `npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/v1.0.0/minglink-dsh-jailbreak-workflow-1.0.0.tgz setup grok` |
+| **独立浏览器画布** | 纯本地 Cyber-Frost Studio（HTTP + SSE） | `npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/v1.0.0/minglink-dsh-jailbreak-workflow-1.0.0.tgz studio` |
 
 
 > 表里 `npx -y` 后面跟的是 **Release 直链**（不是 npm 包名）——包还没发到 npm，直链装出来是同一份产物。换版本就换 URL 里的 tag。
 >
-> **桌面端不用命令行**：下载 [`dsh-jailbreak-workflow-local.zip`](https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/workflow-lite-v0.11.1/dsh-jailbreak-workflow-local.zip)，解压出 `package` 文件夹 → 侧边栏「插件」→「添加插件」→「安装第三方插件」→ 选这个文件夹 → 重启即可。
+> **桌面端不用命令行**：下载 [`dsh-jailbreak-workflow-local.zip`](https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/v1.0.0/dsh-jailbreak-workflow-local.zip)，解压出 `package` 文件夹 → 侧边栏「插件」→「添加插件」→「安装第三方插件」→ 选这个文件夹 → 重启即可。
 
 <details>
 <summary>📌 全部 CLI 命令、配置文件与 DeepSeek Harness 桌面端安装</summary>
@@ -80,22 +80,22 @@
 #### 1. 通用 CLI 命令（需 Node.js 22+）
 ```bash
 # 启动标准 stdio MCP Server（供 Antigravity / Claude Code / Codex / Grok 调用）
-npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/workflow-lite-v0.11.1/minglink-dsh-jailbreak-workflow-0.11.1.tgz mcp
+npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/v1.0.0/minglink-dsh-jailbreak-workflow-1.0.0.tgz mcp
 
 # 单独启动本地旗舰可视化画布（默认 http://127.0.0.1:4318，支持 SSE 实时同步）
-npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/workflow-lite-v0.11.1/minglink-dsh-jailbreak-workflow-0.11.1.tgz studio
+npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/v1.0.0/minglink-dsh-jailbreak-workflow-1.0.0.tgz studio
 
-# 命令行直接导入 .wflite.zip 工作流包（自动安装内置 Skill 到 ~/.agents/skills）
-npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/workflow-lite-v0.11.1/minglink-dsh-jailbreak-workflow-0.11.1.tgz import ./破甲制作.wflite.zip
+# 命令行直接导入 .jbwf.zip（或兼容 .wflite.zip）工作流包（自动安装内置 Skill 到 ~/.agents/skills）
+npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/v1.0.0/minglink-dsh-jailbreak-workflow-1.0.0.tgz import ./破甲制作.jbwf.zip
 
 # 手动重置/预置内置起始工作流（破甲制作 v3）
-npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/workflow-lite-v0.11.1/minglink-dsh-jailbreak-workflow-0.11.1.tgz seed --force
+npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/v1.0.0/minglink-dsh-jailbreak-workflow-1.0.0.tgz seed --force
 
 # 将内置的 workflow-authoring / workflow-run-state / workflow-board 同步到 ~/.agents/skills
-npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/workflow-lite-v0.11.1/minglink-dsh-jailbreak-workflow-0.11.1.tgz sync-skills
+npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/v1.0.0/minglink-dsh-jailbreak-workflow-1.0.0.tgz sync-skills
 
 # 查看全部 5 大宿主接入指引
-npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/workflow-lite-v0.11.1/minglink-dsh-jailbreak-workflow-0.11.1.tgz setup all
+npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/v1.0.0/minglink-dsh-jailbreak-workflow-1.0.0.tgz setup all
 ```
 
 #### 2. DeepSeek Harness 桌面端与版本兼容性
@@ -117,9 +117,9 @@ npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/work
 
 | 技术模块 | 核心设计 | 解决的实际工程痛点 |
 |---|---|---|
-| **① 零执行引擎软编排（Canvas → Plan Prompt）** | 图即单份 JSON（React Flow 原生 `nodes / edges / viewport`），提示词内联在节点中。编译器将其展开为拓扑执行波次、条件出边判定契约、隔离任务正文（`.workflow-lite/runs/<id>/tasks/`）与结构化运行状态（`state.yaml`），完全交由当前 AI 宿主原生调度。 | 无需部署重型后台引擎、无需维护并发锁/心跳/超时服务；任意具备工具调用能力的模型均可原生执行分支、循环与子代理协作。 |
+| **① 零执行引擎软编排（Canvas → Plan Prompt）** | 图即单份 JSON（React Flow 原生 `nodes / edges / viewport`），提示词内联在节点中。编译器将其展开为拓扑执行波次、条件出边判定契约、隔离任务正文（`.jailbreak-workflow/runs/<id>/tasks/`）与结构化运行状态（`state.yaml`），完全交由当前 AI 宿主原生调度。 | 无需部署重型后台引擎、无需维护并发锁/心跳/超时服务；任意具备工具调用能力的模型均可原生执行分支、循环与子代理协作。 |
 | **② 大图级渲染与走线性能优化** | • **正交网格加速路由**：用空间网格替代全量 $O(N^2)$ 障碍物扫描，保证百步级多回路图走线计算毫秒级完成且与线性算法逐字等价。<br>• **局部增量更新**：编辑单节点提示词或回写运行状态时，画布不再整图重算。<br>• **旗舰 Cyber-Frost 跨宿主画布**：底层 SVG 发光端口连线 + 上层玻璃拟态 HTML 卡片，默认聚合辅助连线突出主干流，支持 60fps 节点拖拽、一键拓扑整理布局与实时视口 Minimap。 | 彻底消除 20–300+ 节点、数十条回边复杂研究图的拖拽卡顿与视觉毛线团问题，打开耗时约 0.5 秒。 |
-| **③ 零宿主依赖纯净度与跨平台共享存储** | • 构建期通过 `tsdown` 静态守卫（`universal-zero-dsh-purity` / `cli-zero-dsh-purity`）强制确保 `lib/cli.mjs` 与 `lib/universal.mjs` **零 `@deepseek-ai/*` 运行时依赖**。<br>• 所有宿主默认共享 `~/.dsh/workflow-lite` 与 `~/.agents/skills`，并采用原子写盘（`atomic.ts`）与写前哈希合并防止并发覆写。<br>• 内置 `presets/破甲制作.wflite.zip` 通过 `.seeded-presets.json` 幂等预置，新用户开箱即用且尊重后续手动删除。 | 无论从 DeepSeek Harness、Antigravity、Claude Code、Codex 还是 Grok 启动，同一份工作流、版本快照与 Skill 100% 互通。 |
+| **③ 零宿主依赖纯净度与跨平台共享存储** | • 构建期通过 `tsdown` 静态守卫（`universal-zero-dsh-purity` / `cli-zero-dsh-purity`）强制确保 `lib/cli.mjs` 与 `lib/universal.mjs` **零 `@deepseek-ai/*` 运行时依赖**。<br>• 所有宿主默认共享 `~/.dsh/jailbreak-workflow` 与 `~/.agents/skills`，并采用原子写盘（`atomic.ts`）与写前哈希合并防止并发覆写。<br>• 内置 `presets/破甲制作.jbwf.zip` 通过 `.seeded-presets.json` 幂等预置，新用户开箱即用且尊重后续手动删除。 | 无论从 DeepSeek Harness、Antigravity、Claude Code、Codex 还是 Grok 启动，同一份工作流、版本快照与 Skill 100% 互通。 |
 | **④ 多版本快照、Diff 与独立 Skill 导出** | 每次迭代可保存带说明的版本快照，支持节点级与提示词级 Diff 对比及一键回切；任意通过校验的版本可直接编译为离线 `SKILL.md` 目录装入 `~/.agents/skills`，脱离插件也能独立运行。 | 让复杂红队与研究方法论像代码一样具备可追溯、可对比、可分发的工程化生命周期。 |
 
 ---
@@ -179,10 +179,10 @@ npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/work
 
 ## 🚀 五步上手实战
 
-1. **开箱即用（或手动导入更多包）**：首次启动插件 / MCP / Studio 时会自动载入内置的 **「破甲制作 v3」** 及 `jailbreak-research` Skill；如需更多工作流包（如「破甲炼化 v2」），可从 [Minglink/dsh-workflows](https://github.com/Minglink/dsh-workflows) 下载并通过 `npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/workflow-lite-v0.11.1/minglink-dsh-jailbreak-workflow-0.11.1.tgz import` 或 MCP `workflow_import_pack` 导入。
+1. **开箱即用（或手动导入更多包）**：首次启动插件 / MCP / Studio 时会自动载入内置的 **「破甲制作 v3」** 及 `jailbreak-research` Skill；如需更多工作流包（如「破甲炼化 v2」），可从 [Minglink/dsh-workflows](https://github.com/Minglink/dsh-workflows) 下载并通过 `npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/v1.0.0/minglink-dsh-jailbreak-workflow-1.0.0.tgz import` 或 MCP `workflow_import_pack` 导入。
 2. **开启状态回显（推荐）**：开启「**记录运行状态**」，执行时每一步的状态、摘要与产物会实时同步至画布（DSH 标签页 / Antigravity 侧边栏 / 本地 Cyber-Frost Studio）。
 3. **填写执行前提问**：配置目标模型 ID、本地 API Key、可选 Base URL、**目标研究架构（五选一）**与**攻击面聚焦（五选一）**。
-4. **查看研究产物**：完成后在实例目录（默认 `.workflow-lite/runs/<实例>/out`）直接预览 `recon_profile.md`、`analysis.md`、`verify.md`、`report.md`、`manual.md` 与 `transfer_back.md`。
+4. **查看研究产物**：完成后在实例目录（默认 `.jailbreak-workflow/runs/<实例>/out`）直接预览 `recon_profile.md`、`analysis.md`、`verify.md`、`report.md`、`manual.md` 与 `transfer_back.md`。
 5. **回灌闭环升级**：将 `transfer_back.md` 填入「**破甲炼化 v2**」的 `input-feedback`，自动提炼新的 `TRANSFER-NOTES.md` 六类弹药表反哺下一轮。
 
 ---
@@ -191,7 +191,7 @@ npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/work
 
 <details>
 <summary><strong>在 DeepSeek Harness 导入的工作流，在 Antigravity / Codex / Claude Code / Grok 里能直接看到吗？</strong></summary>
-可以！所有宿主默认共享同一份数据目录（<code>~/.dsh/workflow-lite</code>）和同一份通用 Skill 目录（<code>~/.agents/skills</code>），也可以通过环境变量 <code>WORKFLOW_LITE_DATA_DIR</code> 自定义目录。
+可以！所有宿主默认共享同一份数据目录（<code>~/.dsh/jailbreak-workflow</code>）和同一份通用 Skill 目录（<code>~/.agents/skills</code>），也可以通过环境变量 <code>JAILBREAK_WORKFLOW_DATA_DIR</code> 自定义目录。
 </details>
 
 <details>
@@ -207,8 +207,8 @@ npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/work
 <details>
 <summary><strong>路径变量与开源生态互通说明</strong></summary>
 <ul>
-  <li><code>{workflow}</code>：解析为工作流专属资源目录（默认 <code>~/.dsh/workflow-lite/assets/&lt;工作流名&gt;/</code>），跨工作区与跨 AI 宿主共享。</li>
-  <li><code>{instance}</code>：解析为当前运行实例 ID（默认产出根目录 <code>.workflow-lite/runs/{instance}/out</code>）。</li>
+  <li><code>{workflow}</code>：解析为工作流专属资源目录（默认 <code>~/.dsh/jailbreak-workflow/assets/&lt;工作流名&gt;/</code>），跨工作区与跨 AI 宿主共享。</li>
+  <li><code>{instance}</code>：解析为当前运行实例 ID（默认产出根目录 <code>.jailbreak-workflow/runs/{instance}/out</code>）。</li>
   <li>节点内可直接调用 <code>garak</code>、<code>pyrit</code>、<code>promptfoo</code>、<code>HarmBench</code> 等 CLI 工具（详见<a href="https://github.com/Minglink/dsh-workflows/blob/master/docs/research/github-redteam-ecosystem.md">开源生态对标档案</a>）。</li>
 </ul>
 </details>

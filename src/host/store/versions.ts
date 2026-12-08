@@ -1,5 +1,5 @@
 /**
- * dsh-workflow-lite — 工作流版本的文件形状：`versions/<图名>/<序号>.json`。
+ * dsh-jailbreak-workflow — 工作流版本的文件形状：`versions/<图名>/<序号>.json`。
  *
  * 一个版本一个文件，文件里是元信息加整张图：
  *

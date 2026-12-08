@@ -1,5 +1,5 @@
 /**
- * dsh-workflow-lite — 工作流视图（会话页的一个 tab）：把发动机、画布与各块面板接起来。
+ * dsh-jailbreak-workflow — 工作流视图（会话页的一个 tab）：把发动机、画布与各块面板接起来。
  *
  * 版式：画布铺满，顶栏、步骤库、属性面板、缩放条浮在上面。属性面板只在选中东西时出现。
  * 键盘：快捷键挂在视图根上——视图内任何地方拿到焦点都能冒上来，又出不了这个视图
@@ -40,7 +40,7 @@ import { freeSpot, NODE_H, NODE_W, tidy } from '../model/layout.ts'
 import { type LibraryFocus, type StepSource, starterGraph } from '../model/library.ts'
 import { nodeTitle } from '../model/nodeName.ts'
 import { themeLook, themeStyle } from '../model/themes.ts'
-import { errorMessage, type WorkflowLiteRpc } from '../rpc.ts'
+import { errorMessage, type WorkflowRpc } from '../rpc.ts'
 import { BoardThemeContext } from './boardFrame.ts'
 import { type AddRequest, Canvas } from './Canvas.tsx'
 import { ZoomDock } from './Dock.tsx'
@@ -67,7 +67,7 @@ import { VersionsDialog } from './VersionsDialog.tsx'
 
 /** 客户端入口注入的业务面。 */
 export interface WorkflowViewInjected {
-  rpc: WorkflowLiteRpc
+  rpc: WorkflowRpc
   /** 这个 tab 所在的会话。 */
   sessionId?: string
   /** 会话列表与发消息（「执行」用）；宿主缺相应服务时不给。 */
@@ -82,7 +82,7 @@ export type WorkflowViewProps = PropsRuntime<'conversation.view'> &
   WorkflowViewInjected
 
 /** 步骤库开没开（跨会话记住）。 */
-const LIBRARY_KEY = 'workflow-lite.library'
+const LIBRARY_KEY = 'jailbreak-workflow.library'
 /** 与 CSS 里的 `@container (max-width: 760px)` 同一个断点。 */
 const NARROW = 760
 const LIBRARY_W = 216
@@ -199,7 +199,7 @@ function singleFlight(run: () => Promise<void>): () => Promise<void> {
 }
 
 function Shell(props: {
-  rpc: WorkflowLiteRpc
+  rpc: WorkflowRpc
   t: T
   session: string | undefined
   /** 切到本会话的另一个 tab（执行后切到对话看它跑）。 */
@@ -387,7 +387,7 @@ function Shell(props: {
           // 本会话：切到对话 tab 看它跑（回到工作流 tab 时显示的就是这个实例）。
           seenCurrent.current = started.instance.id
           openRun(started.instance.id)
-          props.openView('chat', 'workflow-lite:run')
+          props.openView('chat', 'jailbreak-workflow:run')
         } else if (!bridge.open(session)) {
           wf.notify(t('launch.sent').replace('{title}', row?.title ?? session))
         }
@@ -929,7 +929,7 @@ function Shell(props: {
         data-dark-theme={theme.dark}
         data-look={look}
         data-testid="wl-root"
-        data-workflow-lite-view=""
+        data-jailbreak-workflow-view=""
         data-library={libraryOpen && runId === null ? 'open' : 'closed'}
         data-panel={panelOpen ? 'open' : 'closed'}
         data-mode={runId === null ? 'template' : 'run'}

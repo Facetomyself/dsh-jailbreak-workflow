@@ -127,7 +127,7 @@ export default defineConfig([
       {
         // Build-time mirror of the module-edge rules: cross-plugin @deepseek-ai
         // value imports are forbidden (type-only imports are erased).
-        name: 'workflow-lite-bundle-purity',
+        name: 'jailbreak-workflow-bundle-purity',
         resolveId(source: string) {
           if (!source.startsWith('@deepseek-ai/')) return null
           if (CLIENT_EXTERNALS.includes(source)) return null
@@ -140,7 +140,7 @@ export default defineConfig([
         // CSS（含 CSS Modules）走 lightningcss：
         // - `*.module.css` 产出哈希化的类名表 + 注入 <style data-plugin>；
         // - 普通 `.css`（例如 React Flow 自己的样式表）只注入、不导出类名表。
-        name: 'workflow-lite-css',
+        name: 'jailbreak-workflow-css',
         resolveId(source: string, importer: string | undefined) {
           if (!source.endsWith('.css')) return null
           let abs: string

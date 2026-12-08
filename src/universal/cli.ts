@@ -4,7 +4,7 @@
  * Commands:
  * - `dsh-workflow mcp`              Start stdio MCP Server (Antigravity / Claude Code / Codex / Grok)
  * - `dsh-workflow studio`           Start standalone local Visual Workflow Studio (HTTP + SSE)
- * - `dsh-workflow import <zip>`     Import a `.wflite.zip` workflow pack + bundled Skills
+ * - `dsh-workflow import <zip>`     Import a `.jbwf.zip` workflow pack + bundled Skills
  * - `dsh-workflow sync-skills`      Install built-in authoring/run-state/board Skills to `~/.agents/skills`
  * - `dsh-workflow setup [host]`     Print ready-to-use setup instructions for Antigravity / Claude / Codex / Grok / DSH
  *
@@ -73,8 +73,8 @@ Usage:
   dsh-workflow studio [--port <port>] [--host <host>] [--data-dir <dir>]
       Start the standalone local Visual Workflow Studio (HTTP + SSE live canvas).
 
-  dsh-workflow import <file.wflite.zip> [--name <name>] [--merge] [--overwrite-skills]
-      Import a .wflite.zip workflow pack and install bundled Skills into ~/.agents/skills.
+  dsh-workflow import <file.jbwf.zip> [--name <name>] [--merge] [--overwrite-skills]
+      Import a .jbwf.zip (or legacy .wflite.zip) workflow pack and install bundled Skills into ~/.agents/skills.
 
   dsh-workflow seed [--force]
       Seed built-in starter workflow(s) (破甲制作 v3) into the shared workflow store.
@@ -203,7 +203,7 @@ async function main(): Promise<void> {
     case 'import': {
       const zipPath = positionals[0]
       if (!zipPath) {
-        console.error('Error: missing <file.wflite.zip> argument')
+        console.error('Error: missing <file.jbwf.zip> argument')
         process.exit(1)
       }
       await runtime.ensureReady()

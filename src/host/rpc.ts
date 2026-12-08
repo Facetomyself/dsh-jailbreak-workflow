@@ -1,5 +1,5 @@
 /**
- * dsh-workflow-lite — 画布的后端路由。
+ * dsh-jailbreak-workflow — 画布的后端路由。
  *
  * 一个 endpoint 一条精确 Fetch 路由，挂在共享 Connection 的 `/api` 通道上
  * （与生态里其它插件同一条路）。载波负责 Host/Origin + 浏览器会话策略，
@@ -33,8 +33,8 @@ import {
   type LineFilter,
   RUN_STAT_MAX,
   routePath,
-  WORKFLOW_LITE_ENDPOINTS,
-  type WorkflowLiteEndpoint,
+  WORKFLOW_ENDPOINTS,
+  type WorkflowEndpoint,
 } from '../shared/wire.ts'
 import { listHostDir, listSkills, readSkill, type SkillViewer } from './hostFs.ts'
 import { exportPack, type PackDeps, scanPack } from './pack/exporter.ts'
@@ -107,8 +107,8 @@ interface DomainError {
  * @param ctx - **已绑定 `connection`** 的子上下文。
  * @param deps - 仓储与数据根。
  */
-export function registerWorkflowLiteRpc(ctx: Context, deps: RpcDeps): void {
-  for (const endpoint of WORKFLOW_LITE_ENDPOINTS) {
+export function registerWorkflowRpc(ctx: Context, deps: RpcDeps): void {
+  for (const endpoint of WORKFLOW_ENDPOINTS) {
     ctx.effect(() => {
       const dispose = ctx.connection.fetch.register({
         path: routePath(endpoint),
@@ -119,14 +119,14 @@ export function registerWorkflowLiteRpc(ctx: Context, deps: RpcDeps): void {
       return () => {
         void dispose()
       }
-    }, `workflow-lite: ${endpoint} Fetch route`)
+    }, `jailbreak-workflow: ${endpoint} Fetch route`)
   }
 }
 
 /** 解码信封 → 分派 → 按标准形状作答。畸形流量给裸 HTTP 状态。 */
 async function serve(
   deps: RpcDeps,
-  endpoint: WorkflowLiteEndpoint,
+  endpoint: WorkflowEndpoint,
   request: Request,
 ): Promise<Response> {
   let body: unknown
@@ -388,7 +388,7 @@ function packDeps(deps: RpcDeps): PackDeps {
 
 async function dispatch(
   deps: RpcDeps,
-  endpoint: WorkflowLiteEndpoint,
+  endpoint: WorkflowEndpoint,
   payload: unknown,
 ): Promise<RpcResult<unknown>> {
   switch (endpoint) {

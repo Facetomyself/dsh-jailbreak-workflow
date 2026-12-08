@@ -8,46 +8,46 @@
 - [CHANGELOG.md](./CHANGELOG.md): Release history.
 
 ## Multi-Host Installation & Adapters
-All hosts share the same workflow store (`~/.dsh/workflow-lite`, overridable via `WORKFLOW_LITE_DATA_DIR`) and cross-agent skills root (`~/.agents/skills`, overridable via `WORKFLOW_LITE_SKILLS_DIR`).
+All hosts share the same workflow store (`~/.dsh/jailbreak-workflow`, overridable via `JAILBREAK_WORKFLOW_DATA_DIR`) and cross-agent skills root (`~/.agents/skills`, overridable via `JAILBREAK_WORKFLOW_SKILLS_DIR`).
 
 - **DeepSeek Harness (Web / Desktop)**:
   - `dsh plugin --profile web add @minglink/dsh-jailbreak-workflow && dsh web`
   - Native tab plugin (`lib/index.mjs` + `lib/client.js`).
 - **Google Antigravity**:
-  - `npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/workflow-lite-v0.11.1/minglink-dsh-jailbreak-workflow-0.11.1.tgz setup antigravity --install`
+  - `npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/v1.0.0/minglink-dsh-jailbreak-workflow-1.0.0.tgz setup antigravity --install`
   - Bundle at [plugins/antigravity/](./plugins/antigravity/) with `plugin.json`, `mcp_config.json`, `skills/jailbreak-workflow/SKILL.md`, `rules/AGENTS.md`, and native Sidecar UI (`sidecars/workflow_panel/`).
 - **Claude Code**:
-  - `claude mcp add jailbreak-workflow -- npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/workflow-lite-v0.11.1/minglink-dsh-jailbreak-workflow-0.11.1.tgz mcp`
+  - `claude mcp add jailbreak-workflow -- npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/v1.0.0/minglink-dsh-jailbreak-workflow-1.0.0.tgz mcp`
   - Plugin manifests at [.claude-plugin/plugin.json](./.claude-plugin/plugin.json) and [.mcp.json](./.mcp.json).
 - **OpenAI Codex**:
-  - `codex mcp add jailbreak-workflow -- npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/workflow-lite-v0.11.1/minglink-dsh-jailbreak-workflow-0.11.1.tgz mcp`
+  - `codex mcp add jailbreak-workflow -- npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/v1.0.0/minglink-dsh-jailbreak-workflow-1.0.0.tgz mcp`
   - TOML config template at [adapters/codex-mcp.toml](./adapters/codex-mcp.toml).
 - **Grok CLI / Cursor / Windsurf / Generic MCP**:
   - JSON config template at [adapters/grok-mcp.json](./adapters/grok-mcp.json).
 - **Standalone Local Visual Studio (Browser)**:
-  - `npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/workflow-lite-v0.11.1/minglink-dsh-jailbreak-workflow-0.11.1.tgz studio` (serves Cyber-Frost live HTTP + SSE canvas on `http://127.0.0.1:4318`).
+  - `npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/v1.0.0/minglink-dsh-jailbreak-workflow-1.0.0.tgz studio` (serves Cyber-Frost live HTTP + SSE canvas on `http://127.0.0.1:4318`).
 
 ## CLI Commands (`dsh-workflow` / `dsh-jailbreak-workflow`)
 - `dsh-workflow mcp [--data-dir <dir>] [--workspace <dir>] [--studio-port <port>]`: Start standard JSON-RPC 2.0 stdio MCP server.
 - `dsh-workflow studio [--port <port>] [--host <host>]`: Start standalone Cyber-Frost visual Studio (HTTP + SSE).
-- `dsh-workflow import <file.wflite.zip> [--name <name>] [--merge] [--overwrite-skills]`: Import a `.wflite.zip` workflow pack and install bundled Skills into `~/.agents/skills`.
-- `dsh-workflow seed [--force]`: Seed built-in starter workflow (`presets/破甲制作.wflite.zip`).
+- `dsh-workflow import <file.jbwf.zip> [--name <name>] [--merge] [--overwrite-skills]`: Import a `.jbwf.zip` (or compatible `.wflite.zip`) workflow pack and install bundled Skills into `~/.agents/skills`.
+- `dsh-workflow seed [--force]`: Seed built-in starter workflow (`presets/破甲制作.jbwf.zip`).
 - `dsh-workflow sync-skills`: Install built-in `workflow-authoring`, `workflow-run-state`, and `workflow-board` Skills into `~/.agents/skills`.
 - `dsh-workflow setup <antigravity|claude|codex|grok|dsh|all> [--install]`: Print or install host integration configs.
 
 ## MCP Tools & Resources (`src/universal/mcpServer.ts`)
-- `workflow_lite`: Full 17-action workflow graph engine (`list`, `read`, `create`, `write_node`, `set_label`, `delete_node`, `connect`, `disconnect`, `rename_workflow`, `delete_workflow`, `save_as_template`, `configure`, `write_resource`, `compile`, `runs`, `resume`, `state`).
+- `jailbreak_workflow`: Full 17-action workflow graph engine (`list`, `read`, `create`, `write_node`, `set_label`, `delete_node`, `connect`, `disconnect`, `rename_workflow`, `delete_workflow`, `save_as_template`, `configure`, `write_resource`, `compile`, `runs`, `resume`, `state`).
 - `workflow_studio`: Opens the Cyber-Frost visual Studio (SEP-1865 MCP App `ui://dsh-workflow/studio.html` in Antigravity `aux_pane` & `global` sidebar, plus live local HTTP + SSE URL for terminal agents).
-- `workflow_import_pack`: Import any `.wflite.zip` pack from disk into the shared store.
+- `workflow_import_pack`: Import any `.jbwf.zip` (or legacy `.wflite.zip`) pack from disk into the shared store.
 - `workflow_export_skill`: Compile a workflow version into a portable standalone `SKILL.md` directory in `~/.agents/skills/<name>`.
 - `workflow_sync_skills`: Sync built-in authoring/runtime skills into `~/.agents/skills/`.
 - Resource `ui://dsh-workflow/studio.html` (`text/html;profile=mcp-app`): Pre-hydrated self-contained Cyber-Frost canvas UI.
 
 ## Technical Architecture Breakdown
-- **Host-Agnostic Core (`src/shared/`, `src/host/store/`, `src/host/pack/`, `src/host/tool/handler.ts`)**: Graph validation, topological dispatch-plan compilation, atomic file storage with pre-write hash merge, `.wflite.zip` packager, and standalone `SKILL.md` exporter.
+- **Host-Agnostic Core (`src/shared/`, `src/host/store/`, `src/host/pack/`, `src/host/tool/handler.ts`)**: Graph validation, topological dispatch-plan compilation, atomic file storage with pre-write hash merge, `.jbwf.zip` packager, and standalone `SKILL.md` exporter.
 - **Zero-DSH Runtime Purity**: Build-time `tsdown` purity guards ensure `lib/universal.mjs` and `lib/cli.mjs` have zero `@deepseek-ai/*` runtime dependencies.
-- **Large-Graph Performance**: Spatial-grid accelerated orthogonal edge routing, incremental node/state updates (~0.5s open, full-FPS pan/zoom on hundreds of nodes), and dual-layer HTML+SVG Cyber-Frost canvas (animated glowing loop edges, spotlight focus, 60fps drag, one-click topological auto-layout, live viewport minimap).
-- **Built-in Starter Preset**: [presets/破甲制作.wflite.zip](./presets/破甲制作.wflite.zip) auto-seeds once per data directory (tracked in `.seeded-presets.json`, respecting user deletion).
+- **Large-Graph Performance**: Spatial-grid accelerated orthogonal edge routing, bounded concurrent I/O with LRU stat/hash caches, linear-time graph compilation, and dual-layer HTML+SVG Cyber-Frost canvas (animated glowing loop edges, spotlight focus, 60fps drag, one-click topological auto-layout, live viewport minimap).
+- **Built-in Starter Preset**: [presets/破甲制作.jbwf.zip](./presets/破甲制作.jbwf.zip) auto-seeds once per data directory (tracked in `.seeded-presets.json`, respecting user deletion).
 
 ## Dual-Repo Companion (`Minglink/dsh-workflows`)
 - Repository: https://github.com/Minglink/dsh-workflows

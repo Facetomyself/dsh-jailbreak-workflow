@@ -1,9 +1,9 @@
 /**
- * dsh-workflow-lite — 编译口径：计划里**跟执行环境有关**的那些话，各写两套。
+ * dsh-jailbreak-workflow — 编译口径：计划里**跟执行环境有关**的那些话，各写两套。
  *
  * - **DSH 口径**（{@link DSH_DIALECT}）：插件里执行。可以点名 DSH 的工具和插件的动作——`subagent`、
  *   Agent Team 的 `spawn_teammate` / `send_message` / `wait_agent`、`create_goal` / `update_goal`、
- *   skill 工具、`workflow_lite` 的 `state` / `resume`。运行状态由插件建好、经 `state` 动作改。
+ *   skill 工具、`jailbreak_workflow` 的 `state` / `resume`。运行状态由插件建好、经 `state` 动作改。
  * - **通用口径**（{@link PORTABLE_DIALECT}）：导出成 skill，在哪个 agent 里跑都行。不点名任何工具和方法，
  *   只说要做成什么（"用你的环境里派子代理的方式"）；运行状态是工作区里的一份 YAML，由模型自己建、自己改。
  *
@@ -85,7 +85,7 @@ export function dshRunStateLines(facts: Pick<RunStateFacts, 'instance' | 'solo'>
     PLAN_SECTIONS.runState,
     `这次执行要记进度：实例 ${code(id)} 的状态插件已经按初始状态建好，用户在画布上实时看着它。`,
     '',
-    `- **用 \`workflow_lite\` 的 \`state\` 动作记，不要直接编辑状态文件。** 插件替你补时间、轮次和流水，改动当场校验，不合法会被拒绝并说明原因；不带改动调用就是查看当前状态。`,
+    `- **用 \`jailbreak_workflow\` 的 \`state\` 动作记，不要直接编辑状态文件。** 插件替你补时间、轮次和流水，改动当场校验，不合法会被拒绝并说明原因；不带改动调用就是查看当前状态。`,
     recorderLine(
       '由你来记。',
       '子代理、队员不调用它——派发时告诉他们做完把结论、判定和产出路径报给你。',
@@ -207,11 +207,11 @@ export const DSH_DIALECT: Dialect = {
 // 通用口径（导出成 skill）
 // ─────────────────────────────────────────────────────────────
 
-/** 通用口径的状态文件（相对工作区）：和默认的产出根目录 `.workflow-lite/runs/{instance}/out` 放在一起。 */
-export const PORTABLE_STATE_FILE = `.workflow-lite/runs/${INSTANCE_VAR}/state.yaml`
+/** 通用口径的状态文件（相对工作区）：和默认的产出根目录 `.jailbreak-workflow/runs/{instance}/out` 放在一起。 */
+export const PORTABLE_STATE_FILE = `.jailbreak-workflow/runs/${INSTANCE_VAR}/state.yaml`
 
 /** 状态文件所在的那一层（找上次没走完的状态文件时看这里）。 */
-const PORTABLE_RUNS_DIR = '.workflow-lite/runs/'
+const PORTABLE_RUNS_DIR = '.jailbreak-workflow/runs/'
 
 /** 派子代理 / 组团队的能力不在时的退路。 */
 const PORTABLE_MODE_FALLBACK = '你的环境做不到时，先告诉用户，再改成你本人逐个执行。'
@@ -292,7 +292,7 @@ export const PORTABLE_DIALECT: Dialect = {
  * 通用口径的计划与任务描述里一个都不能有（`tests/shared/dialect.spec.ts` 守着）。
  */
 export const DSH_ONLY_TERMS = [
-  'workflow_lite',
+  'jailbreak_workflow',
   'workflow-run-state',
   'workflow-board',
   '--board-',

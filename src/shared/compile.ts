@@ -1,5 +1,5 @@
 /**
- * dsh-workflow-lite — 派发计划编译器（产品核心）。
+ * dsh-jailbreak-workflow — 派发计划编译器（产品核心）。
  *
  * **纯函数**：不碰磁盘、不看时钟、不用随机数——同一份 `PlanFacts` + 同一份 `GraphAnalysis`
  * + 同一份可选入参 ⇒ **逐字节相同**的输出。物化载荷是 I/O，不在这里。

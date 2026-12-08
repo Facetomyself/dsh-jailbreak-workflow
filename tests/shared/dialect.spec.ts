@@ -162,7 +162,7 @@ describe('通用口径的运行状态：模型自己建、自己改工作区里�
   })
 
   it('开始时先找上次没走完的；中断后按判定走分支，不按顺序找第一个没做完的', () => {
-    expect(plan).toContain('先看 `.workflow-lite/runs/` 下有没有这个工作流没走完的状态文件')
+    expect(plan).toContain('先看 `.jailbreak-workflow/runs/` 下有没有这个工作流没走完的状态文件')
     expect(plan).toContain('沿用那个编号和那份文件')
     expect(plan).toContain('不要按步骤顺序找第一个没做完的')
   })
@@ -200,7 +200,7 @@ describe('DSH 口径不变：插件里照旧点名工具', () => {
     const { plan } = buildPlan(factsOf(document), analyzeGraph(document), {
       runState: { instance: '20261002-143012-a3f9' },
     })
-    expect(plan).toContain('`workflow_lite` 的 `state` 动作')
+    expect(plan).toContain('`jailbreak_workflow` 的 `state` 动作')
     expect(plan).toContain('`create_goal`')
     expect(plan).toContain('（`subagent` 工具）')
     expect(plan).toContain('`send_message`')

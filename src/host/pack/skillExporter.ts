@@ -1,5 +1,5 @@
 /**
- * dsh-workflow-lite — 把工作流的一个版本导出成 skill（布局见 `shared/skillPack.ts`）。
+ * dsh-jailbreak-workflow — 把工作流的一个版本导出成 skill（布局见 `shared/skillPack.ts`）。
  *
  * 和导出工作流包共用盘点（{@link scanState}）与"打包哪些"的勾选：打包的文件、文件夹、资料目录进
  * `assets/`，打包的 skill 进 `skills/<名>/`，引用的记忆（勾了带内容的）进 `memory/<id>/`。不同的是图不进包——包里是编译好的提示词：

@@ -1,5 +1,5 @@
 /**
- * dsh-workflow-lite — 工作流实例的业务面：建实例、列、读、绑定、删、恢复、保存用户的改动。
+ * dsh-jailbreak-workflow — 工作流实例的业务面：建实例、列、读、绑定、删、恢复、保存用户的改动。
  *
  * 工具（`compile` / `resume` / `runs` / `state`）与画布 RPC（`run/*`）共用这一层。状态文件只有插件写：
  * 模型经 `state` 动作改（插件补时间、轮次、流水，改完校验），用户经画布改（逐字段核对冲突）。
@@ -217,8 +217,8 @@ const fail = <T>(
 })
 
 const HEADER = [
-  ' workflow-lite 运行状态（字段含义见 skill workflow-run-state）。',
-  ' 由插件维护：模型用 workflow_lite 的 state 动作改，用户在画布上改。不要直接编辑这个文件。',
+  ' jailbreak-workflow 运行状态（字段含义见 skill workflow-run-state）。',
+  ' 由插件维护：模型用 jailbreak_workflow 的 state 动作改，用户在画布上改。不要直接编辑这个文件。',
 ].join('\n')
 
 /** 状态 → YAML 文本（长摘要不折行，纯数字的字符串自动加引号）。 */
@@ -381,10 +381,10 @@ export function startPrompt(record: InstanceRecord): string {
   const state =
     record.statePath === undefined
       ? ''
-      : `，并按计划里「运行状态」一段用 workflow_lite 的 state 动作（instance=${record.id}）记录进度`
+      : `，并按计划里「运行状态」一段用 jailbreak_workflow 的 state 动作（instance=${record.id}）记录进度`
   return [
     `执行工作流「${record.workflow}」（实例 ${record.id}）。`,
-    `请调用 workflow_lite：action=resume，instance=${record.id}，拿到计划后按计划执行${state}。`,
+    `请调用 jailbreak_workflow：action=resume，instance=${record.id}，拿到计划后按计划执行${state}。`,
   ].join('\n')
 }
 
@@ -499,7 +499,7 @@ export class RunService {
    * 编译成功之后建实例（`compile` 的 `prepareRun`）：
    * 本会话当前实例是同一张图、同一个 `planId`、而且还没开始过时直接复用（模型重复编译不会留下一堆空实例）。
    *
-   * 快照里的产出根目录定死：没配就是默认的 `.workflow-lite/runs/<实例 id>/out`，`{instance}` 换成实例 id。
+   * 快照里的产出根目录定死：没配就是默认的 `.jailbreak-workflow/runs/<实例 id>/out`，`{instance}` 换成实例 id。
    * 实例的 `planId` 按快照算（`resume` 从快照重编，两边对得上）。
    */
   async prepare(input: {
@@ -2051,14 +2051,14 @@ export class RunService {
       graphLines.length === 0
         ? '请先重新读取状态文件，按最新状态调整接下来的执行：用户指定了下一步就先做它，改回 pending 的步骤要重新执行，skipped 的不再执行，顶层是 waiting 就停下来问用户、cancelled 就结束。之后照常维护状态文件（改之前先重新读）。'
         : [
-            `图已经变了：先调用 workflow_lite（action=resume，instance=${record.id}）拿最新的计划，按新计划接着做——`,
+            `图已经变了：先调用 jailbreak_workflow（action=resume，instance=${record.id}）拿最新的计划，按新计划接着做——`,
             '做完的步骤不用重做（除非状态被改回 pending），新加的步骤按计划的顺序补上，删掉的不再做；各步骤的任务描述文件已经换成新的。',
             record.statePath === undefined
               ? ''
               : '用户指定了下一步就先做它，顶层是 waiting 就停下来问用户、cancelled 就结束。之后照常维护状态。',
           ].join('')
     const body = [
-      `[workflow-lite] 用户在画布上修改了${what}${change.where === undefined ? '' : `，已写入 ${change.where}`}`,
+      `[jailbreak-workflow] 用户在画布上修改了${what}${change.where === undefined ? '' : `，已写入 ${change.where}`}`,
       `实例 ${record.id} · 工作流 ${record.workflow}`,
       '',
       ...sections,

@@ -1,5 +1,5 @@
 /**
- * dsh-workflow-lite — 文件格式、线格式与校验词汇表。
+ * dsh-jailbreak-workflow — 文件格式、线格式与校验词汇表。
  *
  * 事实源是 `workflows/<图名>.json`：React Flow 原生三件套 `{ nodes, edges, viewport }`
  * 加我们自己的 `data`。本模块**只放类型与常量，不 import 任何 DSH 包、不含副作用**，
@@ -534,10 +534,10 @@ export interface ValidationProblem {
 }
 
 // ─────────────────────────────────────────────────────────────
-// 工具线格式（唯一工具 workflow_lite，17 个 action，见 {@link ACTIONS}）
+// 工具线格式（唯一工具 jailbreak_workflow，17 个 action，见 {@link ACTIONS}）
 // ─────────────────────────────────────────────────────────────
 
-export const TOOL_NAME = 'workflow_lite'
+export const TOOL_NAME = 'jailbreak_workflow'
 
 export const ACTIONS = [
   'list',

@@ -88,7 +88,7 @@ describe('universal multi-host runtime, MCP server & Studio', () => {
       (listedTools?.result as { tools?: { name: string; _meta?: unknown }[] } | undefined)?.tools ??
       []
     expect(tools.map((t) => t.name)).toEqual([
-      'workflow_lite',
+      'jailbreak_workflow',
       'workflow_studio',
       'workflow_import_pack',
       'workflow_export_skill',

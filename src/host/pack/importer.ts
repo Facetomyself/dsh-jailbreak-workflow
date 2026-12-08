@@ -1,5 +1,5 @@
 /**
- * dsh-workflow-lite — 导入：解开上传的包、校验（{@link openPack}），给出预览（{@link inspectPack}），
+ * dsh-jailbreak-workflow — 导入：解开上传的包、校验（{@link openPack}），给出预览（{@link inspectPack}），
  * 按用户的决定落盘（{@link applyPack}）。
  *
  * 解包这一步就挡掉坏包：条目路径不安全（zip-slip）、总大小 / 文件数超限、清单与文件对不上（哈希）、

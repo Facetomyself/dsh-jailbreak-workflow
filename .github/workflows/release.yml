@@ -1,13 +1,13 @@
 name: release
 
 # 打 tag 即发布：构建 → 全套门禁 → npm（带 provenance）→ GitHub Release。
-# tag 约定见 AGENTS.md「发布与推送」：workflow-lite-v<ver>。
+# tag 约定见 AGENTS.md「发布与推送」：v<ver>。
 # 需要仓库 secret NPM_TOKEN（npmjs 官方源的 automation token）；
 # 没有 token 时只跑门禁与打包检查，不发布，并在日志里明说原因。
 on:
   push:
     tags:
-      - 'workflow-lite-v*'
+      - 'v*'
   workflow_dispatch:
     inputs:
       publish:

@@ -1,5 +1,5 @@
 /**
- * dsh-workflow-lite — 记忆库：`<dataDir>/memories/`。
+ * dsh-jailbreak-workflow — 记忆库：`<dataDir>/memories/`。
  *
  * 一条记忆 = `<id>.json`（元数据）+ `<id>/`（一份 skill 文件夹，图里写 `{memory}/<id>`，执行时模型直接读写）。
  * 本模块管增删改、列表（连同哪些工作流在用）和只读浏览；版本在 `memoryVersions.ts`。

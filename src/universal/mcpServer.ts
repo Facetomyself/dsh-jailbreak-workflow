@@ -17,9 +17,9 @@ import {
   renderError,
   renderSuccess,
   type ToolErrorValue,
-  DESCRIPTION as WORKFLOW_LITE_DESCRIPTION,
-  PARAMETERS as WORKFLOW_LITE_PARAMETERS,
-  type WorkflowLiteArgs,
+  DESCRIPTION as WORKFLOW_TOOL_DESCRIPTION,
+  PARAMETERS as WORKFLOW_TOOL_PARAMETERS,
+  type WorkflowToolArgs,
 } from '../host/tool/handler.ts'
 import { pluginVersion } from '../host/version.ts'
 import { TOOL_NAME } from '../shared/types.ts'
@@ -69,10 +69,10 @@ function toJsonSchema(node: unknown): Record<string, unknown> {
   return out
 }
 
-function workflowLiteInputSchema(): Record<string, unknown> {
+function workflowToolInputSchema(): Record<string, unknown> {
   const properties: Record<string, unknown> = {}
   const required: string[] = []
-  for (const [key, spec] of Object.entries(WORKFLOW_LITE_PARAMETERS)) {
+  for (const [key, spec] of Object.entries(WORKFLOW_TOOL_PARAMETERS)) {
     properties[key] = toJsonSchema(spec)
     if ('required' in spec && spec.required === true) {
       required.push(key)
@@ -117,8 +117,8 @@ export function createUniversalMcpHandler(
   const tools = [
     {
       name: TOOL_NAME,
-      description: WORKFLOW_LITE_DESCRIPTION,
-      inputSchema: workflowLiteInputSchema(),
+      description: WORKFLOW_TOOL_DESCRIPTION,
+      inputSchema: workflowToolInputSchema(),
     },
     {
       name: 'workflow_studio',
@@ -147,15 +147,15 @@ export function createUniversalMcpHandler(
     },
     {
       name: 'workflow_import_pack',
-      title: 'Import .wflite.zip Workflow Pack',
+      title: 'Import Workflow Pack (.jbwf.zip)',
       description:
-        'Import a `.wflite.zip` workflow pack (e.g. from Minglink/dsh-workflows) into the shared workflow store and install its bundled Skills into `~/.agents/skills`.',
+        'Import a `.jbwf.zip` (or compatible `.wflite.zip`) workflow pack into the shared workflow store and install its bundled Skills into `~/.agents/skills`.',
       inputSchema: {
         type: 'object',
         properties: {
           path: {
             type: 'string',
-            description: 'Path to the `.wflite.zip` file on disk.',
+            description: 'Path to the `.jbwf.zip` workflow pack file on disk.',
           },
           name: {
             type: 'string',
@@ -241,7 +241,7 @@ export function createUniversalMcpHandler(
     await runtime.ensureReady()
 
     if (name === TOOL_NAME) {
-      const value = await runtime.callTool(args as unknown as WorkflowLiteArgs)
+      const value = await runtime.callTool(args as unknown as WorkflowToolArgs)
       const isErr = typeof value === 'object' && value !== null && 'error' in value
       const block = isErr ? renderError(value as ToolErrorValue) : renderSuccess(value)
       return {
@@ -280,7 +280,9 @@ export function createUniversalMcpHandler(
         ...(studioUrl ? [`Live Web Canvas: ${studioUrl}`] : []),
         ...(focusName
           ? [`Focused workflow: ${focusName}`]
-          : ['No workflows yet — use workflow_import_pack or workflow_lite(action="create").']),
+          : [
+              'No workflows yet — use workflow_import_pack or jailbreak_workflow(action="create").',
+            ]),
       ]
       return {
         content: [{ type: 'text', text: lines.join('\n') }],

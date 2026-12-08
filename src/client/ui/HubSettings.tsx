@@ -1,5 +1,5 @@
 /**
- * dsh-workflow-lite — 工作流中心「设置」页：最上面是外观（配色主题，点了就换），
+ * dsh-jailbreak-workflow — 工作流中心「设置」页：最上面是外观（配色主题，点了就换），
  * 下面是插件自己的几项设置，分「存储 / 画布 / 模型」三组。
  *
  * - 改在草稿上，底下浮出一条「有 N 处改动还没保存 · 放弃 · 保存」，点保存才写；
@@ -15,7 +15,7 @@ import { type PluginConfigKey, RESTART_CONFIG_KEYS } from '../../shared/wire.ts'
 import type { ConfigDraft, PluginConfigState } from '../app/usePluginConfig.ts'
 import { LABEL, usePluginConfig } from '../app/usePluginConfig.ts'
 import type { LocaleKey, T } from '../i18n.ts'
-import type { WorkflowLiteRpc } from '../rpc.ts'
+import type { WorkflowRpc } from '../rpc.ts'
 import hub from './hub.module.css'
 import css from './hubSettings.module.css'
 import { Icon, type IconName } from './Icon.tsx'
@@ -43,7 +43,7 @@ const ICON: Record<PluginConfigKey, IconName> = {
 
 export function HubSettings(props: {
   t: T
-  rpc: WorkflowLiteRpc
+  rpc: WorkflowRpc
   /** 保存成功：画布要用的上限、自动保存等待跟着换。 */
   onSaved(): void
 }): React.JSX.Element {

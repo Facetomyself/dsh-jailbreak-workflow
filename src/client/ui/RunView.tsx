@@ -1,5 +1,5 @@
 /**
- * dsh-workflow-lite — 工作流实例视图。
+ * dsh-jailbreak-workflow — 工作流实例视图。
  *
  * 和模板是同一张图、同一套画布：每张步骤卡挂上运行状态，走过的线亮、没走过的淡。
  * 状态和图都能改，而且要顺手——卡片上的状态小标一点就改状态，右栏就地改字段；图和模板里一样拖、连、加、删，
@@ -65,7 +65,7 @@ import {
   withDraftLog,
 } from '../model/runDraft.ts'
 import { lockedSteps } from '../model/runGraph.ts'
-import type { WorkflowLiteRpc } from '../rpc.ts'
+import type { WorkflowRpc } from '../rpc.ts'
 import {
   type AddRequest,
   Canvas,
@@ -107,7 +107,7 @@ import ui from './ui.module.css'
 
 export interface RunViewProps {
   t: T
-  rpc: WorkflowLiteRpc
+  rpc: WorkflowRpc
   session: string | undefined
   id: string
   runs: Runs
@@ -956,7 +956,7 @@ export function RunView(props: RunViewProps): React.JSX.Element {
 
 function RunPanel(props: {
   t: T
-  rpc: WorkflowLiteRpc
+  rpc: WorkflowRpc
   instance: string
   current: Run
   doc: WorkflowDocument

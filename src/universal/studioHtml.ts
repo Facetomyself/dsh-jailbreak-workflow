@@ -1163,7 +1163,7 @@ export function renderStudioHtml(options: StudioHtmlOptions = {}): string {
 
     const wfList = $('wf-list');
     if (!state.workflows.length) {
-      wfList.innerHTML = '<div class="empty-state">暂无工作流<br>可导入 .wflite.zip 或让 AI 创建</div>';
+      wfList.innerHTML = '<div class="empty-state">暂无工作流<br>可导入 .jbwf.zip 或让 AI 创建</div>';
     } else {
       wfList.innerHTML = '';
       for (const wf of state.workflows) {

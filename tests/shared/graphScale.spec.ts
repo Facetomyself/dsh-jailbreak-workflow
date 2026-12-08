@@ -191,7 +191,7 @@ function buildLargeReverseWorkflow(stages = 100): WorkflowDocument {
     nodes,
     edges,
     viewport: { x: 0, y: 0, zoom: 1 },
-    settings: { outputRoot: '.workflow-lite/runs/test/out', mode: 'subagent', runState: true },
+    settings: { outputRoot: '.jailbreak-workflow/runs/test/out', mode: 'subagent', runState: true },
   }
 }
 

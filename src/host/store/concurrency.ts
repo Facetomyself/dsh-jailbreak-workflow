@@ -1,5 +1,5 @@
 /**
- * dsh-workflow-lite — 宿主侧磁盘 I/O 并发限流与 racy-stat 辅助。
+ * dsh-jailbreak-workflow — 宿主侧磁盘 I/O 并发限流与 racy-stat 辅助。
  *
  * 上百到上千份工作流 / 运行实例同时扫描时，无界 `Promise.all` 在 Windows 上容易把文件句柄或
  * libuv 线程池打满（`EMFILE` / 抖动）；统一经 {@link mapLimit} 限流。

@@ -1,5 +1,5 @@
 /**
- * dsh-workflow-lite — 导出：盘点选中版本里的资源（{@link scanPack}），按用户勾的打成 zip（{@link exportPack}）。
+ * dsh-jailbreak-workflow — 导出：盘点选中版本里的资源（{@link scanPack}），按用户勾的打成 zip（{@link exportPack}）。
  *
  * 只导出**存成了版本的**内容。资源分几种：
  * - 绝对路径的文件、文件夹（只被读的）：可以打包，打进 `assets/`，包里那几个版本的图改写成 `{workflow}/…`

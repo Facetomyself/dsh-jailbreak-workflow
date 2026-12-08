@@ -1,10 +1,10 @@
 /**
- * dsh-workflow-lite — 工作流实例：落盘位置与实例索引。
+ * dsh-jailbreak-workflow — 工作流实例：落盘位置与实例索引。
  *
  * 落盘位置：
  * - `<dataDir>/instances.json`：实例索引，全局一份，**只有插件写**（进程内写锁 + 原子写）；
  * - `<dataDir>/runs/<实例 id>/graph.json`：建实例那一刻的图快照，建立后只读；
- * - **实例目录** `<工作区>/.workflow-lite/runs/<实例 id>/`（拿不到工作区时退到 `<dataDir>/runs/<实例 id>/`）：
+ * - **实例目录** `<工作区>/.jailbreak-workflow/runs/<实例 id>/`（拿不到工作区时退到 `<dataDir>/runs/<实例 id>/`）：
  *   `state.yaml` 状态（插件写：模型经 `state` 动作、用户经画布）、`tasks/` 各步骤的任务描述、
  *   `out/` 默认的产出根目录。早先的实例状态文件在 `runs/<实例 id>.yaml`，索引里记着绝对路径，照旧能读。
  *
@@ -24,11 +24,11 @@ import { isStatStable, sha256Text } from '../store/concurrency.ts'
 export const INSTANCES_FILE = 'instances.json'
 export const RUNS_DIR = 'runs'
 /** 工作区里放实例目录的地方（隐藏目录，里面放一个忽略一切的 `.gitignore`）。 */
-export const WORKSPACE_RUNS_DIR = join('.workflow-lite', 'runs')
+export const WORKSPACE_RUNS_DIR = join('.jailbreak-workflow', 'runs')
 /** 实例目录里放任务描述的子目录。 */
 export const TASKS_DIR = 'tasks'
 
-/** 工作区里 `.workflow-lite/` 放一个忽略一切的 `.gitignore`（状态、任务描述、默认产出都不进版本库）。 */
+/** 工作区里 `.jailbreak-workflow/` 放一个忽略一切的 `.gitignore`（状态、任务描述、默认产出都不进版本库）。 */
 export async function ensureWorkspaceIgnore(cwd: string): Promise<void> {
   const file = join(cwd, WORKSPACE_RUNS_DIR, '..', '.gitignore')
   if ((await readFileText(file)) !== null) return

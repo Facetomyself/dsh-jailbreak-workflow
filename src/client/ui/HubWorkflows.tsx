@@ -1,5 +1,5 @@
 /**
- * dsh-workflow-lite — 工作流中心「工作流」页：左边全部工作流，右边选中那张的版本（{@link VersionList}）。
+ * dsh-jailbreak-workflow — 工作流中心「工作流」页：左边全部工作流，右边选中那张的版本（{@link VersionList}）。
  *
  * 哪张都能直接看、存、切版本，改名、删除也在左边那一行上（{@link HubWorkflowList}），
  * 不用先在编辑页打开它；要编辑就点「打开」。
@@ -17,7 +17,7 @@ import type { WorkflowEntry } from '../../shared/types.ts'
 import type { T } from '../i18n.ts'
 import { matchesWords, searchWords } from '../model/search.ts'
 import { shortTime } from '../model/time.ts'
-import { errorMessage, type WorkflowLiteRpc } from '../rpc.ts'
+import { errorMessage, type WorkflowRpc } from '../rpc.ts'
 import { HubExport, type PackScope } from './HubExport.tsx'
 import { HubImport } from './HubImport.tsx'
 import { HubSearch } from './HubSearch.tsx'
@@ -38,7 +38,7 @@ type Pane = 'versions' | 'export' | 'import'
 
 export function HubWorkflows(props: {
   t: T
-  rpc: WorkflowLiteRpc
+  rpc: WorkflowRpc
   /** 编辑页正开着的那张。 */
   current: string | null
   /** 看 skill 时站在哪个会话、哪个工作区（导入导出盘点 skill 用）。 */

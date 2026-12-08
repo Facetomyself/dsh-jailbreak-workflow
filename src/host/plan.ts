@@ -1,5 +1,5 @@
 /**
- * dsh-workflow-lite — 编译编排。
+ * dsh-jailbreak-workflow — 编译编排。
  *
  * 纯函数编译器（`shared/compile.ts`）不认识磁盘；这一层负责**把它需要的东西凑齐**：
  * 图（从仓储读，或实例的快照）、任务描述的路径、以及该图的校验结论（警告进「注意事项」）。
@@ -121,7 +121,7 @@ export async function compileDocument(
   const instance = options.instance
   const id = instance?.id ?? INSTANCE_VAR
   const dir = instance?.dir ?? instanceDir(dataDir, INSTANCE_VAR, cwd)
-  // 产出根目录：没配用默认值（`.workflow-lite/runs/{instance}/out`），有实例就换上实例 id。
+  // 产出根目录：没配用默认值（`.jailbreak-workflow/runs/{instance}/out`），有实例就换上实例 id。
   const root =
     instance === undefined ? rootOf(document.settings) : bindRoot(rootOf(document.settings), id)
   // 工作流目录里的文件（`{workflow}/…`）、记忆库里的（`{memory}/…`）换成绝对路径：执行者拿到的是这台机器上实际的位置。

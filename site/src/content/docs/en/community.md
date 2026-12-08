@@ -11,7 +11,7 @@ The official community. This is where the discussion happens:
 - Scoring rubrics, soft-refusal triple checks and dual-judge calibration — the **evaluation details**
 - per-model boundary measurements and degradation signatures
 - cross-host practice on Antigravity / Codex / Claude Code / DSH
-- the latest `.wflite.zip` packs and 90+ arXiv reproductions
+- the latest `.jbwf.zip` packs and 90+ arXiv reproductions
 
 **Forum**: <https://openorigin.link/> · **Official QQ group**: `1139440802`
 

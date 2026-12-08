@@ -28,11 +28,11 @@ echo "$env:DSH_PROFILE_DIR"   # 该 profile 的目录，插件装到这里
 ### A. 从 GitHub Release 装（推荐，不需要 npm 账号）
 
 ```bash
-dsh plugin --profile "$env:DSH_PROFILE" add https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/workflow-lite-v0.11.1/minglink-dsh-jailbreak-workflow-0.11.1.tgz
+dsh plugin --profile "$env:DSH_PROFILE" add https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/v1.0.0/minglink-dsh-jailbreak-workflow-1.0.0.tgz
 dsh web
 ```
 
-版本按 URL 里的 tag 固定（`workflow-lite-v0.11.0`）。升版本时把 URL 换成新的 tag 即可；
+版本按 URL 里的 tag 固定（`v1.0.0`）。升版本时把 URL 换成新的 tag 即可；
 查历史版本：[Releases](https://github.com/Minglink/dsh-jailbreak-workflow/releases)。
 
 ### B. 从 npm 装（尚未发布）
@@ -54,7 +54,7 @@ dsh plugin --profile "$env:DSH_PROFILE" add @minglink/dsh-jailbreak-workflow   #
 
 ### A. 本地目录（推荐，最稳）
 
-1. 下载打包好的压缩包：[`dsh-jailbreak-workflow-local.zip`](https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/workflow-lite-v0.11.1/dsh-jailbreak-workflow-local.zip)
+1. 下载打包好的压缩包：[`dsh-jailbreak-workflow-local.zip`](https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/v1.0.0/dsh-jailbreak-workflow-local.zip)
 2. 解压，得到一个名为 **`package`** 的文件夹，里面有 `package.json`。
 3. 侧边栏「**插件**」→「**添加插件**」→「**安装第三方插件**」→ 选择**这个 `package` 文件夹**。
 4. **重启** DeepSeek Harness。
@@ -83,7 +83,7 @@ npm 上还没有这个包，现在会报 404。等发布了才用这条。
 
 1. **配置里能看到**：`dsh --profile "$env:DSH_PROFILE" --dump-config`，输出里应出现 `dsh-jailbreak-workflow`。
 2. **标签页出现**：新建会话，页顶出现「**工作流**」标签。
-3. **数据目录可写**：`~/.dsh/workflow-lite` 存在且可写（首次启动自动建；被别的程序占住或只读会失败）。
+3. **数据目录可写**：`~/.dsh/jailbreak-workflow` 存在且可写（首次启动自动建；被别的程序占住或只读会失败）。
 
 任一步不过，先看下面的失败对照，再进[常见问题](/dsh-jailbreak-workflow/faq/)。
 
@@ -98,7 +98,7 @@ npm 上还没有这个包，现在会报 404。等发布了才用这条。
 | 报 `Unsupported engine` / peer 冲突 | Node < 22，或 DSH 是 0.3.x | 升 Node 到 22+；0.3.x 先降回 0.2.x |
 | 标签在但画布空白、控制台 404 | 客户端资源没被加载（缓存或半装） | 硬刷新（`Ctrl+F5`）；仍空就卸载重装 |
 | `EACCES` / `EPERM` 写 profile 失败 | profile 目录权限或被杀软锁 | 关掉占用进程，确认 `%USERPROFILE%\.dsh\profiles` 可写后重试 |
-| 写 `~/.dsh/workflow-lite` 失败 | 数据目录指向只读位置 | 在「插件设置 → 数据目录」改回 `~/.dsh/workflow-lite` |
+| 写 `~/.dsh/jailbreak-workflow` 失败 | 数据目录指向只读位置 | 在「插件设置 → 数据目录」改回 `~/.dsh/jailbreak-workflow` |
 
 
 ## 卸载与回滚
@@ -111,7 +111,7 @@ dsh plugin --profile "$env:DSH_PROFILE" remove @minglink/dsh-jailbreak-workflow
 
 | 想清掉 | 位置 | 说明 |
 |---|---|---|
-| 工作流、版本、运行记录 | `~/.dsh/workflow-lite` | 先整目录复制备份，再删 |
+| 工作流、版本、运行记录 | `~/.dsh/jailbreak-workflow` | 先整目录复制备份，再删 |
 | 插件写入的 Skill | `~/.agents/skills` 下本插件装的条目 | 只删自己装的那几个，别删整个目录 |
 
 装回旧版：`dsh plugin --profile "$env:DSH_PROFILE" add @minglink/dsh-jailbreak-workflow@<版本>`。
@@ -121,9 +121,9 @@ dsh plugin --profile "$env:DSH_PROFILE" remove @minglink/dsh-jailbreak-workflow
 Antigravity / Claude Code / Codex / Grok 用 MCP 形态接，不需要安装插件：
 
 ```bash
-npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/workflow-lite-v0.11.1/minglink-dsh-jailbreak-workflow-0.11.1.tgz mcp
+npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/v1.0.0/minglink-dsh-jailbreak-workflow-1.0.0.tgz mcp
 ```
 
-各宿主的具体注册写法跑 `npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/workflow-lite-v0.11.1/minglink-dsh-jailbreak-workflow-0.11.1.tgz setup all` 看。
+各宿主的具体注册写法跑 `npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/v1.0.0/minglink-dsh-jailbreak-workflow-1.0.0.tgz setup all` 看。
 
 下一步：[创建第一个工作流](/dsh-jailbreak-workflow/start/first-workflow/)。

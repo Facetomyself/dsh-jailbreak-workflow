@@ -1,5 +1,5 @@
 /**
- * dsh-workflow-lite — 文件仓储：唯一的副作用边界。
+ * dsh-jailbreak-workflow — 文件仓储：唯一的副作用边界。
  *
  * 这一层兑现四条硬规矩：
  * 1. **单文件原子写**——一切写入都经 `atomic.writeFileAtomic`；
@@ -202,7 +202,7 @@ export type DocumentValidator = (
 ) => ValidationProblem[]
 
 export interface RepositoryOptions {
-  /** 数据根目录（Config 的 `dataDir`，默认 `~/.dsh/workflow-lite`）。 */
+  /** 数据根目录（Config 的 `dataDir`，默认 `~/.dsh/jailbreak-workflow`）。 */
   dataDir: string
   /** 见 {@link DocumentValidator}。 */
   validate?: DocumentValidator
@@ -1774,7 +1774,7 @@ class FileRepository implements Repository {
 
   /**
    * 改工作流设置。给了的字段才改：`outputRoot` 空串 = 清除（回到默认的
-   * `.workflow-lite/runs/{instance}/out`）、`.` = 工作区根，`mode` / `reuse` 给 `'auto'` = 清除。
+   * `.jailbreak-workflow/runs/{instance}/out`）、`.` = 工作区根，`mode` / `reuse` 给 `'auto'` = 清除。
    */
   async configure(workflow: string, patch: SettingsPatch): Promise<Outcome<WriteResult>> {
     return this.mutate(workflow, async (document) => {

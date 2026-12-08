@@ -1,5 +1,5 @@
 /**
- * dsh-workflow-lite — 画布 ↔ host 的线格式。
+ * dsh-jailbreak-workflow — 画布 ↔ host 的线格式。
  *
  * 画布与 host 走**共享 Connection 的 `/api` 通道**（与生态里其它插件同一条路）：
  * host 侧一个 endpoint 注册一条精确 Fetch 路由，客户端用 `connection.rpc.call` 调。
@@ -64,10 +64,10 @@ import type {
 export const API_CHANNEL = '/api'
 
 /** 本插件在 `/api` 下的命名空间（＝ `/api/<namespace>/<endpoint>` 里的那一段）。 */
-export const WORKFLOW_LITE_CHANNEL = 'workflow-lite'
+export const WORKFLOW_CHANNEL = 'jailbreak-workflow'
 
 /** 画布用到的端点。**只列画布真用得上的**——模型那条路走工具，不走 RPC。 */
-export const WORKFLOW_LITE_ENDPOINTS = [
+export const WORKFLOW_ENDPOINTS = [
   'graph/list',
   'graph/load',
   'graph/save',
@@ -132,25 +132,25 @@ export const WORKFLOW_LITE_ENDPOINTS = [
   'pack/skillImage',
 ] as const
 
-export type WorkflowLiteEndpoint = (typeof WORKFLOW_LITE_ENDPOINTS)[number]
+export type WorkflowEndpoint = (typeof WORKFLOW_ENDPOINTS)[number]
 
 /**
  * 线方法名（＝ RPC 信封里的 `method`，也是通道内的相对路径）：`<namespace>/<endpoint>`。
  *
  * **不要再拼上通道名**：载波自己会把 `<channel>/<endpoint>` 拼起来，
- * 这里多带一段就会变成 `workflow-lite/workflow-lite/graph/list` 而被拒。
+ * 这里多带一段就会变成 `jailbreak-workflow/jailbreak-workflow/graph/list` 而被拒。
  */
-export function endpointName(endpoint: WorkflowLiteEndpoint): string {
-  return `${WORKFLOW_LITE_CHANNEL}/${endpoint}`
+export function endpointName(endpoint: WorkflowEndpoint): string {
+  return `${WORKFLOW_CHANNEL}/${endpoint}`
 }
 
 /** 路由路径（host 侧注册用）：`<channel>/<method>`。 */
-export function routePath(endpoint: WorkflowLiteEndpoint): string {
+export function routePath(endpoint: WorkflowEndpoint): string {
   return `${API_CHANNEL}/${endpointName(endpoint)}`
 }
 
 /** 客户端调 RPC 用的 (channel, endpoint) 二元组——**唯一出处**，别处不许自己拼。 */
-export function rpcTarget(endpoint: WorkflowLiteEndpoint): {
+export function rpcTarget(endpoint: WorkflowEndpoint): {
   channel: string
   endpoint: string
 } {
@@ -475,7 +475,7 @@ export interface PlanBuildResponse {
 // 调用映射（client 的 typed caller 用它推类型）
 // ─────────────────────────────────────────────────────────────
 
-export interface WorkflowLiteRpcMap {
+export interface WorkflowRpcMap {
   'graph/list': { args: GraphListRequest; result: GraphListResponse }
   'graph/load': { args: GraphLoadRequest; result: GraphLoadResponse }
   'graph/save': { args: GraphSaveRequest; result: GraphSaveResponse }

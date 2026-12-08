@@ -1,5 +1,5 @@
 /**
- * dsh-workflow-lite — 配置面。
+ * dsh-jailbreak-workflow — 配置面。
  *
  * 五个键，默认值全部写在 schema 里（**不硬编码在代码里**）。字段类型是
  * `Volatile`：设置表单投影的正是这些字段，写入落进当前 profile 的 Cordis patch，
@@ -16,13 +16,13 @@ import { dshHomePath } from '@deepseek-ai/dsh-home-paths'
 import z from '@deepseek-ai/schemastery'
 
 /** 设置命名空间——同一个 kebab-case 串也是 locale 的 NS。 */
-export const WORKFLOW_LITE_SETTINGS_NS = 'workflow-lite'
+export const WORKFLOW_SETTINGS_NS = 'jailbreak-workflow'
 
 /** 插件在 profile 里的那一行的 id（`cordis.patch.yml` 的 `insert.id`）。 */
-export const WORKFLOW_LITE_ROW_ID = 'workflow-lite'
+export const WORKFLOW_ROW_ID = 'jailbreak-workflow'
 
 /** 解析后的活配置。 */
-export interface WorkflowLiteSettings {
+export interface WorkflowSettings {
   /** 数据根目录。`workflows/`、`templates/` 与 `.dispatch/` 都在它下面。 */
   dataDir: Volatile<string>
   /** 画布改动落盘的防抖毫秒数。**拖动过程中不写盘，指针停稳后才写一次。** */
@@ -40,7 +40,7 @@ export interface WorkflowLiteSettings {
  * 并且都带**约束**——配错了要响亮失败，不要静默取一个坏值。
  */
 export const Config = z.object({
-  dataDir: z.string().default(dshHomePath('workflow-lite')).volatile(),
+  dataDir: z.string().default(dshHomePath('jailbreak-workflow')).volatile(),
   saveDebounceMs: z.number().min(0).default(400).volatile(),
   maxNodes: z.number().min(1).default(400).volatile(),
   maxResultBytes: z.number().min(1024).default(262_144).volatile(),

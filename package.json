@@ -1,7 +1,7 @@
 {
   "name": "@minglink/dsh-jailbreak-workflow",
-  "version": "0.11.1",
-  "description": "Lightweight agent workflow for DeepSeek Harness: one workflow = one JSON (React Flow native) with prompts inline, compiled into a dispatch plan the model executes itself. No execution engine; optional per-workflow run state kept by the model in a YAML file.",
+  "version": "1.0.0",
+  "description": "High-scale visual soft-workflow engine for DeepSeek Harness, Antigravity, Claude Code, Codex, and MCP hosts: one workflow = one JSON (React Flow native) with prompts inline, compiled into a dispatch plan with optional YAML run state.",
   "type": "module",
   "license": "MIT",
   "author": "Minglink",
@@ -26,7 +26,7 @@
     "dsh",
     "dsh-plugin",
     "dsh-plugins",
-    "dsh-workflow-lite",
+    "dsh-jailbreak-workflow",
     "workflow",
     "react-flow",
     "soft-orchestration",
