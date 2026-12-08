@@ -5,6 +5,7 @@
 ## Primary Documentation
 - [README.md](./README.md): Primary Chinese documentation with universal multi-host setup, technical architecture deep-dive, multi-architecture red-teaming matrix, canvas & versioning previews, and 5-step quick start.
 - [README.en.md](./README.en.md): Complete English documentation with full parity.
+- [README.ja.md](./README.ja.md): Complete Japanese documentation with full parity.
 - [CHANGELOG.md](./CHANGELOG.md): Release history.
 
 ## Multi-Host Installation & Adapters

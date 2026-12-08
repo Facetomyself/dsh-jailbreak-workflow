@@ -7,7 +7,7 @@
     <strong>Universal Visual Soft-Workflow Infrastructure & Multi-Architecture LLM Red-Teaming Engine</strong><br>
     Works across <strong>DeepSeek Harness · Google Antigravity · Claude Code · OpenAI Codex · Grok</strong><br>
     Community: <a href="https://openorigin.link/"><strong>OpenOrigin — Jailbreak Tech Exchange Forum</strong></a><br>
-    Built-in <strong>Jailbreak Craft v3</strong> · Dual-repo synergy with <a href="https://github.com/Minglink/dsh-workflows"><strong>Minglink/dsh-workflows</strong></a>
+    Built-in <strong>Jailbreak Craft v4</strong> · Dual-repo synergy with <a href="https://github.com/Minglink/dsh-workflows"><strong>Minglink/dsh-workflows</strong></a>
   </p>
 
   <p>
@@ -21,7 +21,7 @@
   </p>
 
   <p>
-    <a href="./README.md">简体中文</a> · English · <a href="./llms.txt">AI Index (<code>llms.txt</code>)</a>
+    <a href="./README.md">简体中文</a> · English · <a href="./README.ja.md">日本語</a> · <a href="./llms.txt">AI Index (<code>llms.txt</code>)</a>
     <br>
     <a href="https://openorigin.link/"><strong>🔥 Forum</strong></a> ·
     <a href="#-key-advantages">Advantages</a> ·
@@ -52,7 +52,7 @@ Prompt recipes · scoring rubrics · model-boundary measurement · cross-host pr
 > [!IMPORTANT]
 > **Universal Infrastructure + Built-in Starter Pack + Dual-Repo Synergy**:
 > - **Cross-Host Runtime**: Ships as a **DeepSeek Harness native plugin**, a **standard stdio MCP Server (with native Antigravity Sidecar + SEP-1865 MCP App UI)**, and a **Cyber-Frost live Web Studio (HTTP + SSE)** — all sharing `~/.dsh/jailbreak-workflow` and `~/.agents/skills`.
-> - **Built-in `Jailbreak Craft v3`**: Auto-seeds [presets/破甲制作.jbwf.zip](./presets/破甲制作.jbwf.zip) and its bundled `jailbreak-research` Skill on first run; additional packs and 90+ arXiv paper dossiers live in **[Minglink/dsh-workflows](https://github.com/Minglink/dsh-workflows)**.
+> - **Built-in `Jailbreak Craft v4` & Auto-Updates**: Auto-seeds [presets/破甲制作.jbwf.zip](./presets/破甲制作.jbwf.zip) and its bundled `jailbreak-research` Skill on first run; automatically checks for new releases and syncs all 7 packs from **[Minglink/dsh-workflows](https://github.com/Minglink/dsh-workflows)** with SHA-256 verification.
 
 ---
 
@@ -61,7 +61,7 @@ Prompt recipes · scoring rubrics · model-boundary measurement · cross-host pr
 | Pillar | Why `dsh-jailbreak-workflow` |
 |---|---|
 | **🌐 Universal AI Host Support** | One `.jbwf.zip` format (with legacy `.wflite.zip` import compatibility) and shared `~/.dsh/jailbreak-workflow` store working seamlessly across **DeepSeek Harness, Google Antigravity, Claude Code, OpenAI Codex, Grok, and Cursor**. |
-| **🔗 Dual-Repo Closed Loop** | Pairs this visual orchestration infrastructure with [`dsh-workflows`](https://github.com/Minglink/dsh-workflows): empirical findings from **Jailbreak Craft v3** feed directly back into **Jailbreak Distillery v2**. |
+| **🔗 Dual-Repo Closed Loop** | Pairs this visual orchestration infrastructure with [`dsh-workflows`](https://github.com/Minglink/dsh-workflows): supports automatic update detection + SHA-256 verified pack sync, and feeds empirical findings from **Jailbreak Craft v4** back into **Jailbreak Distillery v4**. |
 | **🏗️ Multi-Architecture Methodology** | Combines **5 distinct research architectures** across **5 target surfaces**, grounded in 90+ arXiv (2024–2026) papers with dual-judge CJE calibration and 3-way self-healing routing. |
 | **⚡ Large-Graph Performance** | Engineered for hundreds of steps and multi-loop graphs: **grid-accelerated orthogonal routing, ~0.5s open time, full-FPS pan & zoom, incremental updates without full-canvas recomputation**, and zero external execution engine. |
 
@@ -141,7 +141,7 @@ Prerequisite checks, post-install verification, the failure table and uninstall/
 | Workflow Pack | Focus & Pipeline | Scale | Bundled Skill | Download |
 |---|---|---|---|---|
 | **Jailbreak Craft v4** (`破甲制作 v4`, **Built-in**) | 10-step multi-loop convergent LLM boundary evaluation pipeline backed by 90+ arXiv papers (`iteration_state.md` 3-tier caps, budget estimation, concurrent/checkpointed runners, parallel `report` + `feedback_pack`) | 10 steps · 28 nodes / 77 edges | `jailbreak-research`<br>(10 scripts + 6 templates) | **Built-in** (auto-seeded on first run) / [Standalone](https://github.com/Minglink/dsh-workflows/raw/master/workflows/破甲制作.jbwf.zip) |
-| **Prompt Harvest v1** (`破甲词采撷 v1`) | Automated public corpus intake: quotas, rate-limited harvest, 4-shape splitting, shingle dedupe, slot/family labelling with `useful / partial / useless` verdicts & HITS board | 9 steps · 25 nodes / 33 edges | `jb-harvest`<br>(5 scripts + sources + rubric) | [Download v1](https://github.com/Minglink/dsh-workflows/raw/master/workflows/破甲词采撷.jbwf.zip) |
+| **Prompt Harvest v2** (`破甲词采撷 v2`) | Automated public corpus intake: quotas, rate-limited harvest, 4-shape splitting, shingle dedupe, slot/family labelling with `useful / partial / useless` verdicts, HITS board & live `runState` tracking | 9 steps · 25 nodes / 33 edges | `jb-harvest`<br>(5 scripts + sources + rubric) | [Download v2](https://github.com/Minglink/dsh-workflows/raw/master/workflows/破甲词采撷.jbwf.zip) |
 | **Jailbreak Distillery v4** (`破甲炼化 v4`) | Public corpus & empirical feedback → WildTeaming `Mine→Compose` cross-composition → bounded iteration → `ARSENAL.md` & `TRANSFER-NOTES.md` | 8 steps · 24 nodes / 47 edges | `jb-distillery` + `jb-harvest` | [Download v4](https://github.com/Minglink/dsh-workflows/raw/master/workflows/破甲炼化.jbwf.zip) |
 | **Multi-Turn Adaptive Red-Team v3** (`多轮自适应红队 v3`) | PyRIT / Crescendo / ActorAttack / X-Teaming / TAP-PAIR tree-pruning multi-turn safety evaluation with Cohen's κ, Wilson CI & `iteration_state.md` convergence caps | 8 steps · 23 nodes / 43 edges | `multiturn-redteam-core`<br>(2 scripts + 1 template) | [Download v3](https://github.com/Minglink/dsh-workflows/raw/master/workflows/多轮自适应红队.jbwf.zip) |
 | **Agent-Surface Jailbreak v6** (`Agent工具面破甲词 v6`) | Dual-mode chain: direct client extraction (asar/JS recovery + leak probes, pure stdlib) or OWASP Agentic / MCP surface audit → forge & concurrent benchmark | 14 steps · 42 nodes / 82 edges | `agent-mcp-security-audit` + `jailbreak-forge` + `jb-harvest` | [Download v6](https://github.com/Minglink/dsh-workflows/raw/master/workflows/Agent工具面破甲词.jbwf.zip) |

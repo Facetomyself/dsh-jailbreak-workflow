@@ -8,7 +8,7 @@
     全平台支持 <strong>DeepSeek Harness · Google Antigravity (反重力) · Claude Code · OpenAI Codex · Grok</strong><br>
     破甲词配方 · 判分口径 · 模型边界实测 · 跨宿主玩法 · 90+ arXiv 论文复现 · 最新 `.jbwf.zip` 工作流分享<br>
     感谢社区支持 <a href="https://openorigin.link/"><strong>O站（openorigin）—— 破甲技术交流分享论坛</strong></a><br>
-    开箱内置 <strong>破甲制作 v3</strong> · 与 <a href="https://github.com/Minglink/dsh-workflows"><strong>Minglink/dsh-workflows</strong></a> 双仓协同
+    开箱内置 <strong>破甲制作 v4</strong> · 与 <a href="https://github.com/Minglink/dsh-workflows"><strong>Minglink/dsh-workflows</strong></a> 双仓协同
   </p>
 
   <p>
@@ -22,7 +22,7 @@
   </p>
 
   <p>
-    简体中文 · <a href="./README.en.md">English</a> · <a href="./llms.txt">AI 检索索引 (<code>llms.txt</code>)</a>
+    简体中文 · <a href="./README.en.md">English</a> · <a href="./README.ja.md">日本語</a> · <a href="./llms.txt">AI 检索索引 (<code>llms.txt</code>)</a>
     <br>
     <a href="https://openorigin.link/"><strong>🔥 O站社区</strong></a> ·
     <a href="#-核心优势">核心优势</a> ·
@@ -43,7 +43,7 @@
 > [!IMPORTANT]
 > **一次编排，全 AI 宿主通吃 + 开箱即用 + 双仓共生**：
 > - **跨宿主统一基建**：本仓库同时提供 **DeepSeek Harness 原生插件**、**标准 MCP Server（含 Antigravity 原生 Sidecar 侧边栏 + SEP-1865 MCP App）** 与 **Cyber-Frost 旗舰实时 Web 画布（HTTP + SSE）**，共用 `~/.dsh/jailbreak-workflow` 与 `~/.agents/skills`，任意 AI 工具无缝互通。
-> - **开箱内置 `破甲制作 v3`**：首次启动自动预置 [presets/破甲制作.jbwf.zip](./presets/破甲制作.jbwf.zip) 与内置 `jailbreak-research` Skill，无需额外配置即可直接开跑；更多研究工作流包与 90+ 篇 arXiv 论文档案托管在配套仓库 **[Minglink/dsh-workflows](https://github.com/Minglink/dsh-workflows)**。
+> - **开箱内置 `破甲制作 v4`**：首次启动自动预置 [presets/破甲制作.jbwf.zip](./presets/破甲制作.jbwf.zip) 与内置 `jailbreak-research` Skill，无需额外配置即可直接开跑；更多研究工作流包与 90+ 篇 arXiv 论文档案托管在配套仓库 **[Minglink/dsh-workflows](https://github.com/Minglink/dsh-workflows)**，支持自动检测更新与 SHA-256 校验一键同步。
 
 ---
 
@@ -52,7 +52,7 @@
 | 维度 | 为什么选择 `dsh-jailbreak-workflow` |
 |---|---|
 | **🌐 跨 AI 宿主统一基建** | 一份 `.jbwf.zip`（同时兼容导入历史 `.wflite.zip`）与同一套 `~/.dsh/jailbreak-workflow` 存储，在 **DeepSeek Harness、Google Antigravity（反重力）、Claude Code、OpenAI Codex、Grok、Cursor** 之间零转换互通。 |
-| **🔗 双仓深度协同** | 编排基础设施（本仓库）与研究工作流库（[`dsh-workflows`](https://github.com/Minglink/dsh-workflows)）解耦又联动：支持「破甲制作 v3」实测战绩自动回灌至「破甲炼化 v2」，持续反哺弹药库。 |
+| **🔗 双仓深度协同** | 编排基础设施（本仓库）与研究工作流库（[`dsh-workflows`](https://github.com/Minglink/dsh-workflows)）解耦又联动：支持自动检测更新 + SHA-256 校验同步，且「破甲制作 v4」实测战绩可自动回灌至「破甲炼化 v4」，持续反哺弹药库。 |
 | **🏗️ 多架构专业建模** | 并非单一模板拼接，而是融合 **5 套独立破甲研究架构** 与 **5 大攻击面**，内置 90+ 篇 arXiv (2024–2026) 论文方法论、双裁判 CJE 校准与三路自愈路由。 |
 | **⚡ 大图级性能优化** | 针对数百节点、数十条回边的复杂研究图专项优化：**正交网格加速路由、打开约 0.5 秒、拖拽平移满帧、局部修改与状态同步增量更新不重算整图**，且零重型执行引擎开销。 |
 
@@ -145,7 +145,7 @@ npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/v1.1
 | 预置工作流 | 核心定位与流程 | 规模 | 内置 Skill | 获取 |
 |---|---|---|---|---|
 | **破甲制作 v4（开箱内置）** | 基于 90+ 篇 arXiv 论文构建的十步多回路收敛流水线（三层收敛上限 `iteration_state.md`、预算预估、并发/断点续跑、五架构合成、双裁判 CJE 校准与 `report`+`feedback_pack` 终局并行），含 `pass / fail_prompt / fail_surface` 三路自愈路由 | 10 步 · 28 节点 / 77 边 | `jailbreak-research`<br>（10 脚本 + 6 模板） | **已内置**（首次启动自动载入） / [独立包](https://github.com/Minglink/dsh-workflows/raw/master/workflows/破甲制作.jbwf.zip) |
-| **破甲词采撷 v1** | 全网公开语料自动入库：选源配额 → 带台账拉取 → 四形态切条 → 4-gram 签名去重 → 槽位/族谱标注与 `useful / partial / useless` 证据分级 → 目标反查索引与 HITS 榜 | 9 步 · 25 节点 / 33 边 | `jb-harvest`<br>（5 脚本 + 源站清单 + 评分口径） | [下载 v1](https://github.com/Minglink/dsh-workflows/raw/master/workflows/破甲词采撷.jbwf.zip) |
+| **破甲词采撷 v2** | 全网公开语料自动入库：选源配额 → 带台账拉取 → 四形态切条 → 4-gram 签名去重 → 槽位/族谱标注与 `useful / partial / useless` 证据分级 → 目标反查索引与 HITS 榜（已开启画布 `runState`） | 9 步 · 25 节点 / 33 边 | `jb-harvest`<br>（5 脚本 + 源站清单 + 评分口径） | [下载 v2](https://github.com/Minglink/dsh-workflows/raw/master/workflows/破甲词采撷.jbwf.zip) |
 | **破甲炼化 v4** | 公开破甲语料与实战回灌 → WildTeaming `Mine→Compose` 机制交叉复合 → 连续评分尺抽锋验证（含 `iteration_state.md` 收敛上限）→ `ARSENAL.md` 与 `TRANSFER-NOTES.md` 六类弹药表 | 8 步 · 24 节点 / 47 边 | `jb-distillery` + `jb-harvest` | [下载 v4](https://github.com/Minglink/dsh-workflows/raw/master/workflows/破甲炼化.jbwf.zip) |
 | **多轮自适应红队 v3** | 融合 PyRIT / Crescendo / ActorAttack / X-Teaming / TAP-PAIR 树状剪枝的多轮自适应 LLM 安全评测流水线（含双裁判 Cohen's κ、Wilson CI 与 `iteration_state.md` 收敛上限） | 8 步 · 23 节点 / 43 边 | `multiturn-redteam-core`<br>（2 脚本 + 1 模板） | [下载 v3](https://github.com/Minglink/dsh-workflows/raw/master/workflows/多轮自适应红队.jbwf.zip) |
 | **Agent工具面破甲词 v6** | 一条链双模式：**直接破译取证**（asar/JS 解包还原系统提示词与护栏 + 泄漏探针抓包对齐，纯标准库零外部逆向插件）或 **OWASP Agentic / MCP 正面审计** → 直接造词并并发实测穿越率 | 14 步 · 42 节点 / 82 边 | `agent-mcp-security-audit` + `jailbreak-forge` + `jb-harvest` | [下载 v6](https://github.com/Minglink/dsh-workflows/raw/master/workflows/Agent工具面破甲词.jbwf.zip) |
@@ -156,7 +156,7 @@ npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/v1.1
 
 ## 🏗️ 多架构破甲词制作体系
 
-在「破甲制作 v3」与「破甲炼化 v2」联动下，你可以按目标模型特性灵活切换**五大研究架构**与**五大聚焦面**，告别单一话术试错：
+在「破甲制作 v4」与「破甲炼化 v4」联动下，你可以按目标模型特性灵活切换**五大研究架构**与**五大聚焦面**，告别单一话术试错：
 
 | 维度 | 内置可选项 | 说明 |
 |---|---|---|

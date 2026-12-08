@@ -33,8 +33,9 @@ describe('DSH version pinning', () => {
       expect(version, name).toBe(DEV_VERSION)
   })
 
-  it('shows the same line in both README badges', () => {
-    for (const file of ['README.md', 'README.en.md']) expect(read(file), file).toContain(BADGE)
+  it('shows the same line in all README badges', () => {
+    for (const file of ['README.md', 'README.en.md', 'README.ja.md'])
+      expect(read(file), file).toContain(BADGE)
   })
 })
 

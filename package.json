@@ -71,6 +71,7 @@
     ".mcp.json",
     "CHANGELOG.md",
     "README.en.md",
+    "README.ja.md",
     "adapters/**/*",
     "assets/arch-universal.png",
     "assets/canvas-distillery-v2.webp",
