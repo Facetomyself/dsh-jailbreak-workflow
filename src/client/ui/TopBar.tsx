@@ -60,6 +60,8 @@ export interface TopBarProps {
   runs: Runs
   onOpenRun(id: string): void
   onOpenHub(): void
+  /** 插件或官方工作流库有可用更新时，工作流中心图标右上角挂提示点。 */
+  hasUpdates?: boolean
   onOpenWorkflow(name: string): void
   onNewWorkflow(): void
   /** 实例视图里「从磁盘重新加载」。 */
@@ -106,8 +108,11 @@ export function TopBar(props: TopBarProps): React.JSX.Element {
         <span className={css.surface} data-glide-surface="" aria-hidden="true" />
         <button
           type="button"
-          className={cx(ui.btn, ui.icon)}
-          data-tip={t('hub.title')}
+          className={cx(ui.btn, ui.icon, css.versions)}
+          data-tip={
+            props.hasUpdates === true ? `${t('hub.title')} · ${t('upd.badge')}` : t('hub.title')
+          }
+          data-pending={props.hasUpdates === true}
           aria-label={t('hub.title')}
           data-testid="wl-hub-open"
           onClick={props.onOpenHub}

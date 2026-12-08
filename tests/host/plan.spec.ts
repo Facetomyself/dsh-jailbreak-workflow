@@ -300,4 +300,32 @@ describe('compileWorkflow 与校验层的接线', () => {
     expect(analysis.batches[1]?.nodes).toEqual(['auth-review'])
     expect(analysis.backEdges.has('fix-auth->auth-review')).toBe(true)
   })
+
+  it('只读预览 LRU 缓存：同入参逐字节一致、不泄漏调用方修改，且图改动后立即失效', async () => {
+    await seedGolden()
+    const first = await compileWorkflow(repository, dataDir, 'code-review', { full: true })
+    expect(first.ok).toBe(true)
+    if (!first.ok) return
+    const originalPlan = first.result.plan
+    first.result.warnings.push({
+      level: 'hint',
+      code: 'stray_entry',
+      message: 'mutated',
+    })
+    first.result.payloadPaths.mutated = '/tmp/mutated'
+
+    const second = await compileWorkflow(repository, dataDir, 'code-review', { full: true })
+    expect(second.ok).toBe(true)
+    if (!second.ok) return
+    expect(second.result.plan).toBe(originalPlan)
+    expect(second.result.warnings.some((w) => w.message === 'mutated')).toBe(false)
+    expect(second.result.payloadPaths.mutated).toBeUndefined()
+
+    expect((await repository.configure('code-review', { runState: true })).ok).toBe(true)
+    const third = await compileWorkflow(repository, dataDir, 'code-review', { full: true })
+    expect(third.ok).toBe(true)
+    if (!third.ok) return
+    expect(third.result.planId).not.toBe(first.result.planId)
+    expect(third.result.plan).toContain('运行状态')
+  })
 })

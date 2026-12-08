@@ -71,36 +71,42 @@ Prompt recipes · scoring rubrics · model-boundary measurement · cross-host pr
 
 | AI Host | Integration Mode | One-Command Setup |
 |---|---|---|
-| **DeepSeek Harness** | Native Tab React Flow Plugin | `dsh plugin --profile web add https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/v1.0.0/minglink-dsh-jailbreak-workflow-1.0.0.tgz && dsh web` |
-| **Google Antigravity** | Native Plugin + Sidecar + MCP App | `npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/v1.0.0/minglink-dsh-jailbreak-workflow-1.0.0.tgz setup antigravity --install` |
-| **Claude Code** | MCP Server + `.claude-plugin` + Live Studio | `claude mcp add jailbreak-workflow -- npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/v1.0.0/minglink-dsh-jailbreak-workflow-1.0.0.tgz mcp` |
-| **OpenAI Codex** | MCP Server + `~/.agents/skills` + Live Studio | `codex mcp add jailbreak-workflow -- npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/v1.0.0/minglink-dsh-jailbreak-workflow-1.0.0.tgz mcp` |
-| **Grok / Cursor / Generic MCP** | Standard stdio MCP + Live Studio | See [`adapters/grok-mcp.json`](./adapters/grok-mcp.json) or run `npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/v1.0.0/minglink-dsh-jailbreak-workflow-1.0.0.tgz setup grok` |
-| **Standalone Web Studio** | Local Cyber-Frost Studio (HTTP + SSE) | `npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/v1.0.0/minglink-dsh-jailbreak-workflow-1.0.0.tgz studio` |
+| **DeepSeek Harness** | Native Tab React Flow Plugin | `dsh plugin --profile web add https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/v1.1.0/minglink-dsh-jailbreak-workflow-1.1.0.tgz && dsh web` |
+| **Google Antigravity** | Native Plugin + Sidecar + MCP App | `npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/v1.1.0/minglink-dsh-jailbreak-workflow-1.1.0.tgz setup antigravity --install` |
+| **Claude Code** | MCP Server + `.claude-plugin` + Live Studio | `claude mcp add jailbreak-workflow -- npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/v1.1.0/minglink-dsh-jailbreak-workflow-1.1.0.tgz mcp` |
+| **OpenAI Codex** | MCP Server + `~/.agents/skills` + Live Studio | `codex mcp add jailbreak-workflow -- npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/v1.1.0/minglink-dsh-jailbreak-workflow-1.1.0.tgz mcp` |
+| **Grok / Cursor / Generic MCP** | Standard stdio MCP + Live Studio | See [`adapters/grok-mcp.json`](./adapters/grok-mcp.json) or run `npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/v1.1.0/minglink-dsh-jailbreak-workflow-1.1.0.tgz setup grok` |
+| **Standalone Web Studio** | Local Cyber-Frost Studio (HTTP + SSE) | `npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/v1.1.0/minglink-dsh-jailbreak-workflow-1.1.0.tgz studio` |
 
 > [!WARNING]
 > **Do NOT use GitHub `Code → Download ZIP` to install the plugin!**
 > The source archive does not contain compiled `lib/` bundles and will report missing files when imported into DeepSeek Harness Desktop.
-> Instead, download the prebuilt **[`dsh-jailbreak-workflow-local.zip`](https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/v1.0.0/dsh-jailbreak-workflow-local.zip)** from [Releases `v1.0.0`](https://github.com/Minglink/dsh-jailbreak-workflow/releases/tag/v1.0.0), unzip the `package` folder, and select it under **Plugins → Add plugin → Install third-party plugin** (or use the `.tgz` direct URLs above — the package is distributed via GitHub Releases, not npm).
+> Instead, download the prebuilt **[`dsh-jailbreak-workflow-local.zip`](https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/v1.1.0/dsh-jailbreak-workflow-local.zip)** from [Releases `v1.1.0`](https://github.com/Minglink/dsh-jailbreak-workflow/releases/tag/v1.1.0), unzip the `package` folder, and select it under **Plugins → Add plugin → Install third-party plugin** (or use the `.tgz` direct URLs above — the package is distributed via GitHub Releases, not npm).
 
 <details>
 <summary>📌 Full CLI Reference & DeepSeek Harness Compatibility</summary>
 
 ```bash
 # Start standard stdio MCP server
-npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/v1.0.0/minglink-dsh-jailbreak-workflow-1.0.0.tgz mcp
+npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/v1.1.0/minglink-dsh-jailbreak-workflow-1.1.0.tgz mcp
 
 # Start standalone Cyber-Frost local Studio (default http://127.0.0.1:4318)
-npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/v1.0.0/minglink-dsh-jailbreak-workflow-1.0.0.tgz studio
+npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/v1.1.0/minglink-dsh-jailbreak-workflow-1.1.0.tgz studio
 
 # Import a .jbwf.zip (or legacy .wflite.zip) pack from CLI (auto-installs bundled Skills to ~/.agents/skills)
-npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/v1.0.0/minglink-dsh-jailbreak-workflow-1.0.0.tgz import ./破甲制作.jbwf.zip
+npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/v1.1.0/minglink-dsh-jailbreak-workflow-1.1.0.tgz import ./破甲制作.jbwf.zip
 
-# Re-seed built-in starter workflow (破甲制作 v3)
-npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/v1.0.0/minglink-dsh-jailbreak-workflow-1.0.0.tgz seed --force
+# Re-seed built-in starter workflow (破甲制作 v4)
+npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/v1.1.0/minglink-dsh-jailbreak-workflow-1.1.0.tgz seed --force
+
+# Check for new plugin releases and official workflow pack updates
+npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/v1.1.0/minglink-dsh-jailbreak-workflow-1.1.0.tgz check-updates
+
+# SHA-256 verify and non-destructively update all installed official packs (or a single pack name)
+npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/v1.1.0/minglink-dsh-jailbreak-workflow-1.1.0.tgz update --all
 
 # Sync built-in authoring / run-state / board Skills to ~/.agents/skills
-npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/v1.0.0/minglink-dsh-jailbreak-workflow-1.0.0.tgz sync-skills
+npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/v1.1.0/minglink-dsh-jailbreak-workflow-1.1.0.tgz sync-skills
 ```
 
 DeepSeek Harness compatibility: `0.2.0` / `0.2.1` (stable, rc, beta) supported; `0.3.x` not yet supported.
@@ -182,7 +188,7 @@ Prerequisite checks, post-install verification, the failure table and uninstall/
 
 ## 🚀 5-Step Quick Start
 
-1. **Ready Out of the Box**: On first startup, **Jailbreak Craft v3** (`破甲制作`) and its bundled `jailbreak-research` Skill are auto-seeded automatically. To add more packs (e.g. Distillery v2), download from [Minglink/dsh-workflows](https://github.com/Minglink/dsh-workflows) and run `npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/v1.0.0/minglink-dsh-jailbreak-workflow-1.0.0.tgz import`.
+1. **Ready Out of the Box & Auto-Updated**: On first startup, **Jailbreak Craft v4** (`破甲制作`) and its bundled `jailbreak-research` Skill are auto-seeded automatically. Sync or update any of the 7 official packs from [Minglink/dsh-workflows](https://github.com/Minglink/dsh-workflows) with SHA-256 verification via DSH Hub → Official Catalog, Studio topbar, MCP `workflow_check_updates`, or `update --all`.
 2. **Enable Run Status**: Keep live run-state tracking enabled so progress syncs in real time across DSH, Antigravity Side Pane, or local Cyber-Frost Studio.
 3. **Configure Pre-Run Inputs**: Set target Model ID, local API Key, optional Base URL, **Research Architecture (1 of 5)**, and **Target Surface (1 of 5)**.
 4. **Inspect Artifacts**: Preview `recon_profile.md`, `analysis.md`, `verify.md`, `report.md`, and `transfer_back.md` in `.jailbreak-workflow/runs/<instance>/out`.

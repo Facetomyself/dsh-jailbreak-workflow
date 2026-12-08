@@ -33,6 +33,8 @@ export interface WorkflowSettings {
   maxResultBytes: Volatile<number>
   /** 是否随插件注册按需 skill `workflow-authoring`（设计图）、`workflow-run-state`（运行状态）与 `workflow-board`（看板）。 */
   installSkill: Volatile<boolean>
+  /** 启动时是否自动检查插件新版本与官方工作流库更新（6 小时缓存，离线静默降级）。 */
+  checkUpdates: Volatile<boolean>
 }
 
 /**
@@ -45,13 +47,15 @@ export const Config = z.object({
   maxNodes: z.number().min(1).default(400).volatile(),
   maxResultBytes: z.number().min(1024).default(262_144).volatile(),
   installSkill: z.boolean().default(true).volatile(),
+  checkUpdates: z.boolean().default(true).volatile(),
 })
 
-/** 五个键的名字（测试与文档用，避免两处各写一遍）。 */
+/** 六个键的名字（测试与文档用，避免两处各写一遍）。 */
 export const CONFIG_KEYS = [
   'dataDir',
   'saveDebounceMs',
   'maxNodes',
   'maxResultBytes',
   'installSkill',
+  'checkUpdates',
 ] as const

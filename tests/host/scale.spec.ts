@@ -100,11 +100,13 @@ describe('宿主存储大规模工作流与运行实例稳定性', () => {
     const first = await repo.list()
     expect(first.workflows.length).toBe(count)
     expect(first.workflows.every((entry) => entry.invalid !== true)).toBe(true)
+    expect(first.workflows.every((entry) => entry.edgeCount === 1)).toBe(true)
 
     const warmStart = performance.now()
     const second = await repo.list()
     const warmMs = performance.now() - warmStart
     expect(second.workflows.length).toBe(count)
+    expect(second.workflows.every((entry) => entry.edgeCount === 1)).toBe(true)
     expect(warmMs).toBeLessThan(3000)
 
     // 记忆引用扫描走元数据缓存快路径

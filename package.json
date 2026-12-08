@@ -1,6 +1,6 @@
 {
   "name": "@minglink/dsh-jailbreak-workflow",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "High-scale visual soft-workflow engine for DeepSeek Harness, Antigravity, Claude Code, Codex, and MCP hosts: one workflow = one JSON (React Flow native) with prompts inline, compiled into a dispatch plan with optional YAML run state.",
   "type": "module",
   "license": "MIT",

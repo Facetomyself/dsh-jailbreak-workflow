@@ -592,7 +592,10 @@ const MAX_BASELINES_PER_NAME = 4
 const MAX_LIST_CACHE = 4096
 
 /** 缓存里的一条列表项（`versions` 由调用处每次补上）。 */
-type ListEntry = Pick<WorkflowEntry, 'name' | 'nodeCount' | 'updatedAt' | 'invalid' | 'reason'>
+type ListEntry = Pick<
+  WorkflowEntry,
+  'name' | 'nodeCount' | 'edgeCount' | 'updatedAt' | 'invalid' | 'reason'
+>
 
 /** 列表元数据缓存记录：顺带记下该图引用的记忆 id，供 `memoryUsage` 复用，避免整库重读。 */
 interface CachedListEntry {
@@ -2343,7 +2346,14 @@ class FileRepository implements Repository {
     const info = await stat(file).catch(() => null)
     if (info === null) {
       return {
-        entry: { name, nodeCount: 0, updatedAt: 0, invalid: true, reason: '文件在扫描后消失' },
+        entry: {
+          name,
+          nodeCount: 0,
+          edgeCount: 0,
+          updatedAt: 0,
+          invalid: true,
+          reason: '文件在扫描后消失',
+        },
         memoryIds: [],
       }
     }
@@ -2362,7 +2372,14 @@ class FileRepository implements Repository {
     const text = await readFileText(file)
     if (text === null) {
       return {
-        entry: { name, nodeCount: 0, updatedAt, invalid: true, reason: '文件在扫描后消失' },
+        entry: {
+          name,
+          nodeCount: 0,
+          edgeCount: 0,
+          updatedAt,
+          invalid: true,
+          reason: '文件在扫描后消失',
+        },
         memoryIds: [],
       }
     }
@@ -2372,6 +2389,7 @@ class FileRepository implements Repository {
         entry: {
           name,
           nodeCount: 0,
+          edgeCount: 0,
           updatedAt,
           invalid: true,
           reason: describeProblems(onlyLevel(parsed.problems, 'save')),
@@ -2393,6 +2411,7 @@ class FileRepository implements Repository {
         entry: {
           name,
           nodeCount: parsed.document.nodes.length,
+          edgeCount: parsed.document.edges.length,
           updatedAt,
           invalid: true,
           reason: describeProblems(errors),
@@ -2401,7 +2420,12 @@ class FileRepository implements Repository {
       })
     }
     return this.rememberListEntry(key, {
-      entry: { name, nodeCount: parsed.document.nodes.length, updatedAt },
+      entry: {
+        name,
+        nodeCount: parsed.document.nodes.length,
+        edgeCount: parsed.document.edges.length,
+        updatedAt,
+      },
       memoryIds: memoryRefs(parsed.document),
     })
   }

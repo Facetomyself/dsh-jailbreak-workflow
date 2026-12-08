@@ -608,6 +608,8 @@ export interface TemplateEntry {
 export interface WorkflowEntry {
   name: string
   nodeCount: number
+  /** 连线数（由列表元数据缓存顺带给出，免去外部 N+1 二次 load）。 */
+  edgeCount?: number
   /** 那份 JSON 的 mtime（选择器"最近修改"的判据）。 */
   updatedAt: number
   invalid?: true

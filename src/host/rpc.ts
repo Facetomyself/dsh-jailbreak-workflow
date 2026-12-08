@@ -76,6 +76,7 @@ import {
   problemsToWarnings,
   type Repository,
 } from './store/repository.ts'
+import { checkUpdates, installCatalogPack } from './update/checker.ts'
 
 /** 路由需要的活依赖。 */
 export interface RpcDeps {
@@ -91,6 +92,8 @@ export interface RpcDeps {
   config: { port: () => SettingsPort | undefined; live: LiveValues }
   /** 导入导出：skill 装到哪（`~/.agents/skills`）、插件版本（写进清单）、文档级校验（导出成 skill 时用）。 */
   pack: { skillsRoot: string; plugin: string; validate?: DocumentValidator }
+  /** 自动检查更新开关；缺省视为开启。 */
+  update?: { enabled: () => boolean }
 }
 
 type RpcResult<T> = ConnectionRpcResult<T>
@@ -1127,6 +1130,40 @@ async function dispatch(
         ...readSkillBrowse(input),
         ...(src === undefined ? {} : { src }),
       })
+      if (!outcome.ok) return failFrom(outcome.error)
+      return ok(outcome.result)
+    }
+
+    case 'update/check': {
+      const input = asRecord(payload)
+      const force = input.force === true
+      const enabled = deps.update?.enabled() ?? true
+      const result = await checkUpdates(
+        {
+          dataDir: deps.dataDir(),
+          repository: deps.repository,
+          currentVersion: deps.pack.plugin,
+          enabled,
+        },
+        { force },
+      )
+      return ok(result)
+    }
+
+    case 'update/installPack': {
+      const input = asRecord(payload)
+      const name = requireString(input, 'name')
+      const overwriteSkills = input.overwriteSkills === true
+      const outcome = await installCatalogPack(
+        {
+          dataDir: deps.dataDir(),
+          repository: deps.repository,
+          packDeps: () => packDeps(deps),
+          currentVersion: deps.pack.plugin,
+          enabled: true,
+        },
+        { name, overwriteSkills },
+      )
       if (!outcome.ok) return failFrom(outcome.error)
       return ok(outcome.result)
     }

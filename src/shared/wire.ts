@@ -50,6 +50,12 @@ import type {
   WorkflowDocument,
   WorkflowNode,
 } from './types.ts'
+import type {
+  UpdateCheckRequest,
+  UpdateCheckResult,
+  UpdateInstallPackRequest,
+  UpdateInstallPackResponse,
+} from './update.ts'
 
 /**
  * 共享 Connection 的通道名。
@@ -130,6 +136,8 @@ export const WORKFLOW_ENDPOINTS = [
   'pack/skillDir',
   'pack/skillFile',
   'pack/skillImage',
+  'update/check',
+  'update/installPack',
 ] as const
 
 export type WorkflowEndpoint = (typeof WORKFLOW_ENDPOINTS)[number]
@@ -550,6 +558,8 @@ export interface WorkflowRpcMap {
   'pack/skillDir': { args: SkillBrowseRequest; result: RunDirResponse }
   'pack/skillFile': { args: SkillBrowseRequest; result: SkillFileResponse }
   'pack/skillImage': { args: SkillImageRequest; result: RunImageResponse }
+  'update/check': { args: UpdateCheckRequest; result: UpdateCheckResult }
+  'update/installPack': { args: UpdateInstallPackRequest; result: UpdateInstallPackResponse }
 }
 
 // ── 主机上的东西（资源节点选文件、文件夹、skill 用）─────────
@@ -1009,6 +1019,7 @@ export const PLUGIN_CONFIG_KEYS = [
   'saveDebounceMs',
   'maxResultBytes',
   'installSkill',
+  'checkUpdates',
 ] as const
 export type PluginConfigKey = (typeof PLUGIN_CONFIG_KEYS)[number]
 
@@ -1018,6 +1029,7 @@ export interface PluginConfigValues {
   saveDebounceMs: number
   maxResultBytes: number
   installSkill: boolean
+  checkUpdates: boolean
 }
 
 /** 要重启 DSH 才生效的几项（装配时定住的）。 */

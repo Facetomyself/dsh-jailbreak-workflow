@@ -19,6 +19,7 @@ const DEFAULTS: PluginConfigValues = {
   saveDebounceMs: 400,
   maxResultBytes: 262_144,
   installSkill: true,
+  checkUpdates: true,
 }
 
 /** 一个最小的设置服务：一行 `jailbreak-workflow`，`user` 层就是改过的那几项。 */
@@ -122,6 +123,7 @@ describe('写设置', () => {
     [{ maxResultBytes: 100 }],
     [{ dataDir: '   ' }],
     [{ installSkill: 'yes' }],
+    [{ checkUpdates: 'yes' }],
     [{ routePrefix: '/x' }],
   ])('坏值 %j 在写之前就挡下', async (set) => {
     const { port, calls } = fakePort()

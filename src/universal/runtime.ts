@@ -36,10 +36,16 @@ import {
   type JsonValue,
   type WorkflowToolArgs,
 } from '../host/tool/handler.ts'
+import { checkUpdates, installCatalogPack } from '../host/update/checker.ts'
 import { pluginVersion } from '../host/version.ts'
 import type { PackApplyResponse, PackMemoryAction, PackSkillAction } from '../shared/pack.ts'
 import type { SkillExportResponse } from '../shared/skillPack.ts'
 import type { WorkflowDocument } from '../shared/types.ts'
+import type {
+  UpdateCheckResult,
+  UpdateInstallPackRequest,
+  UpdateInstallPackResponse,
+} from '../shared/update.ts'
 import { validateDocument } from '../shared/validate.ts'
 
 export interface UniversalRuntimeOptions {
@@ -119,6 +125,10 @@ export interface UniversalRuntime {
   importPackFile(zipPath: string, options?: ImportPackOptions): Promise<Outcome<PackApplyResponse>>
   exportWorkflowSkill(options: ExportSkillOptions): Promise<Outcome<SkillExportResponse>>
   syncBuiltInSkills(): Promise<SyncedSkillEntry[]>
+  checkUpdates(options?: { force?: boolean }): Promise<UpdateCheckResult>
+  installOfficialPack(
+    request: UpdateInstallPackRequest,
+  ): Promise<Outcome<UpdateInstallPackResponse>>
 }
 
 const MUTATING_ACTIONS = new Set([
@@ -418,6 +428,37 @@ export function createUniversalRuntime(options: UniversalRuntimeOptions = {}): U
       }
       emitChange({ kind: 'skill' })
       return installed
+    },
+
+    async checkUpdates(updateOpts = {}): Promise<UpdateCheckResult> {
+      await runtime.ensureReady()
+      return checkUpdates(
+        {
+          dataDir,
+          repository,
+          currentVersion: pluginVersion(),
+        },
+        updateOpts,
+      )
+    },
+
+    async installOfficialPack(
+      request: UpdateInstallPackRequest,
+    ): Promise<Outcome<UpdateInstallPackResponse>> {
+      await runtime.ensureReady()
+      const outcome = await installCatalogPack(
+        {
+          dataDir,
+          repository,
+          packDeps,
+          currentVersion: pluginVersion(),
+        },
+        request,
+      )
+      if (outcome.ok) {
+        emitChange({ kind: 'import', workflow: outcome.result.name })
+      }
+      return outcome
     },
   }
   return runtime

@@ -22,9 +22,9 @@ import { createUniversalRuntime } from './runtime.ts'
 import { startStudioServer } from './studioServer.ts'
 
 const RELEASE_TGZ_URL =
-  'https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/v1.0.0/minglink-dsh-jailbreak-workflow-1.0.0.tgz'
+  'https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/v1.1.0/minglink-dsh-jailbreak-workflow-1.1.0.tgz'
 const RELEASE_ZIP_URL =
-  'https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/v1.0.0/dsh-jailbreak-workflow-local.zip'
+  'https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/v1.1.0/dsh-jailbreak-workflow-local.zip'
 
 function parseArgs(argv: string[]): {
   command: string
@@ -84,7 +84,13 @@ Usage:
       Import a .jbwf.zip (or legacy .wflite.zip) workflow pack and install bundled Skills into ~/.agents/skills.
 
   dsh-workflow seed [--force]
-      Seed built-in starter workflow(s) (破甲制作 v3) into the shared workflow store.
+      Seed built-in starter workflow(s) (破甲制作 v4) into the shared workflow store.
+
+  dsh-workflow check-updates [--force] [--json]
+      Check for new plugin releases and official workflow pack updates (dsh-workflows catalog.json).
+
+  dsh-workflow update [<name> | --all] [--overwrite-skills]
+      Download, SHA-256 verify, and non-destructively install or update official workflow pack(s).
 
   dsh-workflow sync-skills [--skills-dir <dir>]
       Install built-in workflow-authoring, workflow-run-state, and workflow-board Skills.
@@ -134,7 +140,7 @@ async function handleSetup(
         `${JSON.stringify(
           {
             name: '@minglink/dsh-jailbreak-workflow',
-            version: pluginVersion() || '1.0.0',
+            version: pluginVersion() || '1.1.0',
             type: 'module',
           },
           null,
@@ -269,8 +275,97 @@ async function main(): Promise<void> {
       console.log(`📁 Shared dataDir: ${runtime.dataDir}`)
       console.log(`🧩 Shared skillsRoot: ${runtime.skillsRoot}`)
       console.log('Press Ctrl+C to stop.')
+      // 仅在非 MCP 场景静默向 stderr 输出一条缓存更新提醒，绝不阻塞启动。
+      void runtime
+        .checkUpdates({ force: false })
+        .then((u) => {
+          if (u.plugin?.updateAvailable === true) {
+            console.error(
+              `[update] New plugin release v${u.plugin.latestVersion} available (current v${u.currentVersion}): ${u.plugin.releaseUrl}`,
+            )
+          } else if (u.updatablePackCount > 0) {
+            console.error(
+              `[update] ${u.updatablePackCount} official workflow pack(s) can be updated. Run: dsh-workflow update --all`,
+            )
+          }
+        })
+        .catch(() => {})
       process.once('SIGINT', () => void server.close().finally(() => process.exit(0)))
       process.once('SIGTERM', () => void server.close().finally(() => process.exit(0)))
+      return
+    }
+
+    case 'check-updates': {
+      const status = await runtime.checkUpdates({ force: flags.force === true })
+      if (flags.json === true) {
+        console.log(JSON.stringify(status, null, 2))
+        return
+      }
+      const p = status.plugin
+      console.log(
+        `Plugin: v${status.currentVersion}${p?.updateAvailable === true ? ` -> v${p.latestVersion} AVAILABLE (${p.releaseUrl})` : ' (up to date)'}`,
+      )
+      if (status.status === 'disabled') {
+        console.log('Auto-update check is disabled via environment variable.')
+      }
+      if (status.packs.length > 0) {
+        console.log(`\nOfficial workflow packs (${status.packs.length}):`)
+        for (const pack of status.packs) {
+          const tag =
+            pack.status === 'up_to_date'
+              ? 'OK'
+              : pack.status === 'update_available'
+                ? 'UPDATE'
+                : 'NEW'
+          const localStr = pack.localVersion === null ? 'not installed' : `v${pack.localVersion}`
+          console.log(`  [${tag.padEnd(6)}] ${pack.name} (${localStr} -> v${pack.version})`)
+        }
+      }
+      if (status.error !== undefined) {
+        console.error(`\nWarning: ${status.error}`)
+      }
+      return
+    }
+
+    case 'update': {
+      const overwriteSkills = flags['overwrite-skills'] === true
+      const target = positionals[0]
+      if (flags.all === true) {
+        const status = await runtime.checkUpdates({ force: flags.force === true })
+        const updatable = status.packs.filter((p) => p.status === 'update_available')
+        if (updatable.length === 0) {
+          console.log('✅ All installed official workflow packs are already up to date.')
+          return
+        }
+        let failures = 0
+        for (const pack of updatable) {
+          const res = await runtime.installOfficialPack({ name: pack.name, overwriteSkills })
+          if (!res.ok) {
+            console.error(
+              `❌ Failed to update "${pack.name}": [${res.error.code}] ${res.error.message}`,
+            )
+            failures++
+          } else {
+            console.log(
+              `✅ Updated "${res.result.name}" -> v${res.result.version} (SHA-256 ${res.result.sha256.slice(0, 12)}…)`,
+            )
+          }
+        }
+        if (failures > 0) process.exit(1)
+        return
+      }
+      if (!target) {
+        console.error('Usage: dsh-workflow update <workflow-name> | --all [--overwrite-skills]')
+        process.exit(1)
+      }
+      const res = await runtime.installOfficialPack({ name: target, overwriteSkills })
+      if (!res.ok) {
+        console.error(`[${res.error.code}] ${res.error.message}`)
+        process.exit(1)
+      }
+      console.log(
+        `✅ ${res.result.mode === 'merge' ? 'Updated' : 'Installed'} "${res.result.name}" v${res.result.version} (SHA-256 ${res.result.sha256.slice(0, 12)}…)`,
+      )
       return
     }
 

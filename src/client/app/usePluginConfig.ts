@@ -27,6 +27,7 @@ export interface ConfigDraft {
   /** 以 KB 计。 */
   maxResultBytes: string
   installSkill: boolean
+  checkUpdates: boolean
 }
 
 export type ConfigErrors = Partial<Record<PluginConfigKey, string>>
@@ -61,6 +62,7 @@ export function toDraft(values: PluginConfigValues): ConfigDraft {
     saveDebounceMs: String(values.saveDebounceMs),
     maxResultBytes: String(Math.round(values.maxResultBytes / 1024)),
     installSkill: values.installSkill,
+    checkUpdates: values.checkUpdates,
   }
 }
 
@@ -74,7 +76,11 @@ export function fromDraft(
   t: T,
 ): { values: PluginConfigValues; errors: ConfigErrors } {
   const errors: ConfigErrors = {}
-  const values: PluginConfigValues = { ...saved, installSkill: draft.installSkill }
+  const values: PluginConfigValues = {
+    ...saved,
+    installSkill: draft.installSkill,
+    checkUpdates: draft.checkUpdates,
+  }
   const dataDir = draft.dataDir.trim()
   if (dataDir === '') errors.dataDir = t('cfg.required')
   else values.dataDir = dataDir
@@ -223,4 +229,5 @@ export const LABEL = {
   saveDebounceMs: 'cfg.saveDebounce',
   maxResultBytes: 'cfg.maxResult',
   installSkill: 'cfg.skill',
+  checkUpdates: 'cfg.checkUpdates',
 } as const satisfies Record<PluginConfigKey, LocaleKey>

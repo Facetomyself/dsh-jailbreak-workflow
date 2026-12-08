@@ -19,6 +19,7 @@ import { useState } from 'react'
 import type { HostAccess } from '../app/host.ts'
 import type { SessionRow } from '../app/sessions.ts'
 import type { Runs } from '../app/useRuns.ts'
+import type { UpdatesState } from '../app/useUpdates.ts'
 import type { T } from '../i18n.ts'
 import type { WorkflowRpc } from '../rpc.ts'
 import { HubMemories } from './HubMemories.tsx'
@@ -47,6 +48,7 @@ export function HubDialog(props: {
   /** 会话服务接上了没有（没接上就不说"会话已不在"，只说"其他会话"）。 */
   sessionsReady: boolean
   runs: Runs
+  updates?: UpdatesState
   onOpenRun(id: string): void
   /** 一句结果提示（改完实例状态之后）。 */
   onNotice(text: string, tone?: 'info' | 'error'): void
@@ -128,6 +130,7 @@ export function HubDialog(props: {
           <HubWorkflows
             t={t}
             rpc={props.rpc}
+            {...(props.updates === undefined ? {} : { updates: props.updates })}
             {...props.workflows}
             startExport={props.exportCurrent === true}
             onOpen={(name) => {
@@ -150,7 +153,12 @@ export function HubDialog(props: {
         ) : page === 'storage' ? (
           <HubStorage t={t} rpc={props.rpc} onChanged={runs.refresh} />
         ) : (
-          <HubSettings t={t} rpc={props.rpc} onSaved={props.workflows.onChanged} />
+          <HubSettings
+            t={t}
+            rpc={props.rpc}
+            {...(props.updates === undefined ? {} : { updates: props.updates })}
+            onSaved={props.workflows.onChanged}
+          />
         )}
       </div>
     </Modal>

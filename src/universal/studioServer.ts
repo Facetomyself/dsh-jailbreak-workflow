@@ -124,18 +124,14 @@ export async function startStudioServer(
       }
 
       if (req.method === 'GET' && (pathname === '/api/workflows' || pathname === '/api/wf-list')) {
-        const listed = await runtime.repository.list()
-        const runs = await runtime.runs.list(undefined, true)
-        const workflows = await Promise.all(
-          listed.workflows.map(async (item) => {
-            const loaded = await runtime.repository.load(item.name)
-            return {
-              ...item,
-              nodeCount: loaded.document?.nodes.length ?? 0,
-              edgeCount: loaded.document?.edges.length ?? 0,
-            }
-          }),
-        )
+        const [listed, runs] = await Promise.all([
+          runtime.repository.list(),
+          runtime.runs.list(undefined, true),
+        ])
+        const workflows = listed.workflows.map((item) => ({
+          ...item,
+          edgeCount: item.edgeCount ?? 0,
+        }))
         sendJson(res, 200, {
           workflows,
           templates: listed.templates,
@@ -209,6 +205,85 @@ export async function startStudioServer(
         const id = decodeURIComponent(runMatch[1])
         const state = await runtime.callTool({ action: 'state', instance: id })
         sendJson(res, 200, state)
+        return
+      }
+
+      if (req.method === 'GET' && pathname === '/api/updates') {
+        const forceParam = url.searchParams.get('force')
+        const force = forceParam === '1' || forceParam === 'true'
+        const status = await runtime.checkUpdates({ force })
+        sendJson(res, 200, status)
+        return
+      }
+
+      if (req.method === 'POST' && pathname === '/api/updates/install') {
+        const body = (await readJsonBody(req)) as {
+          name?: unknown
+          overwriteSkills?: unknown
+        }
+        const name = typeof body?.name === 'string' ? body.name.trim() : ''
+        if (!name) {
+          sendJson(res, 400, { error: { code: 'invalid_args', message: 'name is required' } })
+          return
+        }
+        const outcome = await runtime.installOfficialPack({
+          name,
+          ...(body.overwriteSkills === true ? { overwriteSkills: true } : {}),
+        })
+        if (!outcome.ok) {
+          sendJson(res, outcome.error.code === 'not_found' ? 404 : 400, { error: outcome.error })
+          return
+        }
+        sendJson(res, 200, { ok: true, ...outcome.result })
+        return
+      }
+
+      if (req.method === 'POST' && pathname === '/api/wf-positions') {
+        const body = (await readJsonBody(req)) as {
+          workflow?: unknown
+          positions?: unknown
+        }
+        const workflow = typeof body?.workflow === 'string' ? body.workflow : ''
+        const positions =
+          body?.positions !== null && typeof body?.positions === 'object'
+            ? (body.positions as Record<string, { x?: unknown; y?: unknown }>)
+            : null
+        if (!workflow || positions === null) {
+          sendJson(res, 400, {
+            error: { code: 'invalid_args', message: 'workflow and positions are required' },
+          })
+          return
+        }
+        const loaded = await runtime.repository.load(workflow)
+        if (!loaded.exists || !loaded.loadable || loaded.document === null) {
+          sendJson(res, 404, {
+            error: { code: 'not_found', message: `Workflow ${workflow} not found` },
+          })
+          return
+        }
+        const nextNodes = loaded.document.nodes.map((node) => {
+          const pos = positions[node.id]
+          if (
+            pos !== undefined &&
+            typeof pos.x === 'number' &&
+            Number.isFinite(pos.x) &&
+            typeof pos.y === 'number' &&
+            Number.isFinite(pos.y)
+          ) {
+            return { ...node, position: { x: Math.round(pos.x), y: Math.round(pos.y) } }
+          }
+          return node
+        })
+        const saved = await runtime.repository.save(
+          workflow,
+          { ...loaded.document, nodes: nextNodes },
+          { baseHash: loaded.hash },
+        )
+        if (!saved.ok) {
+          sendJson(res, 409, { error: saved.error })
+          return
+        }
+        sendJson(res, 200, { ok: true, hash: saved.result.hash })
         return
       }
 

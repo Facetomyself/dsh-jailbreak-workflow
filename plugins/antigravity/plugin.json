@@ -1,7 +1,7 @@
 {
   "name": "jailbreak-workflow",
   "displayName": "jailbreak-workflow",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "logo": "assets/icon.webp",
   "description": "Universal visual soft-workflow studio and multi-architecture LLM red-teaming workflow engine paired with Minglink/dsh-workflows (Sidecar Canvas + MCP Server + Skills).",
   "author": {

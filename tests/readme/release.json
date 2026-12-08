@@ -17,6 +17,66 @@
     }
   },
   "versions": {
+    "1.1.0": {
+      "zh": {
+        "headline": "1.1.0：双层自动检测更新、官方包 SHA-256 一键同步与极速渲染",
+        "items": [
+          {
+            "icon": "reload",
+            "tone": "blue",
+            "title": "双层自动检查更新",
+            "text": "同时追踪插件新版本与 7 套官方工作流，离线静默不打扰"
+          },
+          {
+            "icon": "package",
+            "tone": "green",
+            "title": "SHA-256 无损同步",
+            "text": "官方工作流一键校验安装或无损合并，保留自建版本"
+          },
+          {
+            "icon": "layers",
+            "tone": "gold",
+            "title": "零 N+1 与预览缓存",
+            "text": "列表直出 edgeCount，大图只读编译命中 LRU 缓存"
+          },
+          {
+            "icon": "terminal",
+            "tone": "teal",
+            "title": "60fps 画布与持久化",
+            "text": "Studio 拖拽 rAF 合帧零抖动，节点布局自动写回磁盘"
+          }
+        ]
+      },
+      "en": {
+        "headline": "v1.1.0: Dual-layer auto-update, SHA-256 pack sync & faster Studio",
+        "items": [
+          {
+            "icon": "reload",
+            "tone": "blue",
+            "title": "Dual-Layer Auto-Update",
+            "text": "Tracks plugin releases and 7 official packs with offline fallback"
+          },
+          {
+            "icon": "package",
+            "tone": "green",
+            "title": "SHA-256 Verified Sync",
+            "text": "One-click install or non-destructive merge for official packs"
+          },
+          {
+            "icon": "layers",
+            "tone": "gold",
+            "title": "Zero N+1 & Preview LRU",
+            "text": "Cached edgeCount on list and sub-ms repeat preview compiles"
+          },
+          {
+            "icon": "terminal",
+            "tone": "teal",
+            "title": "60fps Studio & Save",
+            "text": "rAF-batched drag/hover and persistent node position save"
+          }
+        ]
+      }
+    },
     "1.0.0": {
       "zh": {
         "headline": "1.0.0 正式版：独立品牌与百千级工作流高稳定引擎",

@@ -2,6 +2,25 @@
 
 格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [1.1.0] - 2026-12-09
+
+新增插件与官方工作流库双层自动检测更新 + SHA-256 校验一键无损同步，并针对多图列表读取、只读编译预览与独立画布交互完成三项核心性能优化。
+
+### Added
+
+- 新增双层自动更新引擎（`src/shared/update.ts`、`src/host/update/checker.ts`）：自动检测 GitHub Releases 插件新版本（严格 Semver 2.0.0 比对）以及 `Minglink/dsh-workflows` 仓库的 `catalog.json` 官方 7 套工作流清单；内置 6 小时 TTL 缓存、ETag 条件请求（304 省限额）、5 秒超时与离线静默降级。
+- 新增官方工作流包一键安全同步：严格校验下载源白名单（仅允许 GitHub 官方域或显式配置的镜像源）、32 MiB 体积上限与 SHA-256 完整性摘要，已存在的工作流自动以无损 `merge` 模式导入并保留用户自定义版本。
+- DeepSeek Harness 原生界面新增顶栏更新红点、设置页「版本与自动更新」卡片（含 `checkUpdates` 实时开关、一键检查、发布说明 / 本地包下载与升级命令复制），以及工作流页「官方工作流库」同步面板。
+- Cyber-Frost 独立 Studio 与 Antigravity Sidecar 新增 `/api/updates`、`/api/updates/install` 接口、顶栏版本/更新胶囊与官方库一键同步弹窗。
+- MCP Server 新增 `workflow_check_updates` 工具，CLI 新增 `dsh-workflow check-updates [--force] [--json]` 与 `dsh-workflow update [<name> | --all]` 命令。
+- 内置起始工作流包同步至最新 `破甲制作 v4`，配套 `Minglink/dsh-workflows` 全量 7 套工作流均支持 `runState` 画布实时进度追踪（`破甲词采撷` 升级至 `v2`）。
+
+### Changed
+
+- 仓储 `WorkflowEntry` 列表元数据缓存新增 `edgeCount` 字段，彻底消除 Studio、MCP Resource 与 Antigravity Sidecar 列表接口中的 N+1 全量 `load()` 磁盘风暴。
+- `compileDocument` 只读预览路径（`instance === undefined`）新增 64 项有界 LRU 预览缓存（按规范文档完整 SHA-256 摘要与编译选项索引），反复预览大型工作流亚毫秒响应且图改动即刻失效。
+- 优化 Cyber-Frost Studio 拖拽与悬停渲染为 `requestAnimationFrame` 合帧调度，拖拽期间跳过 `measureNodes()` 避免 DOM 布局抖动，并新增 `POST /api/wf-positions` 持久化节点拖拽与自动排版坐标。
+
 ## [1.0.0] - 2026-12-09
 
 首个 1.0.0 正式版本：确立独立品牌与运行时标识，并针对大规模、重计算、百千级工作流与实例的长期稳定运行和可复现交付完成全链路重构。从历史旧版升级时，首次启动会自动将旧数据目录里的工作流、模板、版本、记忆、资料与实例记录一次性非破坏性复制到 `~/.dsh/jailbreak-workflow`，旧目录原样保留。

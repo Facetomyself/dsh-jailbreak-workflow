@@ -175,6 +175,7 @@ export async function apply(ctx: Context, config: WorkflowSettings): Promise<voi
     saveDebounceMs: config.saveDebounceMs.get(),
     maxResultBytes: config.maxResultBytes.get(),
     installSkill: config.installSkill.get(),
+    checkUpdates: config.checkUpdates.get(),
   })
 
   // 画布 RPC：只在 connection 可用时挂。
@@ -195,9 +196,10 @@ export async function apply(ctx: Context, config: WorkflowSettings): Promise<voi
         plugin: pluginVersion(),
         validate,
       },
+      update: { enabled: () => config.checkUpdates.get() },
     })
   })
 }
 
-/** 五个配置键（文档与测试用）。`dataDir` 改动需要重启——仓储在装配时定住数据根。 */
+/** 六个配置键（文档与测试用）。`dataDir` 改动需要重启——仓储在装配时定住数据根。 */
 export { CONFIG_KEYS }

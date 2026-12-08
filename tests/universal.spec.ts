@@ -93,6 +93,7 @@ describe('universal multi-host runtime, MCP server & Studio', () => {
       'workflow_import_pack',
       'workflow_export_skill',
       'workflow_sync_skills',
+      'workflow_check_updates',
     ])
     const studioTool = tools.find((t) => t.name === 'workflow_studio')
     expect(studioTool?._meta).toMatchObject({
@@ -152,6 +153,17 @@ describe('universal multi-host runtime, MCP server & Studio', () => {
     expect(planRes.status).toBe(200)
     const planJson = (await planRes.json()) as { plan: string }
     expect(planJson.plan).toContain('First Step')
+
+    // Persist node positions via /api/wf-positions
+    const posRes = await fetch(`${server.url}/api/wf-positions`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ workflow: 'api-test', positions: { n1: { x: 320, y: 180 } } }),
+    })
+    expect(posRes.status).toBe(200)
+    const reloaded = await runtime.repository.load('api-test')
+    const movedNode = reloaded.document?.nodes.find((n) => n.id === 'n1')
+    expect(movedNode?.position).toEqual({ x: 320, y: 180 })
   })
 
   it('auto-seeds bundled 破甲制作 starter workflow once and respects user deletion', async () => {

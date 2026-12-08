@@ -11,6 +11,17 @@
         "title": "1.0 Release",
         "lines": ["Independent cross-host stack", "Scales to 1000+ workflows"]
       }
+    },
+    {
+      "version": "1.1.0",
+      "zh": {
+        "title": "1.1 自动更新",
+        "lines": ["双层检测与 SHA-256 同步", "零 N+1 与 60fps 独立画布"]
+      },
+      "en": {
+        "title": "1.1 Auto-Update",
+        "lines": ["Dual-layer update & pack sync", "Zero N+1 & 60fps Studio"]
+      }
     }
   ]
 }

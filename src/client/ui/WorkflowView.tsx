@@ -32,6 +32,7 @@ import { useColorScheme, useThemeChoice } from '../app/theme.ts'
 import { useLatestOutputs } from '../app/useDisplayStats.ts'
 import { useMemoryPick } from '../app/useMemoryPick.ts'
 import { type Runs, useRuns } from '../app/useRuns.ts'
+import { useUpdates } from '../app/useUpdates.ts'
 import { useWorkflow, type Workflow } from '../app/useWorkflow.ts'
 import type { LocaleKey, NS, T } from '../i18n.ts'
 import { boardTheme } from '../model/boardTheme.ts'
@@ -474,6 +475,7 @@ function Shell(props: {
     () => boardTheme(scheme, scheme === 'light' ? theme.light : theme.dark, { look, font }),
     [scheme, theme.light, theme.dark, look, font],
   )
+  const updates = useUpdates(props.rpc)
   /** 模态框挂载点（就是视图根）：要等根节点挂上才有，所以放 state。 */
   const [modalHost, setModalHost] = useState<HTMLElement | null>(null)
   const [size, setSize] = useState({ width: 1200, height: 800 })
@@ -899,6 +901,7 @@ function Shell(props: {
         sessionRows={sessionRows}
         sessionsReady={props.sessions?.available() === true}
         runs={runsView}
+        updates={updates}
         onOpenRun={openRun}
         onNotice={wf.notify}
         workflows={{
@@ -1344,6 +1347,7 @@ function Shell(props: {
                   setHubExport(false)
                   setHubOpen(true)
                 }}
+                hasUpdates={updates.hasUpdates}
                 onExport={() => {
                   setHubExport(true)
                   setHubOpen(true)

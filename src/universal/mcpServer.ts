@@ -221,6 +221,37 @@ export function createUniversalMcpHandler(
         additionalProperties: false,
       },
     },
+    {
+      name: 'workflow_check_updates',
+      title: 'Check Plugin & Official Workflow Pack Updates',
+      description:
+        'Check GitHub Releases for a newer plugin version and compare all official workflow packs in `Minglink/dsh-workflows` (`catalog.json`) against local versions. Optionally pass `installPack` or `installAll: true` to download, SHA-256 verify, and non-destructively merge/install official packs.',
+      inputSchema: {
+        type: 'object',
+        properties: {
+          force: {
+            type: 'boolean',
+            description: 'Bypass 6-hour local update cache and query upstream directly.',
+          },
+          installPack: {
+            type: 'string',
+            description:
+              'Optional official pack name from catalog.json to download, SHA-256 verify, and install/update.',
+          },
+          installAll: {
+            type: 'boolean',
+            description:
+              'When true, download and non-destructively update all installed official packs that have newer versions.',
+          },
+          overwriteSkills: {
+            type: 'boolean',
+            description:
+              'Overwrite conflicting bundled skills during pack install (default: false).',
+          },
+        },
+        additionalProperties: false,
+      },
+    },
   ]
 
   const resources = [
@@ -376,6 +407,80 @@ export function createUniversalMcpHandler(
       }
     }
 
+    if (name === 'workflow_check_updates') {
+      const force = args.force === true
+      const overwriteSkills = args.overwriteSkills === true
+      const installPack =
+        typeof args.installPack === 'string' && args.installPack.trim() !== ''
+          ? args.installPack.trim()
+          : undefined
+
+      if (installPack !== undefined) {
+        const res = await runtime.installOfficialPack({
+          name: installPack,
+          overwriteSkills,
+        })
+        if (!res.ok) {
+          return {
+            isError: true,
+            content: [{ type: 'text', text: `[${res.error.code}] ${res.error.message}` }],
+          }
+        }
+        return {
+          content: [
+            {
+              type: 'text',
+              text: `${res.result.mode === 'merge' ? 'Updated' : 'Installed'} official workflow pack "${res.result.name}" to v${res.result.version} (SHA-256 verified: ${res.result.sha256.slice(0, 12)}...).`,
+            },
+          ],
+          structuredContent: res.result,
+        }
+      }
+
+      const status = await runtime.checkUpdates({ force })
+      if (args.installAll === true) {
+        const targets = status.packs.filter((p) => p.status === 'update_available')
+        const applied = []
+        const failed = []
+        for (const pack of targets) {
+          const res = await runtime.installOfficialPack({
+            name: pack.name,
+            overwriteSkills,
+          })
+          if (res.ok) applied.push(res.result)
+          else failed.push({ name: pack.name, error: res.error })
+        }
+        const refreshed = await runtime.checkUpdates({ force: false })
+        return {
+          content: [
+            {
+              type: 'text',
+              text:
+                targets.length === 0
+                  ? 'All installed official workflow packs are already up to date.'
+                  : `Updated ${applied.length}/${targets.length} official workflow pack(s).${failed.length > 0 ? ` Failed: ${failed.map((f) => `${f.name} (${f.error.message})`).join(', ')}` : ''}`,
+            },
+          ],
+          structuredContent: { applied, failed, status: refreshed },
+          ...(failed.length > 0 ? { isError: true } : {}),
+        }
+      }
+
+      const lines = [
+        `Plugin: v${status.currentVersion}${status.plugin?.updateAvailable === true ? ` -> v${status.plugin.latestVersion} available (${status.plugin.releaseUrl})` : ' (up to date)'}`,
+        `Official packs (${status.packs.length} total): ${status.updatablePackCount} updatable, ${status.newPackCount} not installed.`,
+        ...status.packs.map(
+          (p) =>
+            `- ${p.name}: ${p.status} (local: ${p.localVersion === null ? 'none' : `v${p.localVersion}`}, remote: v${p.version})`,
+        ),
+        ...(status.error !== undefined ? [`Warning: ${status.error}`] : []),
+      ]
+      return {
+        content: [{ type: 'text', text: lines.join('\n') }],
+        structuredContent: status,
+      }
+    }
+
     throw Object.assign(new Error(`Unknown tool: ${name}`), { code: -32601 })
   }
 
@@ -440,18 +545,14 @@ export function createUniversalMcpHandler(
               }
             }
             const running = await ensureStudio()
-            const listed = await runtime.repository.list()
-            const runs = await runtime.runs.list(undefined, true)
-            const workflows = await Promise.all(
-              listed.workflows.map(async (item) => {
-                const loadedItem = await runtime.repository.load(item.name)
-                return {
-                  ...item,
-                  nodeCount: loadedItem.document?.nodes.length ?? 0,
-                  edgeCount: loadedItem.document?.edges.length ?? 0,
-                }
-              }),
-            )
+            const [listed, runs] = await Promise.all([
+              runtime.repository.list(),
+              runtime.runs.list(undefined, true),
+            ])
+            const workflows = listed.workflows.map((item) => ({
+              ...item,
+              edgeCount: item.edgeCount ?? 0,
+            }))
             const pref = workflows.find((w) => w.name === '破甲制作') ?? workflows[0]
             const loaded = pref ? await runtime.repository.load(pref.name) : null
             const html = renderStudioHtml({
