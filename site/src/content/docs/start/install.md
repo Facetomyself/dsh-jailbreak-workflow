@@ -23,10 +23,28 @@ echo "$env:DSH_PROFILE_DIR"   # 该 profile 的目录，插件装到这里
 
 ## 网页版
 
+**两种装法，推荐第一种：不走 npm。**
+
+### A. 从 GitHub Release 装（推荐，不需要 npm 账号）
+
 ```bash
-dsh plugin --profile "$env:DSH_PROFILE" add @minglink/dsh-jailbreak-workflow
+dsh plugin --profile "$env:DSH_PROFILE" add https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/workflow-lite-v0.11.0/minglink-dsh-jailbreak-workflow-0.11.0.tgz
 dsh web
 ```
+
+版本按 URL 里的 tag 固定（`workflow-lite-v0.11.0`）。升版本时把 URL 换成新的 tag 即可；
+查历史版本：[Releases](https://github.com/Minglink/dsh-jailbreak-workflow/releases)。
+
+### B. 从 npm 装（尚未发布）
+
+`@minglink/dsh-jailbreak-workflow` **目前还没发到 npm**，两个源都是 404，所以这条现在会失败：
+
+```bash
+dsh plugin --profile "$env:DSH_PROFILE" add @minglink/dsh-jailbreak-workflow   # 暂不可用
+```
+
+发上去之后这一条才有意义；在那之前请用 A。
+
 
 `dsh plugin` 会把后面的参数原样转给 profile 目录里的 pnpm，所以 `add` / `remove` / `list` 都可以用。
 
@@ -76,9 +94,9 @@ dsh plugin --profile "$env:DSH_PROFILE" remove @minglink/dsh-jailbreak-workflow
 Antigravity / Claude Code / Codex / Grok 用 MCP 形态接，不需要安装插件：
 
 ```bash
-npx -y @minglink/dsh-jailbreak-workflow mcp
+npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/workflow-lite-v0.11.0/minglink-dsh-jailbreak-workflow-0.11.0.tgz mcp
 ```
 
-各宿主的具体注册写法跑 `npx -y @minglink/dsh-jailbreak-workflow setup all` 看。
+各宿主的具体注册写法跑 `npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/workflow-lite-v0.11.0/minglink-dsh-jailbreak-workflow-0.11.0.tgz setup all` 看。
 
 下一步：[创建第一个工作流](/dsh-jailbreak-workflow/start/first-workflow/)。

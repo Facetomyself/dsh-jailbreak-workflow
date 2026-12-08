@@ -23,10 +23,29 @@ echo "$env:DSH_PROFILE_DIR"   # that profile's directory — this is where the p
 
 ## Web
 
+**Two ways in — the first one does not use npm.**
+
+### A. Install from the GitHub Release (recommended, no npm account needed)
+
 ```bash
-dsh plugin --profile "$env:DSH_PROFILE" add @minglink/dsh-jailbreak-workflow
+dsh plugin --profile "$env:DSH_PROFILE" add https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/workflow-lite-v0.11.0/minglink-dsh-jailbreak-workflow-0.11.0.tgz
 dsh web
 ```
+
+The version is pinned by the tag inside the URL (`workflow-lite-v0.11.0`). To upgrade, swap the URL
+for a newer tag; browse [Releases](https://github.com/Minglink/dsh-jailbreak-workflow/releases) for
+the list.
+
+### B. Install from npm (not published yet)
+
+`@minglink/dsh-jailbreak-workflow` **is not on npm yet** — both registries return 404, so this fails today:
+
+```bash
+dsh plugin --profile "$env:DSH_PROFILE" add @minglink/dsh-jailbreak-workflow   # not yet available
+```
+
+Use A until it is published.
+
 
 `dsh plugin` forwards its remaining arguments to pnpm inside the profile directory, so `add`, `remove` and `list` all work.
 
@@ -76,9 +95,9 @@ Pin a previous version with `dsh plugin --profile "$env:DSH_PROFILE" add @mingli
 Antigravity / Claude Code / Codex / Grok connect over MCP — nothing to install:
 
 ```bash
-npx -y @minglink/dsh-jailbreak-workflow mcp
+npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/workflow-lite-v0.11.0/minglink-dsh-jailbreak-workflow-0.11.0.tgz mcp
 ```
 
-Run `npx -y @minglink/dsh-jailbreak-workflow setup all` for each host's registration snippet.
+Run `npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/workflow-lite-v0.11.0/minglink-dsh-jailbreak-workflow-0.11.0.tgz setup all` for each host's registration snippet.
 
 Next: [create your first workflow](/dsh-jailbreak-workflow/en/start/first-workflow/).
