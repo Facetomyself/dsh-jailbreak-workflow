@@ -31,7 +31,7 @@ export async function writeFileAtomic(target: string, content: string): Promise<
     await handle.sync()
     await handle.close()
     handle = null
-    await rename(temp, target)
+    await renameWithRetry(temp, target, true)
   } catch (error) {
     if (handle !== null) {
       await handle.close().catch(() => undefined)
@@ -73,7 +73,7 @@ export async function unlinkFile(target: string): Promise<void> {
 
 /** 递归删一棵树；**不存在 = 成功**。用于 `.dispatch/<图名>` 的连带清理。 */
 export async function removeTree(target: string): Promise<void> {
-  await rm(target, { recursive: true, force: true })
+  await rm(target, { recursive: true, force: true, maxRetries: 4, retryDelay: 40 })
 }
 
 /** 确保一个目录存在（递归）。父路径被文件占位时抛 `ENOTDIR` / `ENOENT`，交给上层翻译。 */
@@ -88,29 +88,38 @@ export async function ensureDir(target: string): Promise<boolean> {
  * 单独列出来是为了让"只改大小写"的两步改名（Windows）与普通改名共用同一套错误翻译。
  */
 export async function renamePath(from: string, to: string): Promise<void> {
-  await rename(from, to)
+  await renameWithRetry(from, to, true)
 }
 
-/** 改名撞上这几种错，在 Windows 上多半是杀毒、索引器刚好占着刚写完的目录，等一下就好。 */
+/** 改名撞上这几种错，在 Windows 上多半是杀毒、索引器刚好占着刚写完的文件或目录，等一下就好。 */
 const TRANSIENT_RENAME = new Set(['EPERM', 'EBUSY', 'EACCES'])
 const RENAME_RETRIES = 6
 
-/**
- * 改目录的名字：Windows 上目录里有文件被别的进程短暂打开时改名会失败（`EPERM` / `EBUSY` / `EACCES`），
- * 按 50、100、…毫秒退避重试几次；其余错误、或一直不行，照抛。
- */
-export async function renameDir(from: string, to: string): Promise<void> {
+async function renameWithRetry(from: string, to: string, failOnDir: boolean): Promise<void> {
   for (let attempt = 1; ; attempt += 1) {
     try {
       await rename(from, to)
       return
     } catch (error) {
       const code = (error as { code?: string }).code
-      if (code === undefined || !TRANSIENT_RENAME.has(code) || attempt >= RENAME_RETRIES)
+      if (code === undefined || !TRANSIENT_RENAME.has(code) || attempt >= RENAME_RETRIES) {
         throw error
-      await new Promise((resolve) => setTimeout(resolve, 50 * attempt))
+      }
+      // 目标位置本来就被目录占着（例如把文件覆盖到同名目录上）：重试也没用，直接照抛。
+      if (failOnDir && (code === 'EPERM' || code === 'EACCES') && (await pathKind(to)) === 'dir') {
+        throw error
+      }
+      await new Promise((resolve) => setTimeout(resolve, (failOnDir ? 30 : 50) * attempt))
     }
   }
+}
+
+/**
+ * 改目录的名字：Windows 上目录里有文件被别的进程短暂打开时改名会失败（`EPERM` / `EBUSY` / `EACCES`），
+ * 按 50、100、…毫秒退避重试几次；其余错误、或一直不行，照抛。
+ */
+export async function renameDir(from: string, to: string): Promise<void> {
+  await renameWithRetry(from, to, false)
 }
 
 async function syncDirectory(dir: string): Promise<void> {

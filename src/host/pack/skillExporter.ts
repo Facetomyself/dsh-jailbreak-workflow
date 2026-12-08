@@ -13,7 +13,6 @@
 
 import { readdir } from 'node:fs/promises'
 import { join } from 'node:path'
-import { zipSync } from 'fflate'
 import { buildPlan, buildTaskTexts, type SkillPlan } from '../../shared/compile.ts'
 import { analyzeGraph } from '../../shared/graph.ts'
 import { isStep } from '../../shared/model.ts'
@@ -47,7 +46,7 @@ import { isAbsolutePath, type PackDeps, rewriteForPack, scanState } from './expo
 import { installSkill } from './importer.ts'
 import { stageSkill } from './skillBrowse.ts'
 import { newStage, writeOut } from './staging.ts'
-import { readTree } from './tree.ts'
+import { readTree, zipAsync } from './tree.ts'
 
 type Fail = {
   ok: false
@@ -322,7 +321,7 @@ export async function exportSkill(
 
   const entries: Record<string, Uint8Array> = {}
   for (const [path, data] of all) entries[`${name}/${path}`] = data
-  const zip = zipSync(entries, { level: 6 })
+  const zip = await zipAsync(entries, { level: 6 })
   const stage = await newStage(deps.dataDir)
   await writeOut(stage.dir, zip)
   return { ok: true, result: { token: stage.token, bytes: zip.length, fileName: `${name}.zip` } }

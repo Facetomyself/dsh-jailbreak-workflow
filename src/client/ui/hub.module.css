@@ -117,6 +117,29 @@ div.dialog {
   font-size: var(--wl-fs-meta);
 }
 
+.moreBtn {
+  display: block;
+  width: calc(100% - 16px);
+  margin: 6px 8px 8px;
+  padding: 6px 10px;
+  border: 1px solid var(--wl-line);
+  border-radius: var(--wl-r-control);
+  background: var(--wl-fill);
+  color: var(--wl-text-2);
+  font: inherit;
+  font-size: var(--wl-fs-meta);
+  text-align: center;
+  cursor: pointer;
+  transition:
+    background-color 120ms linear,
+    color 120ms linear;
+}
+
+.moreBtn:hover {
+  background: var(--wl-fill-strong);
+  color: var(--wl-text);
+}
+
 /* 名字和「本工作区」小标一行：名字太长先省略，小标不挤掉。 */
 .wsName {
   display: flex;

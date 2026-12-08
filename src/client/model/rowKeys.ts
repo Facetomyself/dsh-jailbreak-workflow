@@ -41,3 +41,27 @@ export function rowKey(keys: RowKeys, names: readonly string[], index: number): 
   }
   return key
 }
+
+/**
+ * 整表线性计算每行键（O(n)）：与逐行调用 {@link rowKey} 结果逐项一致，
+ * 避免上百上千张工作流渲染时落入 O(n²) 重复扫描。
+ */
+export function resolveRowKeys(keys: RowKeys, names: readonly string[]): string[] {
+  const seen = new Set<string>()
+  const result = new Array<string>(names.length)
+  for (let index = 0; index < names.length; index += 1) {
+    const name = names[index]
+    if (name === undefined) {
+      result[index] = ''
+      continue
+    }
+    const key = keys.get(name) ?? name
+    if (seen.has(key)) {
+      result[index] = `${key}::${name}`
+    } else {
+      seen.add(key)
+      result[index] = key
+    }
+  }
+  return result
+}

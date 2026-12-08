@@ -115,17 +115,30 @@ export function runCursor(
   const outgoing = new Map<string, WorkflowEdge[]>()
   const forwardIn = new Map<string, string[]>()
   for (const edge of flows) {
-    outgoing.set(edge.source, [...(outgoing.get(edge.source) ?? []), edge])
+    let out = outgoing.get(edge.source)
+    if (out === undefined) {
+      out = []
+      outgoing.set(edge.source, out)
+    }
+    out.push(edge)
     if (!analysis.backEdges.has(edge.id)) {
-      forwardIn.set(edge.target, [...(forwardIn.get(edge.target) ?? []), edge.source])
+      let incoming = forwardIn.get(edge.target)
+      if (incoming === undefined) {
+        incoming = []
+        forwardIn.set(edge.target, incoming)
+      }
+      incoming.push(edge.source)
     }
   }
   const busy = (id: string): boolean => statusOf(id) === 'running' || statusOf(id) === 'waiting'
   const roundAfter = (id: string): number => (nodeOf(id)?.round ?? 0) + 1
 
   const next: NextStep[] = []
+  const nextSeen = new Set<string>()
   const add = (step: NextStep): void => {
-    if (!next.some((item) => item.node === step.node)) next.push(step)
+    if (nextSeen.has(step.node)) return
+    nextSeen.add(step.node)
+    next.push(step)
   }
 
   // 做完了、还有下游没接上的。

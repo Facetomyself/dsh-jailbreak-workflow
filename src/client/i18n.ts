@@ -481,6 +481,7 @@ export const zh = {
   'hub.wfEditing': '正在编辑',
   'hub.wfSearch': '搜索工作流',
   'hub.wfNoMatch': '没有符合条件的工作流',
+  'hub.showMore': '再显示 {n} 条（剩余 {left} 条）',
   'hub.wfEmpty': '还没有工作流',
   // ── 导入导出（工作流中心「工作流」页）────────────────────────
   'pack.export': '导出',
@@ -1999,6 +2000,7 @@ export const en: Record<LocaleKey, string> = {
   'hub.wfEditing': 'Editing',
   'hub.wfSearch': 'Search workflows',
   'hub.wfNoMatch': 'No matching workflows',
+  'hub.showMore': 'Show {n} more ({left} remaining)',
   'hub.wfEmpty': 'No workflows yet',
   // ── Import / export ───────────────────────────────────────
   'pack.export': 'Export',

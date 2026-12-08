@@ -80,6 +80,8 @@ const ENTER_MS = 240
 /** 第一次挂上时各项错开多少、最多错开几项（再往后的和第 12 项一起出来）。 */
 const STAGGER_MS = 22
 const STAGGER_MAX = 12
+/** 超过此项数时跳过 FLIP 测量与逐项动画，避免大列表单帧触发布局回流与数百条动画。 */
+const FLIP_MAX_ITEMS = 80
 
 /**
  * 列表里带 `data-flip`（值是项的键）的直接子项：`layout`（各项的键连起来）变了，
@@ -97,6 +99,10 @@ export function useFlip(
   useLayoutEffect(() => {
     const list = ref.current
     if (list === null) return
+    if (list.children.length > FLIP_MAX_ITEMS) {
+      tops.current = null
+      return
+    }
     const first = tops.current === null
     const still = REDUCED?.matches === true
     const next = new Map<string, number>()
@@ -262,6 +268,7 @@ export function useResizeFlip(
       if (list === null || typeof ResizeObserver === 'undefined') return
       const measure = (): Map<HTMLElement, Slot> => {
         const slots = new Map<HTMLElement, Slot>()
+        if (list.children.length > FLIP_MAX_ITEMS) return slots
         for (const child of list.children) {
           if (
             !(child instanceof HTMLElement) ||
@@ -280,6 +287,10 @@ export function useResizeFlip(
       }
       let slots = measure()
       const settle = (): void => {
+        if (list.children.length > FLIP_MAX_ITEMS) {
+          slots = new Map()
+          return
+        }
         const next = measure()
         // 列表里有 Presence 正在长 / 收（它每一帧都在改布局，后面的项本来就是跟着走的）：不再补位移，
         // 两边叠起来，后面的项会被甩到别的项上面。
@@ -300,6 +311,7 @@ export function useResizeFlip(
       }
       const sizes = new ResizeObserver(settle)
       const watch = (): void => {
+        if (list.children.length > FLIP_MAX_ITEMS) return
         for (const child of list.children) {
           if (!leaving.has(child) && !child.hasAttribute('data-no-flip')) sizes.observe(child)
         }
@@ -307,6 +319,10 @@ export function useResizeFlip(
       sizes.observe(list)
       watch()
       const children = new MutationObserver((records) => {
+        if (list.children.length > FLIP_MAX_ITEMS) {
+          slots = new Map()
+          return
+        }
         const still = REDUCED?.matches === true || performance.now() - swappedAt < 80
         if (!still && (exit || enter)) {
           const band = clipBand(list)

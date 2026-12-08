@@ -14,10 +14,12 @@
  */
 
 import { randomBytes } from 'node:crypto'
+import { stat } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import type { InstanceRecord } from '../../shared/runState.ts'
 import { EXECUTION_MODES } from '../../shared/types.ts'
 import { ensureDir, readFileText, renamePath, writeFileAtomic } from '../store/atomic.ts'
+import { isStatStable, sha256Text } from '../store/concurrency.ts'
 
 export const INSTANCES_FILE = 'instances.json'
 export const RUNS_DIR = 'runs'
@@ -147,6 +149,24 @@ function cloneIndex(index: InstanceIndex): InstanceIndex {
   }
 }
 
+function indexMap(index: InstanceIndex): ReadonlyMap<string, InstanceRecord> {
+  return new Map(index.instances.map((record) => [record.id, record]))
+}
+
+export interface InstanceSnapshot {
+  readonly index: Readonly<InstanceIndex>
+  readonly byId: ReadonlyMap<string, InstanceRecord>
+}
+
+interface CachedIndex {
+  file: string
+  mtimeMs: number
+  size: number
+  hash: string
+  index: InstanceIndex
+  byId: ReadonlyMap<string, InstanceRecord>
+}
+
 /**
  * 实例索引的读写。写一律走 {@link update}：进程内串行（读 → 改 → 原子写），
  * 不会有两次修改互相覆盖。
@@ -154,7 +174,7 @@ function cloneIndex(index: InstanceIndex): InstanceIndex {
 export class InstanceStore {
   private chain: Promise<unknown> = Promise.resolve()
   private readonly dataDir: () => string
-  private cache: { file: string; text: string; index: InstanceIndex } | null = null
+  private cache: CachedIndex | null = null
 
   constructor(dataDir: () => string) {
     this.dataDir = dataDir
@@ -164,25 +184,52 @@ export class InstanceStore {
     return instancesFile(this.dataDir())
   }
 
-  /** 读索引。文件不在 = 空；解析不了就把它挪到一边（`instances.json.broken-<时间>`）再当空的。 */
-  async read(): Promise<InstanceIndex> {
+  /** 只读视图（零拷贝 + O(1) 按 id 查找），供不改索引的读路径复用。 */
+  async readSnapshot(): Promise<InstanceSnapshot> {
     const file = this.file
+    const info = await stat(file).catch(() => null)
+    if (info === null || !info.isFile()) {
+      this.cache = null
+      const index = emptyIndex()
+      return { index, byId: new Map() }
+    }
+    if (
+      this.cache !== null &&
+      this.cache.file === file &&
+      this.cache.mtimeMs === info.mtimeMs &&
+      this.cache.size === info.size &&
+      isStatStable(info.mtimeMs)
+    ) {
+      return { index: this.cache.index, byId: this.cache.byId }
+    }
     const text = await readFileText(file)
     if (text === null) {
       this.cache = null
-      return emptyIndex()
+      const index = emptyIndex()
+      return { index, byId: new Map() }
     }
-    if (this.cache !== null && this.cache.file === file && this.cache.text === text) {
-      return cloneIndex(this.cache.index)
+    const hash = sha256Text(text)
+    if (this.cache !== null && this.cache.file === file && this.cache.hash === hash) {
+      this.cache.mtimeMs = info.mtimeMs
+      this.cache.size = info.size
+      return { index: this.cache.index, byId: this.cache.byId }
     }
     const index = parseIndex(text)
     if (index !== null) {
-      this.cache = { file, text, index }
-      return cloneIndex(index)
+      const byId = indexMap(index)
+      this.cache = { file, mtimeMs: info.mtimeMs, size: info.size, hash, index, byId }
+      return { index, byId }
     }
     this.cache = null
     await renamePath(file, `${file}.broken-${Date.now()}`).catch(() => {})
-    return emptyIndex()
+    const empty = emptyIndex()
+    return { index: empty, byId: new Map() }
+  }
+
+  /** 读索引。文件不在 = 空；解析不了就把它挪到一边（`instances.json.broken-<时间>`）再当空的。 */
+  async read(): Promise<InstanceIndex> {
+    const snapshot = await this.readSnapshot()
+    return cloneIndex(snapshot.index)
   }
 
   /** 在写锁里读 → 改 → 写回。`change` 返回 `false` 表示没改，不写盘。 */
@@ -195,7 +242,19 @@ export class InstanceStore {
       const after = `${JSON.stringify(index, null, 2)}\n`
       if (after !== before) {
         await writeFileAtomic(file, after)
-        this.cache = { file, text: after, index: cloneIndex(index) }
+        const info = await stat(file).catch(() => null)
+        const stored = cloneIndex(index)
+        this.cache =
+          info === null
+            ? null
+            : {
+                file,
+                mtimeMs: info.mtimeMs,
+                size: info.size,
+                hash: sha256Text(after),
+                index: stored,
+                byId: indexMap(stored),
+              }
       }
       return result
     })
