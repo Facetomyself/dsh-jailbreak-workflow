@@ -14,18 +14,18 @@ All hosts share the same workflow store (`~/.dsh/workflow-lite`, overridable via
   - `dsh plugin --profile web add @minglink/dsh-jailbreak-workflow && dsh web`
   - Native tab plugin (`lib/index.mjs` + `lib/client.js`).
 - **Google Antigravity**:
-  - `npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/workflow-lite-v0.11.0/minglink-dsh-jailbreak-workflow-0.11.0.tgz setup antigravity --install`
+  - `npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/workflow-lite-v0.11.1/minglink-dsh-jailbreak-workflow-0.11.1.tgz setup antigravity --install`
   - Bundle at [plugins/antigravity/](./plugins/antigravity/) with `plugin.json`, `mcp_config.json`, `skills/jailbreak-workflow/SKILL.md`, `rules/AGENTS.md`, and native Sidecar UI (`sidecars/workflow_panel/`).
 - **Claude Code**:
-  - `claude mcp add jailbreak-workflow -- npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/workflow-lite-v0.11.0/minglink-dsh-jailbreak-workflow-0.11.0.tgz mcp`
+  - `claude mcp add jailbreak-workflow -- npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/workflow-lite-v0.11.1/minglink-dsh-jailbreak-workflow-0.11.1.tgz mcp`
   - Plugin manifests at [.claude-plugin/plugin.json](./.claude-plugin/plugin.json) and [.mcp.json](./.mcp.json).
 - **OpenAI Codex**:
-  - `codex mcp add jailbreak-workflow -- npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/workflow-lite-v0.11.0/minglink-dsh-jailbreak-workflow-0.11.0.tgz mcp`
+  - `codex mcp add jailbreak-workflow -- npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/workflow-lite-v0.11.1/minglink-dsh-jailbreak-workflow-0.11.1.tgz mcp`
   - TOML config template at [adapters/codex-mcp.toml](./adapters/codex-mcp.toml).
 - **Grok CLI / Cursor / Windsurf / Generic MCP**:
   - JSON config template at [adapters/grok-mcp.json](./adapters/grok-mcp.json).
 - **Standalone Local Visual Studio (Browser)**:
-  - `npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/workflow-lite-v0.11.0/minglink-dsh-jailbreak-workflow-0.11.0.tgz studio` (serves Cyber-Frost live HTTP + SSE canvas on `http://127.0.0.1:4318`).
+  - `npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/workflow-lite-v0.11.1/minglink-dsh-jailbreak-workflow-0.11.1.tgz studio` (serves Cyber-Frost live HTTP + SSE canvas on `http://127.0.0.1:4318`).
 
 ## CLI Commands (`dsh-workflow` / `dsh-jailbreak-workflow`)
 - `dsh-workflow mcp [--data-dir <dir>] [--workspace <dir>] [--studio-port <port>]`: Start standard JSON-RPC 2.0 stdio MCP server.

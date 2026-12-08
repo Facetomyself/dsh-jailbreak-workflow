@@ -28,7 +28,7 @@ echo "$env:DSH_PROFILE_DIR"   # 该 profile 的目录，插件装到这里
 ### A. 从 GitHub Release 装（推荐，不需要 npm 账号）
 
 ```bash
-dsh plugin --profile "$env:DSH_PROFILE" add https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/workflow-lite-v0.11.0/minglink-dsh-jailbreak-workflow-0.11.0.tgz
+dsh plugin --profile "$env:DSH_PROFILE" add https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/workflow-lite-v0.11.1/minglink-dsh-jailbreak-workflow-0.11.1.tgz
 dsh web
 ```
 
@@ -50,9 +50,34 @@ dsh plugin --profile "$env:DSH_PROFILE" add @minglink/dsh-jailbreak-workflow   #
 
 ## 桌面端
 
-1. 侧边栏「**插件**」→「**添加插件**」→「**安装第三方插件**」。
-2. 填入 `@minglink/dsh-jailbreak-workflow`，点击「**安装**」。
-3. **重启** DeepSeek Harness。
+桌面端**不需要命令行**，三种装法按推荐顺序：
+
+### A. 本地目录（推荐，最稳）
+
+1. 下载打包好的压缩包：[`dsh-jailbreak-workflow-local.zip`](https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/workflow-lite-v0.11.1/dsh-jailbreak-workflow-local.zip)
+2. 解压，得到一个名为 **`package`** 的文件夹，里面有 `package.json`。
+3. 侧边栏「**插件**」→「**添加插件**」→「**安装第三方插件**」→ 选择**这个 `package` 文件夹**。
+4. **重启** DeepSeek Harness。
+
+这条不需要 npm、不需要 Node 自己构建，装的就是仓库 Release 里那份构建好的产物。
+
+### B. Git 仓库
+
+在同一个对话框里填仓库地址：
+
+```text
+https://github.com/Minglink/dsh-jailbreak-workflow
+```
+
+它会现拉源码再构建，所以：第一次装会慢一些；如果 DSH 报「有待批准的构建脚本」，需要你点批准，否则装出来是空壳（缺 `lib/`）。
+
+### C. 包名（尚未发布）
+
+```text
+@minglink/dsh-jailbreak-workflow
+```
+
+npm 上还没有这个包，现在会报 404。等发布了才用这条。
 
 ## 装完自检（三步都过才算装好）
 
@@ -66,13 +91,15 @@ dsh plugin --profile "$env:DSH_PROFILE" add @minglink/dsh-jailbreak-workflow   #
 
 | 现象 | 多半是 | 怎么办 |
 |---|---|---|
-| `dsh: command not found` | CLI 不在 PATH | 用 `dsh web` 的完整路径启动，或把 dsh 加进 PATH 后重开终端 |
-| 报 `Unsupported engine` / peer 冲突 | Node < 22，或 DSH 是 0.3.x | 升 Node 到 22+；0.3.x 先降回 0.2.x |
+| `dsh: command not found` | 桌面端没装 CLI | 桌面端走「本地目录」那条，不需要命令行 |
 | 装完重启也没有「工作流」标签 | 装错 profile，或没重启 | 用 `--dump-config` 核对装到了哪个 profile，卸掉重装到当前 profile |
+| 装完标签在，但功能全空 / 报缺模块 | 用 Git 仓库装，构建脚本没批准，`lib/` 没生成 | 卸载后改用「本地目录」装 zip；或重新装并批准构建脚本 |
+| 输入包名报 404 | npm 上还没有这个包 | 改用「本地目录」或 Release 直链 |
+| 报 `Unsupported engine` / peer 冲突 | Node < 22，或 DSH 是 0.3.x | 升 Node 到 22+；0.3.x 先降回 0.2.x |
 | 标签在但画布空白、控制台 404 | 客户端资源没被加载（缓存或半装） | 硬刷新（`Ctrl+F5`）；仍空就卸载重装 |
 | `EACCES` / `EPERM` 写 profile 失败 | profile 目录权限或被杀软锁 | 关掉占用进程，确认 `%USERPROFILE%\.dsh\profiles` 可写后重试 |
-| 团队 registry 报 401 / 403 | 私有源凭证失效 | `npm whoami` 自检，重新 `npm login` |
 | 写 `~/.dsh/workflow-lite` 失败 | 数据目录指向只读位置 | 在「插件设置 → 数据目录」改回 `~/.dsh/workflow-lite` |
+
 
 ## 卸载与回滚
 
@@ -94,9 +121,9 @@ dsh plugin --profile "$env:DSH_PROFILE" remove @minglink/dsh-jailbreak-workflow
 Antigravity / Claude Code / Codex / Grok 用 MCP 形态接，不需要安装插件：
 
 ```bash
-npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/workflow-lite-v0.11.0/minglink-dsh-jailbreak-workflow-0.11.0.tgz mcp
+npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/workflow-lite-v0.11.1/minglink-dsh-jailbreak-workflow-0.11.1.tgz mcp
 ```
 
-各宿主的具体注册写法跑 `npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/workflow-lite-v0.11.0/minglink-dsh-jailbreak-workflow-0.11.0.tgz setup all` 看。
+各宿主的具体注册写法跑 `npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/workflow-lite-v0.11.1/minglink-dsh-jailbreak-workflow-0.11.1.tgz setup all` 看。
 
 下一步：[创建第一个工作流](/dsh-jailbreak-workflow/start/first-workflow/)。

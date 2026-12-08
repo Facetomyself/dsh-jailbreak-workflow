@@ -28,7 +28,7 @@ echo "$env:DSH_PROFILE_DIR"   # that profile's directory — this is where the p
 ### A. Install from the GitHub Release (recommended, no npm account needed)
 
 ```bash
-dsh plugin --profile "$env:DSH_PROFILE" add https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/workflow-lite-v0.11.0/minglink-dsh-jailbreak-workflow-0.11.0.tgz
+dsh plugin --profile "$env:DSH_PROFILE" add https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/workflow-lite-v0.11.1/minglink-dsh-jailbreak-workflow-0.11.1.tgz
 dsh web
 ```
 
@@ -51,9 +51,34 @@ Use A until it is published.
 
 ## Desktop
 
-1. Sidebar **Plugins** → **Add plugin** → **Install third-party plugin**.
-2. Enter `@minglink/dsh-jailbreak-workflow` and click **Install**.
-3. **Restart** DeepSeek Harness.
+No command line needed. Three ways in, best first.
+
+### A. Local directory (recommended, most reliable)
+
+1. Download [`dsh-jailbreak-workflow-local.zip`](https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/workflow-lite-v0.11.1/dsh-jailbreak-workflow-local.zip).
+2. Extract it — you get a folder named **`package`** containing `package.json`.
+3. Sidebar **Plugins** → **Add plugin** → **Install third-party plugin** → pick **that `package` folder**.
+4. **Restart** DeepSeek Harness.
+
+No npm account, no local build — this is the prebuilt artifact from the Release.
+
+### B. Git repository
+
+Paste the repository URL in the same dialog:
+
+```text
+https://github.com/Minglink/dsh-jailbreak-workflow
+```
+
+It clones and builds on install, so the first install is slower; if DSH reports pending build scripts you must approve them, otherwise you get a shell without `lib/`.
+
+### C. Package name (not published yet)
+
+```text
+@minglink/dsh-jailbreak-workflow
+```
+
+Not on npm yet — it returns 404 today. Use this only after it is published.
 
 ## Verify the install (all three must pass)
 
@@ -67,13 +92,15 @@ If a step fails, check the table below, then the [FAQ](/dsh-jailbreak-workflow/e
 
 | Symptom | Likely cause | Fix |
 |---|---|---|
-| `dsh: command not found` | CLI not on PATH | Launch with the full path to `dsh web`, or add dsh to PATH and reopen the terminal |
-| `Unsupported engine` / peer conflict | Node < 22, or DSH is 0.3.x | Upgrade to Node 22+; step DSH back to 0.2.x |
+| `dsh: command not found` | Desktop install ships no CLI | Use the local-directory route on Desktop — no terminal needed |
 | No Workflows tab after restart | Wrong profile, or no restart | Check which profile `--dump-config` resolves, remove, reinstall into the current profile |
+| Tab present but everything empty / missing-module errors | Installed from Git and the build script was not approved, so `lib/` was never built | Remove it and install the zip via local directory, or reinstall and approve the build script |
+| Package name returns 404 | Not published to npm yet | Use the local directory or the Release tarball URL |
+| `Unsupported engine` / peer conflict | Node < 22, or DSH is 0.3.x | Upgrade to Node 22+; step DSH back to 0.2.x |
 | Tab present but canvas blank, 404s in console | Client assets not loaded (cache or half install) | Hard refresh (`Ctrl+F5`); if still blank, uninstall and reinstall |
 | `EACCES` / `EPERM` writing the profile | Profile permissions, or a scanner holding files | Close the holder, confirm `%USERPROFILE%\.dsh\profiles` is writable, retry |
-| 401 / 403 from a team registry | Stale private-registry credentials | Check `npm whoami`, run `npm login` again |
 | Writing `~/.dsh/workflow-lite` fails | Data directory points somewhere read-only | Reset it to `~/.dsh/workflow-lite` in plugin settings |
+
 
 ## Uninstall and rollback
 
@@ -95,9 +122,9 @@ Pin a previous version with `dsh plugin --profile "$env:DSH_PROFILE" add @mingli
 Antigravity / Claude Code / Codex / Grok connect over MCP — nothing to install:
 
 ```bash
-npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/workflow-lite-v0.11.0/minglink-dsh-jailbreak-workflow-0.11.0.tgz mcp
+npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/workflow-lite-v0.11.1/minglink-dsh-jailbreak-workflow-0.11.1.tgz mcp
 ```
 
-Run `npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/workflow-lite-v0.11.0/minglink-dsh-jailbreak-workflow-0.11.0.tgz setup all` for each host's registration snippet.
+Run `npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/workflow-lite-v0.11.1/minglink-dsh-jailbreak-workflow-0.11.1.tgz setup all` for each host's registration snippet.
 
 Next: [create your first workflow](/dsh-jailbreak-workflow/en/start/first-workflow/).
