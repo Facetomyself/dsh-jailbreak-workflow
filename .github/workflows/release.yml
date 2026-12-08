@@ -48,7 +48,7 @@ jobs:
       - run: pnpm run lint
       - run: pnpm test
 
-      # 校验 tarball 真带了运行期文件（lib/ 与 presets/），防止发出空壳。
+      # 校验 tarball 真带了全部运行期文件（lib/、presets/、plugins/、assets/、llms.txt），防止发出空壳或缺文件。
       # 先落盘清单再 grep：管道给 head/grep 会被 SIGPIPE 判 141，平白让发布失败。
       - name: Inspect tarball
         run: |
@@ -57,16 +57,29 @@ jobs:
           echo "tarball: $TGZ"
           tar -tzf "$TGZ" > "$RUNNER_TEMP/list.txt"
           wc -l "$RUNNER_TEMP/list.txt"
-          sed -n '1,40p' "$RUNNER_TEMP/list.txt"
-          grep -q '^package/lib/index.mjs$' "$RUNNER_TEMP/list.txt" || { echo "缺少 lib/index.mjs，拒绝发布"; exit 1; }
-          grep -q '^package/presets/' "$RUNNER_TEMP/list.txt" || { echo "缺少 presets/，拒绝发布"; exit 1; }
+          sed -n '1,60p' "$RUNNER_TEMP/list.txt"
+          for required in \
+            package/lib/index.mjs \
+            package/lib/client.js \
+            package/lib/universal.mjs \
+            package/lib/cli.mjs \
+            package/presets/破甲制作.jbwf.zip \
+            package/plugins/antigravity/plugin.json \
+            package/assets/arch-universal.png \
+            package/llms.txt \
+            package/README.en.md \
+            package/CHANGELOG.md; do
+            grep -qx "$required" "$RUNNER_TEMP/list.txt" || { echo "缺少 $required，拒绝发布"; exit 1; }
+          done
 
       # 再出一份 zip：桌面端「安装第三方插件 → 本地目录」需要解压，双击解压比 tar 友好。
+      # 同时在无 node_modules 的干净解压目录里跑 CLI 烟测，确保解压即用。
       - name: Build zip for local-directory install
         run: |
           TGZ=$(ls "$RUNNER_TEMP"/*.tgz)
           mkdir -p "$RUNNER_TEMP/unz"
           tar -xzf "$TGZ" -C "$RUNNER_TEMP/unz"
+          node "$RUNNER_TEMP/unz/package/lib/cli.mjs" help > /dev/null
           cd "$RUNNER_TEMP/unz"
           python3 -m zipfile -c "$RUNNER_TEMP/dsh-jailbreak-workflow-local.zip" package
 

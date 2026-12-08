@@ -17,6 +17,8 @@ function resolveUniversalEntry() {
       /* fallback below */
     }
   }
+  const bundledCandidate = path.resolve(__dirname, '..', '..', 'runtime', 'universal.mjs')
+  if (fs.existsSync(bundledCandidate)) return bundledCandidate
   const repoCandidate = path.resolve(__dirname, '..', '..', '..', '..', 'lib', 'universal.mjs')
   if (fs.existsSync(repoCandidate)) return repoCandidate
   return null

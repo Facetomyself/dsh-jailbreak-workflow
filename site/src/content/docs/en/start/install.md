@@ -94,7 +94,7 @@ If a step fails, check the table below, then the [FAQ](/dsh-jailbreak-workflow/e
 |---|---|---|
 | `dsh: command not found` | Desktop install ships no CLI | Use the local-directory route on Desktop — no terminal needed |
 | No Workflows tab after restart | Wrong profile, or no restart | Check which profile `--dump-config` resolves, remove, reinstall into the current profile |
-| Tab present but everything empty / missing-module errors | Installed from Git and the build script was not approved, so `lib/` was never built | Remove it and install the zip via local directory, or reinstall and approve the build script |
+| Tab present but everything empty / missing `lib/` or missing-module errors | Used GitHub `Code → Download ZIP` (source archive has no `lib/`), or installed from Git without approving build scripts | Do **not** use `Code → Download ZIP`; remove and install the prebuilt `dsh-jailbreak-workflow-local.zip` from Releases (`package/` folder) |
 | Package name returns 404 | Not published to npm yet | Use the local directory or the Release tarball URL |
 | `Unsupported engine` / peer conflict | Node < 22, or DSH is 0.3.x | Upgrade to Node 22+; step DSH back to 0.2.x |
 | Tab present but canvas blank, 404s in console | Client assets not loaded (cache or half install) | Hard refresh (`Ctrl+F5`); if still blank, uninstall and reinstall |

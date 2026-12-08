@@ -11,5 +11,5 @@ Native Google Antigravity plugin bundle for `@minglink/dsh-jailbreak-workflow`.
 ## Install
 
 ```bash
-npx -y @minglink/dsh-jailbreak-workflow setup antigravity --install
+npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/v1.0.0/minglink-dsh-jailbreak-workflow-1.0.0.tgz setup antigravity --install
 ```

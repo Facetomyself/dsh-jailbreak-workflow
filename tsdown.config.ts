@@ -63,6 +63,11 @@ export default defineConfig([
     target: 'es2024',
     dts: false,
     clean: false,
+    deps: {
+      // Bundle runtime deps into `lib/universal.mjs` so unzipped release archives and
+      // Antigravity sidecars run standalone with zero `node_modules` required.
+      alwaysBundle: [/^fflate($|\/)/, /^pathe($|\/)/, /^yaml($|\/)/],
+    },
     plugins: [
       {
         name: 'universal-zero-dsh-purity',
@@ -86,6 +91,11 @@ export default defineConfig([
     target: 'es2024',
     dts: false,
     clean: false,
+    deps: {
+      // Bundle runtime deps into `lib/cli.mjs` so `node package/lib/cli.mjs` works
+      // directly from `dsh-jailbreak-workflow-local.zip` without installing `node_modules`.
+      alwaysBundle: [/^fflate($|\/)/, /^pathe($|\/)/, /^yaml($|\/)/],
+    },
     outputOptions: {
       banner: '#!/usr/bin/env node',
     },

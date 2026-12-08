@@ -11,13 +11,20 @@
  * @module @minglink/dsh-jailbreak-workflow/universal/cli
  */
 
-import { cp, mkdir } from 'node:fs/promises'
+import { existsSync } from 'node:fs'
+import { cp, mkdir, writeFile } from 'node:fs/promises'
 import { homedir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { pluginVersion } from '../host/version.ts'
 import { runStdioMcpServer } from './mcpServer.ts'
 import { createUniversalRuntime } from './runtime.ts'
 import { startStudioServer } from './studioServer.ts'
+
+const RELEASE_TGZ_URL =
+  'https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/v1.0.0/minglink-dsh-jailbreak-workflow-1.0.0.tgz'
+const RELEASE_ZIP_URL =
+  'https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/v1.0.0/dsh-jailbreak-workflow-local.zip'
 
 function parseArgs(argv: string[]): {
   command: string
@@ -82,26 +89,91 @@ Usage:
   dsh-workflow sync-skills [--skills-dir <dir>]
       Install built-in workflow-authoring, workflow-run-state, and workflow-board Skills.
 
-  dsh-workflow setup <antigravity|claude|codex|grok|dsh|all> [--install]
+  dsh-workflow setup <antigravity|claude|codex|grok|dsh|all> [--install] [--dest <dir>]
       Show (or install with --install for antigravity) host integration configuration.
 `)
 }
 
-async function handleSetup(target: string, installFlag: boolean): Promise<void> {
+async function handleSetup(
+  target: string,
+  installFlag: boolean,
+  destOverride?: string,
+): Promise<void> {
   const t = target.toLowerCase()
   const pkgRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 
   if (t === 'antigravity' || t === 'agy' || t === 'all') {
     const srcPlugin = join(pkgRoot, 'plugins', 'antigravity')
-    const destPlugin = join(homedir(), '.gemini', 'config', 'plugins', 'jailbreak-workflow')
+    const destPlugin = destOverride
+      ? resolve(destOverride)
+      : join(homedir(), '.gemini', 'config', 'plugins', 'jailbreak-workflow')
     if (installFlag) {
       await mkdir(dirname(destPlugin), { recursive: true })
       await cp(srcPlugin, destPlugin, { recursive: true, force: true })
-      console.log(`✅ Installed Antigravity plugin to: ${destPlugin}`)
+
+      // Copy standalone runtime bundles + presets into destPlugin/runtime so both
+      // Antigravity Sidecar and MCP server run permanently offline with zero node_modules.
+      const runtimeDir = join(destPlugin, 'runtime')
+      await mkdir(runtimeDir, { recursive: true })
+      const srcUniversal = join(pkgRoot, 'lib', 'universal.mjs')
+      const srcCli = join(pkgRoot, 'lib', 'cli.mjs')
+      const srcPresets = join(pkgRoot, 'presets')
+      const destUniversal = join(runtimeDir, 'universal.mjs')
+      const destCli = join(runtimeDir, 'cli.mjs')
+      if (existsSync(srcUniversal)) {
+        await cp(srcUniversal, destUniversal, { force: true })
+      }
+      if (existsSync(srcCli)) {
+        await cp(srcCli, destCli, { force: true })
+      }
+      if (existsSync(srcPresets)) {
+        await cp(srcPresets, join(runtimeDir, 'presets'), { recursive: true, force: true })
+      }
+      await writeFile(
+        join(runtimeDir, 'package.json'),
+        `${JSON.stringify(
+          {
+            name: '@minglink/dsh-jailbreak-workflow',
+            version: pluginVersion() || '1.0.0',
+            type: 'module',
+          },
+          null,
+          2,
+        )}\n`,
+        'utf8',
+      )
+
+      if (existsSync(destUniversal)) {
+        await writeFile(
+          join(destPlugin, 'sidecars', 'workflow_panel', 'source.json'),
+          `${JSON.stringify({ universalEntry: destUniversal }, null, 2)}\n`,
+          'utf8',
+        )
+      }
+      if (existsSync(destCli)) {
+        await writeFile(
+          join(destPlugin, 'mcp_config.json'),
+          `${JSON.stringify(
+            {
+              mcpServers: {
+                'jailbreak-workflow': {
+                  command: 'node',
+                  args: [destCli, 'mcp'],
+                },
+              },
+            },
+            null,
+            2,
+          )}\n`,
+          'utf8',
+        )
+      }
+
+      console.log(`✅ Installed Antigravity plugin (with standalone runtime) to: ${destPlugin}`)
     } else {
       console.log(`=== Google Antigravity (反重力) ===
-Option A — One-command local install:
-  npx -y @minglink/dsh-jailbreak-workflow setup antigravity --install
+Option A — One-command local install (bundles standalone runtime + Sidecar + MCP):
+  npx -y ${RELEASE_TGZ_URL} setup antigravity --install
 
 Option B — Copy plugin directory manually:
   Source: ${srcPlugin}
@@ -113,7 +185,7 @@ Option B — Copy plugin directory manually:
   if (t === 'claude' || t === 'claude-code' || t === 'all') {
     console.log(`=== Claude Code ===
 One-command MCP registration:
-  claude mcp add jailbreak-workflow -- npx -y @minglink/dsh-jailbreak-workflow mcp
+  claude mcp add jailbreak-workflow -- npx -y ${RELEASE_TGZ_URL} mcp
 
 Or load as a Claude Code plugin directory:
   claude --plugin-dir ${pkgRoot}
@@ -123,12 +195,12 @@ Or load as a Claude Code plugin directory:
   if (t === 'codex' || t === 'openai-codex' || t === 'all') {
     console.log(`=== OpenAI Codex ===
 One-command MCP registration:
-  codex mcp add jailbreak-workflow -- npx -y @minglink/dsh-jailbreak-workflow mcp
+  codex mcp add jailbreak-workflow -- npx -y ${RELEASE_TGZ_URL} mcp
 
 Or add to ~/.codex/config.toml:
   [mcp_servers.jailbreak-workflow]
   command = "npx"
-  args = ["-y", "@minglink/dsh-jailbreak-workflow", "mcp"]
+  args = ["-y", "${RELEASE_TGZ_URL}", "mcp"]
 `)
   }
 
@@ -139,7 +211,7 @@ Add to your MCP client config JSON:
   "mcpServers": {
     "jailbreak-workflow": {
       "command": "npx",
-      "args": ["-y", "@minglink/dsh-jailbreak-workflow", "mcp"]
+      "args": ["-y", "${RELEASE_TGZ_URL}", "mcp"]
     }
   }
 }
@@ -148,12 +220,14 @@ Add to your MCP client config JSON:
 
   if (t === 'dsh' || t === 'deepseek' || t === 'all') {
     console.log(`=== DeepSeek Harness ===
-Web profile:
-  dsh plugin --profile web add @minglink/dsh-jailbreak-workflow
+Web profile (GitHub Release tarball):
+  dsh plugin --profile web add ${RELEASE_TGZ_URL}
   dsh web
 
-Desktop:
-  Plugins -> Add Plugin -> Install Third-Party Plugin -> @minglink/dsh-jailbreak-workflow
+Desktop (local directory — DO NOT use GitHub "Download ZIP" source archive):
+  1. Download ${RELEASE_ZIP_URL}
+  2. Unzip to get the "package" folder (contains prebuilt lib/ and package.json)
+  3. Plugins -> Add Plugin -> Install Third-Party Plugin -> select that "package" folder -> Restart
 `)
   }
 }
@@ -243,7 +317,7 @@ async function main(): Promise<void> {
     }
 
     case 'setup': {
-      await handleSetup(positionals[0] ?? 'all', flags.install === true)
+      await handleSetup(positionals[0] ?? 'all', flags.install === true, stringFlag(flags, 'dest'))
       return
     }
 

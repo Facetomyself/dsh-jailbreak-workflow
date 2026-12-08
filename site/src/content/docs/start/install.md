@@ -93,7 +93,7 @@ npm 上还没有这个包，现在会报 404。等发布了才用这条。
 |---|---|---|
 | `dsh: command not found` | 桌面端没装 CLI | 桌面端走「本地目录」那条，不需要命令行 |
 | 装完重启也没有「工作流」标签 | 装错 profile，或没重启 | 用 `--dump-config` 核对装到了哪个 profile，卸掉重装到当前 profile |
-| 装完标签在，但功能全空 / 报缺模块 | 用 Git 仓库装，构建脚本没批准，`lib/` 没生成 | 卸载后改用「本地目录」装 zip；或重新装并批准构建脚本 |
+| 装完标签在，但功能全空 / 报缺模块 / 缺 `lib/` 文件 | 点了 GitHub `Code → Download ZIP` 源码包，或用 Git 仓库装时没批准构建脚本 | **切勿**用 `Code → Download ZIP`；卸载后改从 Releases 下载 `dsh-jailbreak-workflow-local.zip` 解压 `package/` 导入 |
 | 输入包名报 404 | npm 上还没有这个包 | 改用「本地目录」或 Release 直链 |
 | 报 `Unsupported engine` / peer 冲突 | Node < 22，或 DSH 是 0.3.x | 升 Node 到 22+；0.3.x 先降回 0.2.x |
 | 标签在但画布空白、控制台 404 | 客户端资源没被加载（缓存或半装） | 硬刷新（`Ctrl+F5`）；仍空就卸载重装 |

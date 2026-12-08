@@ -5,7 +5,7 @@ description: Visual soft-workflow studio and .jbwf.zip orchestration engine for 
 
 # jailbreak-workflow
 
-Use this skill whenever the user asks to design, inspect, import, compile, or execute a `.jbwf.zip` (or compatible `.wflite.zip`) visual workflow (including packs from `Minglink/dsh-workflows` such as `破甲制作 v3`, `破甲炼化 v2`, and `pojia-fullflow v1`).
+Use this skill whenever the user asks to design, inspect, import, compile, or execute a `.jbwf.zip` (or compatible `.wflite.zip`) visual workflow (including the 7 packs from `Minglink/dsh-workflows`: `破甲制作 v4`, `破甲词采撷 v1`, `破甲炼化 v4`, `多轮自适应红队 v3`, `Agent工具面破甲词 v6`, `逆向破甲词 v5`, and `破甲词压测与排名 v4`).
 
 ## Core MCP Tools
 

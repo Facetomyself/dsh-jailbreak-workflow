@@ -151,7 +151,11 @@ export function defaultSkillsRoot(): string {
 
 export function bundledPresetsDir(): string | null {
   const here = dirname(fileURLToPath(import.meta.url))
-  const candidates = [resolve(here, '..', 'presets'), resolve(here, '..', '..', 'presets')]
+  const candidates = [
+    resolve(here, 'presets'),
+    resolve(here, '..', 'presets'),
+    resolve(here, '..', '..', 'presets'),
+  ]
   for (const dir of candidates) {
     if (existsSync(dir)) return dir
   }

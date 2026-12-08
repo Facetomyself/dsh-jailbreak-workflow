@@ -1,5 +1,6 @@
 import { spawnSync } from 'node:child_process'
 import { existsSync, readFileSync, realpathSync, statSync, writeFileSync } from 'node:fs'
+import { builtinModules } from 'node:module'
 import { dirname, extname, join, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
@@ -43,12 +44,19 @@ describe('DSH version pinning', () => {
 const ICON_LIMIT = 256 * 1024
 const PACKAGE_ROOT = realpathSync(fileURLToPath(new URL('../', import.meta.url)))
 
-/** 最小的 glob：只认 `*`（一段之内）与 `**`（跨段），够用来问一句 files 收没收下这个文件。 */
+// 最小的 glob：认单星号（一段之内）、跨目录双星号（零或多段），够用来问一句 files 收没收下这个文件。
 function coveredByFiles(relPath: string, files: readonly string[]): boolean {
+  const META = new Set('.+^{}$()|[]\\')
   const asRegExp = (glob: string): RegExp => {
-    const segment = (part: string): string =>
-      part.replace(/[.+^${}()|[\]\\]/gu, '\\$&').replace(/\*/gu, '[^/]*')
-    return new RegExp(`^${glob.split('**').map(segment).join('.*')}$`, 'u')
+    const escaped = [...glob]
+      .map((ch) => (META.has(ch) ? `\\${ch}` : ch))
+      .join('')
+      .replaceAll('/**/', '__GLOB_DIR__')
+      .replaceAll('**', '__GLOB_ANY__')
+      .replaceAll('*', '[^/]*')
+      .replaceAll('__GLOB_DIR__', '(?:/.*)?/')
+      .replaceAll('__GLOB_ANY__', '.*')
+    return new RegExp(`^${escaped}$`, 'u')
   }
   return files.some((glob) => asRegExp(glob).test(relPath))
 }
@@ -200,18 +208,46 @@ describe.skipIf(!existsSync(fileURLToPath(new URL('../lib/index.mjs', import.met
       }
     })
 
-    it('README 里引用的本地图都在 files 里，npm 上不会裂图', () => {
+    it('README 里引用的本地文件与图片都在发布包里，不会缺文件或裂图', () => {
       const referenced = new Set<string>()
-      for (const file of ['README.md', 'README.en.md']) {
-        for (const match of read(file).matchAll(/src="\.\/([^"]+)"/gu))
+      const autoPacked = new Set(['LICENSE', 'README.md', 'package.json'])
+      for (const file of ['README.md', 'README.en.md', 'llms.txt']) {
+        const content = read(file)
+        for (const match of content.matchAll(/(?:src|href)="\.\/([^"#?]+)"/gu))
+          referenced.add(match[1] as string)
+        for (const match of content.matchAll(/\]\(\.\/([^)#?]+)\)/gu))
           referenced.add(match[1] as string)
       }
-      expect(referenced.size, '两版 README 至少各引用一张图').toBeGreaterThan(0)
-      for (const rel of referenced) {
+      expect(referenced.size, '文档里至少引用了本地文件或图片').toBeGreaterThan(0)
+      for (const raw of referenced) {
+        const rel = raw.replace(/\/$/u, '')
+        expect(existsSync(onDisk(rel)), `${raw} 被文档引用却不在仓库中`).toBe(true)
+        if (statSync(onDisk(rel)).isDirectory()) continue
+        if (autoPacked.has(rel)) continue
         expect(
           coveredByFiles(rel, manifest.files ?? []),
-          `${rel} 被 README 引用却不在 files 里`,
+          `${rel} 被文档引用却不在 package.json.files 里`,
         ).toBe(true)
+      }
+    })
+
+    it('lib/universal.mjs 与 lib/cli.mjs 是零外部依赖自包含产物（解压即跑，无需 node_modules）', () => {
+      const nodeBuiltins = new Set([
+        ...builtinModules,
+        ...builtinModules.map((m) => (m.startsWith('node:') ? m : `node:${m}`)),
+      ])
+      for (const bundle of ['lib/universal.mjs', 'lib/cli.mjs']) {
+        const code = read(bundle)
+        const imports = [
+          ...code.matchAll(/^(?:import|export)\s[^\n]*?\bfrom\s*["']([^"']+)["']/gmu),
+          ...code.matchAll(/\bimport\s*\(\s*["']([^"']+)["']\s*\)/gu),
+        ].map((m) => m[1] ?? '')
+        expect(imports.length, `${bundle} 未检测到任何 import，检查逻辑可能失效`).toBeGreaterThan(0)
+        const external = imports.filter((spec) => !nodeBuiltins.has(spec) && !spec.startsWith('.'))
+        expect(
+          external,
+          `${bundle} 残留外部依赖，脱离 node_modules 会报 ERR_MODULE_NOT_FOUND`,
+        ).toEqual([])
       }
     })
   },

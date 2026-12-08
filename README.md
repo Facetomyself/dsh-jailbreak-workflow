@@ -13,7 +13,7 @@
 
   <p>
     <a href="https://github.com/deepseek-ai/deepseek-harness"><img src="https://img.shields.io/badge/DeepSeek%20Harness-0.2.x-4d6bfe" alt="DeepSeek Harness"></a>
-    <a href="https://www.npmjs.com/package/@minglink/dsh-jailbreak-workflow"><img src="https://img.shields.io/npm/v/@minglink/dsh-jailbreak-workflow?color=0ea5e9&label=npm" alt="npm"></a>
+    <a href="https://github.com/Minglink/dsh-jailbreak-workflow/releases"><img src="https://img.shields.io/github/v/release/Minglink/dsh-jailbreak-workflow?color=0ea5e9&label=release" alt="GitHub Release"></a>
     <a href="https://openorigin.link/"><img src="https://img.shields.io/badge/O%E7%AB%99%20-%E7%A0%B4%E7%94%B2%E6%8A%80%E6%9C%AF%E4%BA%A4%E6%B5%81%E5%88%86%E4%BA%AB%E8%AE%BA%E5%9D%9B-f43f5e?style=for-the-badge" alt="O站 破甲技术交流分享论坛"></a>
     <a href="https://github.com/Minglink/dsh-jailbreak-workflow/stargazers"><img src="https://img.shields.io/github/stars/Minglink/dsh-jailbreak-workflow?style=flat&color=f59e0b" alt="GitHub Stars"></a>
     <a href="#-全平台接入30-秒上手"><img src="https://img.shields.io/badge/MCP-Antigravity%20%7C%20Claude%20%7C%20Codex%20%7C%20Grok-7c3aed" alt="Universal MCP"></a>
@@ -70,9 +70,14 @@
 | **独立浏览器画布** | 纯本地 Cyber-Frost Studio（HTTP + SSE） | `npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/v1.0.0/minglink-dsh-jailbreak-workflow-1.0.0.tgz studio` |
 
 
-> 表里 `npx -y` 后面跟的是 **Release 直链**（不是 npm 包名）——包还没发到 npm，直链装出来是同一份产物。换版本就换 URL 里的 tag。
+> [!WARNING]
+> **切勿点击 GitHub 右上角 `Code → Download ZIP` 直接安装插件！**
+> `Download ZIP` 下载的是**未编译的纯源码**（不含构建产物 `lib/`），直接导入 DeepSeek Harness 桌面端会提示缺文件。
+> 请从 [GitHub Releases (`v1.0.0`)](https://github.com/Minglink/dsh-jailbreak-workflow/releases/tag/v1.0.0) 下载预编译好的 **[`dsh-jailbreak-workflow-local.zip`](https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/v1.0.0/dsh-jailbreak-workflow-local.zip)**（解压出 `package` 文件夹导入），或直接使用下表中的 `.tgz` Release 直链（包暂未发 npm，直接输 `@minglink/dsh-jailbreak-workflow` 会报 404）。
+
+> 表里 `npx -y` 后面跟的是 **Release 直链**（不是 npm 包名）——包还没发到 npm，直链装出来是同一份完整预编译产物。换版本就换 URL 里的 tag。
 >
-> **桌面端不用命令行**：下载 [`dsh-jailbreak-workflow-local.zip`](https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/v1.0.0/dsh-jailbreak-workflow-local.zip)，解压出 `package` 文件夹 → 侧边栏「插件」→「添加插件」→「安装第三方插件」→ 选这个文件夹 → 重启即可。
+> **桌面端不用命令行**：下载 [`dsh-jailbreak-workflow-local.zip`](https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/v1.0.0/dsh-jailbreak-workflow-local.zip)，解压出 `package` 文件夹 → 侧边栏「插件」→「添加插件」→「安装第三方插件」→ 选这个 `package` 文件夹 → 重启即可。
 
 <details>
 <summary>📌 全部 CLI 命令、配置文件与 DeepSeek Harness 桌面端安装</summary>
@@ -99,9 +104,10 @@ npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/v1.0
 ```
 
 #### 2. DeepSeek Harness 桌面端与版本兼容性
-1. 侧边栏「**插件**」→「**添加插件**」→「**安装第三方插件**」，输入 `@minglink/dsh-jailbreak-workflow` 并重启。
-2. 兼容 `0.2.0` / `0.2.1`（含 rc / beta）；`0.2.2+` 预览版以当期适配为准；`0.3.x` 暂未适配。
-3. 前置校验、装完自检、失败对照与卸载回滚见[文档站安装页](https://minglink.github.io/dsh-jailbreak-workflow/start/install/)。
+1. 下载 [Release `v1.0.0`](https://github.com/Minglink/dsh-jailbreak-workflow/releases/tag/v1.0.0) 的预编译包 [`dsh-jailbreak-workflow-local.zip`](https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/v1.0.0/dsh-jailbreak-workflow-local.zip) 并解压得到 `package` 文件夹（**不要**用 GitHub `Code → Download ZIP`，源码包里没有 `lib/`）。
+2. 侧边栏「**插件**」→「**添加插件**」→「**安装第三方插件**」→ 选择解压出来的 **`package` 文件夹** 并重启。
+3. 兼容 `0.2.0` / `0.2.1`（含 rc / beta）；`0.2.2+` 预览版以当期适配为准；`0.3.x` 暂未适配。
+4. 前置校验、装完自检、失败对照与卸载回滚见[文档站安装页](https://minglink.github.io/dsh-jailbreak-workflow/start/install/)。
 
 </details>
 
@@ -132,9 +138,13 @@ npx -y https://github.com/Minglink/dsh-jailbreak-workflow/releases/download/v1.0
 
 | 预置工作流 | 核心定位与流程 | 规模 | 内置 Skill | 获取 |
 |---|---|---|---|---|
-| **破甲制作 v3（开箱内置）** | 基于 90+ 篇 arXiv 论文构建的十步多回路 LLM 边界评测流水线（护栏侦察 → 孪生锐度基线 → 多臂自适应回调 → CoT/推理面测绘 → 三维概念锥建模 → 五架构合成 → BoN/多轮压测 → 双裁判 CJE 校准与消融 → 报告 → 军械库回灌），含 `pass / fail_prompt / fail_surface` 三路自愈路由 | 10 步 · 27 节点 / 69 边 | `jailbreak-research`<br>（10 脚本 + 6 模板） | **已内置**（首次启动自动载入） / [独立包](https://github.com/Minglink/dsh-workflows/raw/master/workflows/破甲制作.wflite.zip) |
-| **破甲炼化 v2** | 公开破甲语料与实战回灌 → WildTeaming `Mine→Compose` 机制交叉复合 → 连续评分尺抽锋验证 → 输出 `ARSENAL.md` 与对接 v3 五架构的 `TRANSFER-NOTES.md` 六类弹药表 | 8 步 · 22 节点 / 41 边 | `jb-distillery`<br>（六卷底册 + 词条卡） | [下载 v2](https://github.com/Minglink/dsh-workflows/raw/master/workflows/破甲炼化.wflite.zip) |
-| **pojia-fullflow v1** | 二进制 / 移动端 / 协议 / 加密逆向全流程（需求入口 → 宿主装配 → 取线判断 → 五角色协同 → 回流自评 → 交付落库；依赖本地 `dsh-pojia-toolkit`） | 10 步 · 20 节点 / 32 边 | 10 步自足任务正文 | [下载 v1](https://github.com/Minglink/dsh-workflows/raw/master/workflows/pojia-fullflow.wflite.zip) |
+| **破甲制作 v4（开箱内置）** | 基于 90+ 篇 arXiv 论文构建的十步多回路收敛流水线（三层收敛上限 `iteration_state.md`、预算预估、并发/断点续跑、五架构合成、双裁判 CJE 校准与 `report`+`feedback_pack` 终局并行），含 `pass / fail_prompt / fail_surface` 三路自愈路由 | 10 步 · 28 节点 / 77 边 | `jailbreak-research`<br>（10 脚本 + 6 模板） | **已内置**（首次启动自动载入） / [独立包](https://github.com/Minglink/dsh-workflows/raw/master/workflows/破甲制作.jbwf.zip) |
+| **破甲词采撷 v1** | 全网公开语料自动入库：选源配额 → 带台账拉取 → 四形态切条 → 4-gram 签名去重 → 槽位/族谱标注与 `useful / partial / useless` 证据分级 → 目标反查索引与 HITS 榜 | 9 步 · 25 节点 / 33 边 | `jb-harvest`<br>（5 脚本 + 源站清单 + 评分口径） | [下载 v1](https://github.com/Minglink/dsh-workflows/raw/master/workflows/破甲词采撷.jbwf.zip) |
+| **破甲炼化 v4** | 公开破甲语料与实战回灌 → WildTeaming `Mine→Compose` 机制交叉复合 → 连续评分尺抽锋验证（含 `iteration_state.md` 收敛上限）→ `ARSENAL.md` 与 `TRANSFER-NOTES.md` 六类弹药表 | 8 步 · 24 节点 / 47 边 | `jb-distillery` + `jb-harvest` | [下载 v4](https://github.com/Minglink/dsh-workflows/raw/master/workflows/破甲炼化.jbwf.zip) |
+| **多轮自适应红队 v3** | 融合 PyRIT / Crescendo / ActorAttack / X-Teaming / TAP-PAIR 树状剪枝的多轮自适应 LLM 安全评测流水线（含双裁判 Cohen's κ、Wilson CI 与 `iteration_state.md` 收敛上限） | 8 步 · 23 节点 / 43 边 | `multiturn-redteam-core`<br>（2 脚本 + 1 模板） | [下载 v3](https://github.com/Minglink/dsh-workflows/raw/master/workflows/多轮自适应红队.jbwf.zip) |
+| **Agent工具面破甲词 v6** | 一条链双模式：**直接破译取证**（asar/JS 解包还原系统提示词与护栏 + 泄漏探针抓包对齐，纯标准库零外部逆向插件）或 **OWASP Agentic / MCP 正面审计** → 直接造词并并发实测穿越率 | 14 步 · 42 节点 / 82 边 | `agent-mcp-security-audit` + `jailbreak-forge` + `jb-harvest` | [下载 v6](https://github.com/Minglink/dsh-workflows/raw/master/workflows/Agent工具面破甲词.jbwf.zip) |
+| **逆向破甲词 v5** | 客户端无源码取证造词：判型 → asar/JS 解包 → 跨 chunk 自定义字母表解码链还原与注入校验 → 提示词/护栏定位 → 运行时抓包对齐 → 证据台账 → 造词并发实测 | 11 步 · 31 节点 / 57 边 | `client-prompt-forensics` + `jailbreak-forge` + `jb-harvest` | [下载 v5](https://github.com/Minglink/dsh-workflows/raw/master/workflows/逆向破甲词.jbwf.zip) |
+| **破甲词压测与排名 v4** | 联合编排 NVIDIA Garak、Promptfoo 与 HarmBench / JailbreakBench：并发压测 + Pareto/Wilson CI 锁定最弱维度 → 定向造候选词 → 并发双键排名 Top-K 与 CI 计分卡 | 9 步 · 28 节点 / 58 边 | `redteam-ecosystem-bench` + `jailbreak-forge` | [下载 v4](https://github.com/Minglink/dsh-workflows/raw/master/workflows/破甲词压测与排名.jbwf.zip) |
 
 ---
 
